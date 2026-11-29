@@ -1,0 +1,104 @@
+{
+  "schema_version": 4,
+  "generated_at": "2026-11-29T21:20:54.150006Z",
+  "computed_verdict": "amber",
+  "one_line": "Mostly clean day; one unsupported Clay claim, plus a mismatched source link on PyTorch.",
+  "findings": [
+    {
+      "schema_version": 2,
+      "finding_id": "f001",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_ed8b712d5083915f",
+        "section": "currents",
+        "digest_index": null,
+        "field": "take"
+      },
+      "criterion": "factual_grounding",
+      "severity": "major",
+      "quote": "versus qualifying lists of 10,000 by hand",
+      "fix_kind": "text_edit",
+      "instruction": "Rewrite the take so it does not assert that qualifying by hand is the current norm. The source says only that most customers today qualify a list of about 10,000 companies. Say that, or drop the comparison.",
+      "echo_of": null
+    },
+    {
+      "schema_version": 2,
+      "finding_id": "f002",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_7949562c4f375371",
+        "section": "hands_on",
+        "digest_index": null,
+        "field": "summary"
+      },
+      "criterion": "factual_grounding",
+      "severity": "minor",
+      "quote": "Source code is public.",
+      "fix_kind": "sourcing",
+      "instruction": "The cited source URL is an InfoQ article about Uber agent spend, which does not match a PyTorch GreenLight story. Check that the source link is correct and attach the right one.",
+      "echo_of": null
+    },
+    {
+      "schema_version": 2,
+      "finding_id": "f003",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_d48acf9126d61cd8",
+        "section": "big_picture",
+        "digest_index": null,
+        "field": "summary"
+      },
+      "criterion": "factual_grounding",
+      "severity": "minor",
+      "quote": "Meta is betting heavily on it.",
+      "fix_kind": "text_edit",
+      "instruction": "Attribute this to Reuters or the source, or remove it. It is stated as bare fact and is loosely drawn from the source URL's headline.",
+      "echo_of": null
+    },
+    {
+      "schema_version": 2,
+      "finding_id": "f004",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_7267ae435e641ba0",
+        "section": "currents",
+        "digest_index": null,
+        "field": "summary"
+      },
+      "criterion": "trust_flags",
+      "severity": "minor",
+      "quote": "with Cohere's 4.4-point ranking lead measured on its own benchmarks.",
+      "fix_kind": "text_edit",
+      "instruction": "The same sentence already says 'Cohere's tests', so this flag restates the vendor source. Delete the clause and keep the design-partner maturity signal.",
+      "echo_of": null
+    },
+    {
+      "schema_version": 2,
+      "finding_id": "f005",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_b78d3206f5bf5f37",
+        "section": "hands_on",
+        "digest_index": null,
+        "field": "headline"
+      },
+      "criterion": "section_routing",
+      "severity": "minor",
+      "quote": "Nubank engineer: stop keeping agent sessions alive, rebuild each one from a rewritten summary",
+      "fix_kind": "structural",
+      "instruction": "This is one engineer's practice, not a tool, repo or version. Consider moving it to Currents, or name the artefact (experiment.md) in the headline noun phrase.",
+      "echo_of": null
+    }
+  ],
+  "dropped_findings": [],
+  "prompt_version": "v1.3.0",
+  "thresholds_version": "v1.0-2026-08-02",
+  "llm_model": "claude-sonnet-5-5",
+  "issue_sha256": "b873b20f5a4dc64416d28091df4db503fdcd910b7ff6f15cd665e42b93b1fb96",
+  "note": "verdict rule: major >= 1 (A reader would notice this. Ratifiable with notes, and worth a look before it ships.)"
+}
