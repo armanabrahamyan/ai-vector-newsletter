@@ -1,0 +1,86 @@
+{
+  "schema_version": 4,
+  "generated_at": "2026-11-30T21:22:59.835448Z",
+  "computed_verdict": "amber",
+  "one_line": "Mostly clean day; Dragos story overstates what was stolen and the provider count.",
+  "findings": [
+    {
+      "schema_version": 2,
+      "finding_id": "f001",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_b9bb6fa607a22de9",
+        "section": "big_picture",
+        "digest_index": null,
+        "field": "summary"
+      },
+      "criterion": "factual_grounding",
+      "severity": "major",
+      "quote": "Stolen information was found from one tested provider, and it did not notice until notified.",
+      "fix_kind": "text_edit",
+      "instruction": "Reconcile with the headline and take, which say three providers were breached. State the source's actual count of providers and what was stolen. Do not say the two million prompts themselves were stolen; say only that bait credentials from the prompts were later used or found.",
+      "echo_of": null
+    },
+    {
+      "schema_version": 2,
+      "finding_id": "f002",
+      "target": {
+        "schema_version": 3,
+        "kind": "digest",
+        "story_id": null,
+        "section": null,
+        "digest_index": 1,
+        "field": "digest_sentence"
+      },
+      "criterion": "factual_grounding",
+      "severity": "major",
+      "quote": "Two million fake-credential prompts sent between July and November were stolen",
+      "fix_kind": "text_edit",
+      "instruction": "The fact-check contradicts this: the source says only that roughly two million prompts were sent. Rewrite to say that bait credentials sent in the prompts were stolen, and that three providers did not notice until told.",
+      "echo_of": "f001"
+    },
+    {
+      "schema_version": 2,
+      "finding_id": "f003",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_6262d6ef68cf3cbf",
+        "section": "pulse",
+        "digest_index": null,
+        "field": "take"
+      },
+      "criterion": "pulse_pick",
+      "severity": "minor",
+      "quote": "Open release of small models gives researchers a shared, inspectable base for comparing training methods.",
+      "fix_kind": "human",
+      "instruction": "The Pulse take is a generic statement about open releases and carries little editorial position. Consider whether a stronger Pulse story exists today, such as the Dragos story, or sharpen the take.",
+      "echo_of": null
+    },
+    {
+      "schema_version": 2,
+      "finding_id": "f004",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_b9bb6fa607a22de9",
+        "section": "big_picture",
+        "digest_index": null,
+        "field": "take"
+      },
+      "criterion": "take_shape",
+      "severity": "minor",
+      "quote": "Vendor security questionnaires now miss a gap: providers hosting your prompts have been breached without noticing.",
+      "fix_kind": "text_edit",
+      "instruction": "Rewrite as a single sentence without the colon. The take also shares its 'now ... where ... once' scaffold with several others in the issue; vary the frame.",
+      "echo_of": null
+    }
+  ],
+  "dropped_findings": [],
+  "prompt_version": "v1.3.0",
+  "thresholds_version": "v1.0-2026-08-02",
+  "llm_model": "claude-sonnet-5-5",
+  "issue_sha256": "78876ad9129b5b463dafc0e8e4f2742eae02a29e82c5b2a74841807f25d554f0",
+  "note": "verdict rule: major >= 1 (A reader would notice this. Ratifiable with notes, and worth a look before it ships.) | 1 echo(es) not counted: the same defect filed again in another field or under another criterion"
+}

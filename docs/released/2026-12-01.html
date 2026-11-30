@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Vector &mdash; Issue No. 93 &middot; 01 December 2026</title>
+<meta name="description" content="Ai2 releases five small, fully open models that handle 64,000-token documents on modest hardware. Issue No. 93 of AI Vector.">
+<meta name="theme-color" content="#faf9f5">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="mask-icon" href="../favicon.svg" color="#3b352d">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{
+  --paper:oklch(0.987 0.004 95);--paper-2:oklch(0.965 0.006 90);
+  /* --ink-3 is 0.55, NOT the palette's 0.56. Measured on --paper, 0.56 gives
+     4.49:1 -- a hundredth under the 4.5:1 AA floor for normal text, and the
+     dateline, caveats and footer are all normal text at 11px. 0.55 gives
+     4.68:1. Held deliberately; see the colour note in READING_EXPERIENCE.md. */
+  --ink:oklch(0.255 0.012 60);--ink-2:oklch(0.46 0.012 62);--ink-3:oklch(0.55 0.010 66);
+  --line:oklch(0.905 0.006 80);--line-2:oklch(0.845 0.008 78);
+  /* Accent: warm vermilion (~#9f3b2e), 6.45:1 on --paper. The palette rule is
+     never blue, navy or black as an accent -- every accent on this page runs
+     through this one token, so the swap is this line plus a:hover. */
+  --accent:oklch(0.49 0.135 30);
+  /* Sanctioned semantic triad, for badge surfaces we have not built yet:
+       rust  oklch(0.55 0.090 45)  -- 4.84:1 on --paper
+       amber oklch(0.54 0.085 72)  -- 4.95:1 on --paper
+       sage  oklch(0.52 0.075 156) -- 5.11:1 on --paper
+     Deliberately NOT declared as tokens: the evidence chip they were built
+     for is deleted, and dead tokens in a permanent artifact are what got us
+     here. The authoritative record lives in READING_EXPERIENCE.md. */
+  /* The text measure. One token, so the operator banner below can track the
+     column instead of restating its width. */
+  --measure:620px;
+  --serif:'Newsreader',Georgia,'Times New Roman',serif;
+  --mono:'IBM Plex Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--paper-2);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{font-family:var(--serif);color:var(--ink);font-size:18px;line-height:1.65}
+a{color:var(--accent)}a:hover{color:oklch(0.40 0.135 30)}
+.page{max-width:812px;margin:0 auto;background:var(--paper);box-shadow:0 1px 3px rgba(12,12,12,.04),0 12px 60px rgba(12,12,12,.06);padding:64px 96px 76px}
+.measure{max-width:var(--measure);margin:0 auto;width:100%}
+/* Inline code. Real summaries carry literal `backticks` (six occurrences in
+   the released archive); the `code_spans` filter turns them into this. */
+code{font-family:var(--mono);font-size:.85em;background:var(--paper-2);padding:.1em .3em;border-radius:2px}
+.kicker{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap}
+.kicker.accent{color:var(--accent)}
+.rule{height:2px;background:var(--ink);border:0;margin:0}
+.hr{height:1px;background:var(--line);border:0;margin:0}
+.tag{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.tag::before{content:'';width:14px;height:1.5px;background:var(--accent);display:inline-block}
+.src{position:relative;font-family:var(--mono);font-size:11px;color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line-2);padding-bottom:1px;white-space:nowrap}
+.src .arw{color:var(--accent)}
+/* Quiet navigation links. Same register as .src -- mono, ink-2, a hairline
+   underline from --line-2, accent on hover. Reusing that pattern rather than
+   inventing one keeps the page to a single "this is a link" signal. */
+.navlink{font-family:var(--mono);color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line-2);padding-bottom:1px;white-space:nowrap}
+.navlink:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.masthead{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+/* The lockup is the home link. No visual change: colour is inherited so the
+   wordmark stays ink and the slash keeps its accent, and there is no underline
+   and no hover shift -- a 32px masthead recolouring on hover would be loud. */
+.brand a,.brand a:hover{color:inherit;text-decoration:none}
+.brand{font-family:var(--serif);font-weight:500;font-size:32px;letter-spacing:-.02em;margin:0}
+/* The mark. Ink, never accent -- the accent is spent on the slash. An
+   inline-block on the text baseline leaves .masthead's baseline alignment
+   (and so the meta line on the right) exactly where it was. */
+.brand .mark{display:inline-block;width:22px;height:22px;margin-right:14px;vertical-align:baseline;color:var(--ink)}
+.brand .mark svg{display:block;width:100%;height:100%;fill:currentColor}
+.brand .slash{color:var(--accent)}
+.mast-meta{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);white-space:nowrap}
+.mast-meta .navlink{font-size:11.5px}
+.skim-head,.full-head{display:flex;align-items:baseline;gap:12px;margin-bottom:16px}
+.skim-head .hr,.full-head .hr{flex:1}
+.skim p{margin:0 0 13px;font-size:18px;line-height:1.55}
+.skim p:last-child{margin-bottom:0}
+.skim strong{font-weight:600}
+.skim span{color:var(--ink-2)}
+h1{margin:0;font-weight:500;font-size:35px;line-height:1.12;letter-spacing:-.015em}
+.takeaway{margin:0;font-size:18.5px;line-height:1.65;font-weight:600}
+.dek{margin:0;font-size:17.5px;line-height:1.65;color:var(--ink-2)}
+.dek em{color:var(--ink-3)}
+.story-meta{display:flex;align-items:center;gap:18px;margin-top:2px}
+.story-meta .src{margin-left:auto}
+.section-head{border-top:2px solid var(--ink);padding-top:20px}
+.section-head .row{display:flex;align-items:baseline;justify-content:space-between}
+.section-head h2{margin:0;font-weight:500;font-size:27.5px;letter-spacing:-.01em}
+.section-head .synthesis{margin:12px 0 0;font-style:italic;font-size:17px;line-height:1.55;color:var(--ink-2)}
+article h3{margin:0;font-weight:500;font-size:24px;line-height:1.2;letter-spacing:-.008em}
+article .takeaway{font-size:18px}
+article .dek{font-size:17.5px}
+.stack{display:flex;flex-direction:column;gap:12px}
+/* Stack rhythm: 12px holds headline+take together as one co-read unit; the
+   extra 6px opens the gap to 18px before the summary, so the eye sees a
+   group and then a body, not three evenly spaced paragraphs. */
+.stack>.takeaway{margin-bottom:6px}
+.gap14{display:flex;flex-direction:column;gap:14px}
+.issue{display:flex;flex-direction:column;gap:42px}
+.section{display:flex;flex-direction:column;gap:32px}
+/* Colophon: wordmark, by-line, ethos packed left on a 14px rhythm, with the
+   archive link pushed to the right edge by margin-left:auto -- the same trick
+   .story-meta .src already uses, so the page has one alignment idiom. Wraps
+   on narrow screens instead of overflowing. */
+footer.colophon{border-top:2px solid var(--ink);padding-top:16px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;row-gap:8px}
+footer.colophon .brand-sm{font-weight:500;font-size:19px}
+footer.colophon .by{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+footer.colophon .ethos{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+footer.colophon .navlink{font-size:11px}
+/* The two nav links travel as one unit so a narrow measure wraps them
+   together to the next line rather than splitting them across two. */
+footer.colophon .colo-nav{margin-left:auto;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+@media(max-width:720px){.page{padding:44px 24px 52px}h1{font-size:28.5px}article h3{font-size:21px}.story-meta{flex-wrap:wrap}.story-meta .src{margin-left:0}
+/* Tap target. The visible source link is ~13px tall, far under the 44px
+   minimum. This overlay grows the hit area without moving a pixel of the
+   meta row: vertical padding plus a negative margin would have dragged the
+   border-bottom underline ~16px away from the text it underlines. */
+.src::after{content:'';position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);height:44px}}
+/* Phone. Without this the measure fell to roughly 38 characters per line. */
+@media(max-width:480px){.page{padding:34px 16px 44px}body{font-size:17px}h1{font-size:29px}article h3{font-size:21px}
+/* The meta line gained "All issues" and can no longer be guaranteed to fit on
+   one line on a small phone. Let it wrap rather than overflow the page. */
+.mast-meta{white-space:normal}}
+</style>
+</head>
+<body>
+<main class="page">
+<div class="issue">
+
+<header class="measure">
+  <div class="masthead">
+    <div class="brand"><a href="../index.html"><span class="mark" aria-hidden="true"><svg viewBox="0 0 100 100" role="presentation"><path fill-rule="evenodd" fill="currentColor" d="M0 0L100 0L100 100L0 100ZM18.37 0L36.37 84.7L100 16.46L100 0L93.47 0L45.63 51.3L34.72 0Z"/></svg></span>AI<span class="slash">/</span>Vector</a></div>
+    <span class="mast-meta">No. 93 &middot; 01 Dec &middot; 4 min &middot; <a class="navlink" href="../index.html">All issues &rarr;</a></span>
+  </div>
+  <hr class="rule" style="margin-top:14px">
+</header>
+
+<section class="measure">
+  <div class="skim-head"><span class="kicker accent">The 30-second read</span><hr class="hr"></div>
+  <div class="skim">
+    <p><strong>Ai2&#39;s tiny models match bigger rivals.</strong> <span>Its 2.7B Olmicro scores 56.5 against SmolLM3 3B&#39;s 56.7, using under half the training tokens.</span></p>
+    <p><strong>Dragos&#39;s bait exposed three breached providers.</strong> <span>Two million fake-credential prompts sent between July and November were stolen, and none of the three providers noticed until told.</span></p>
+    <p><strong>Anthropic&#39;s SDK update changes proxy routing.</strong> <span>In version 2.14.0, an explicit proxy setting now overrides environment variables, so NO_PROXY hosts get routed through your proxy.</span></p>
+    <p><strong>Forgetting tests do not stop leaks.</strong> <span>Microsoft found the best of six unlearning methods still leaked targeted facts in 72.8% of adversarial attempts.</span></p>
+  </div>
+</section>
+
+<section class="measure gap14">
+  <div class="full-head"><span class="kicker">The full read</span><hr class="hr"></div>
+  <div class="kicker accent" style="margin-top:10px">The Pulse &middot; Story of the day</div>
+  <h1>Ai2 releases five small, fully open models that handle 64,000-token documents on modest hardware</h1>
+  <p class="takeaway">Open release of small models gives researchers a shared, inspectable base for comparing training methods.</p>
+  <p class="dek">Ai2&#39;s Olmicro suite spans 275 million to 2.7 billion parameters, with data, code and 1,707 training checkpoints all public. The 2.7B model scores 56.5, level with SmolLM3 3B&#39;s 56.7, on under half the training tokens. A hybrid design cuts long-input memory. Small open models are closing the gap with larger ones by training more efficiently, not by growing.</p>
+  <div class="story-meta">
+    <a class="src" href="https://huggingface.co/blog/allenai/olmicro" target="_blank" rel="noreferrer">huggingface.co <span class="arw">&rarr;</span></a>
+  </div>
+</section>
+<section class="section big_picture">
+  <div class="section-head measure">
+    <div class="row"><h2>The Big Picture</h2><span class="kicker">2 stories</span></div>
+    <p class="synthesis">Both stories show the companies that host or build AI models discovering their own security gaps late, one through an outside researcher&#39;s bait prompts, the other through a self-imposed pause. For buyers, the provider&#39;s internal assurance now looks like the weakest evidence on offer.</p>
+  </div>
+  <article class="measure stack">
+    <h3>Dragos bait prompts exposed breaches at three AI inference providers</h3>
+    <p class="takeaway">Vendor security questionnaires now miss a gap: providers hosting your prompts have been breached without noticing.</p>
+    <p class="dek">Dragos sent roughly two million bait prompts, laced with fake credentials including AWS keys, to AI services between July and November. Stolen information was found from one tested provider, and it did not notice until notified. Some stolen keys came from requests rejected before any model ran, so attackers sat at the front door. When your prompts carry secrets, who in your organisation owns checking what your inference providers actually detect?</p>
+    <div class="story-meta"><span class="tag">act</span>
+      <a class="src" href="https://www.securityweek.com/ai-inference-providers-failed-to-detect-hacking-and-prompt-theft-says-dragos/" target="_blank" rel="noreferrer">securityweek.com <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>Anthropic pushes its next model&#39;s training back six weeks to fix security and alignment</h3>
+    <p class="takeaway">Frontier release calendars now bend to security readiness, where vendor roadmaps once ran on competitive cadence alone.</p>
+    <p class="dek">Anthropic will move pretraining of its next model from November to January, with more than 100 staff shifting to alignment and security work. Amodei also cites locked-down computing clusters to stop weight theft. OpenAI paused six weeks in September. If your product launch date depends on one of these vendors&#39; next models, who owns the cost when that model slips and a rival ships first?</p>
+    <div class="story-meta"><span class="tag">discuss</span>
+      <a class="src" href="https://arstechnica.com/ai/2026/11/anthropic-delays-ai-model-training-to-address-safety-self-improvement-concerns/" target="_blank" rel="noreferrer">arstechnica.com <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+</section>
+
+<section class="section hands_on">
+  <div class="section-head measure">
+    <div class="row"><h2>Hands-On</h2><span class="kicker">5 stories</span></div>
+    <p class="synthesis">Most of these releases come with a number the vendor measured itself: NVIDIA&#39;s 10 of 20 baseline, IBM&#39;s pages per second, Google&#39;s 70% utilisation. Only the Anthropic SDK change and the Vercel approval step can be checked in an afternoon, so start there.</p>
+  </div>
+  <article class="measure stack">
+    <h3>NVIDIA&#39;s tutorial trains a browser agent from pass-or-fail rewards and tests it on held-out tasks</h3>
+    <p class="takeaway">Agent customisation now starts from a scored workflow environment, where teams once tuned on prompts and hunches.</p>
+    <p class="dek">NVIDIA&#39;s tutorial post-trains Nemotron 3.5 Super VL on a support-desk browser workflow using NeMo Gym and NeMo RL, with reinforcement learning from verifiable rewards. The untrained baseline completes 10 of 20 validation tasks. Environment code and the support-workflow-v1 dataset are public. Reset your test app and verify one known success and one known failure before training anything.</p>
+    <div class="story-meta"><span class="tag">try</span>
+      <a class="src" href="https://developer.nvidia.com/blog/post-train-nvidia-nemotron-3-5-super-vl-for-specialized-computer-use-agents/" target="_blank" rel="noreferrer">developer.nvidia.com <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>IBM open-sources document readers that keep tables, formulas and reading order intact in one pass</h3>
+    <p class="takeaway">Document ingestion no longer needs separate layout, table and formula tools stitched together before text reaches search.</p>
+    <p class="dek">IBM&#39;s Granite Docling V2 ships two open models, 2B and 500M, that convert a page into structured output in one step. The 500M runs at 18.49 pages per second on a single GPU. Weights are Apache 2.0, and run on vLLM. Run the 500M on your messiest scanned reports before re-chunking your retrieval pipeline.</p>
+    <div class="story-meta"><span class="tag">try</span>
+      <a class="src" href="https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models" target="_blank" rel="noreferrer">huggingface.co <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>Anthropic&#39;s Python SDK fixes a proxy bug that may reroute traffic you meant to bypass</h3>
+    <p class="takeaway">An explicit proxy setting now overrides environment variables, so NO_PROXY hosts get routed through the proxy anyway.</p>
+    <p class="dek">Anthropic&#39;s Python SDK v2.14.0 adds Google-managed data controls for Google Cloud projects and user profiles, plus compliance review case APIs. The proxy fix matters more: an explicit proxy= setting now overrides environment variables, so hosts listed in NO_PROXY go through your proxy. Already pinned to v2.13? Test egress rules, then add mounts={&#34;all://that.host&#34;: None} where needed.</p>
+    <div class="story-meta"><span class="tag">try</span>
+      <a class="src" href="https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.14.0" target="_blank" rel="noreferrer">github.com <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>Vercel lets coding agents investigate firewall traffic and stage security rule changes for human approval</h3>
+    <p class="takeaway">Firewall rule changes no longer need a dashboard session; agents draft them and humans approve the diff.</p>
+    <p class="dek">Vercel&#39;s CLI now lets agents read Firewall traffic and alerts with --json output, then toggle managed rulesets such as the OWASP Core Ruleset and AI Bots. Changes stay drafts until a human approves vercel firewall publish. Install the vercel-firewall skill and have an agent turn on AI Bots in log mode on a test project.</p>
+    <div class="story-meta"><span class="tag">try</span>
+      <a class="src" href="https://vercel.com/changelog/agents-can-now-investigate-and-manage-vercel-firewall-from-the-cli" target="_blank" rel="noreferrer">vercel.com <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>Google&#39;s open-source MaxText can now train language models on 14 million tokens of context</h3>
+    <p class="takeaway">Million-token training runs no longer hit an attention-memory wall on every chip; sequences now shard across TPUs.</p>
+    <p class="dek">MaxText 0.2.4 adds four context-parallelism strategies, which split a long sequence across chips instead of holding all of it on each one. On Llama 3.1 8B, Google reports 70% hardware utilisation up to 4 million tokens on TPUs. Code is on GitHub, PyPI and DockerHub. Benchmark Ring Attention against All-Gather on your longest sequence this week.</p>
+    <div class="story-meta"><span class="tag">try</span>
+      <a class="src" href="https://www.infoq.com/news/2026/11/google-long-context-training/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=AI%2C+ML+%26+Data+Engineering" target="_blank" rel="noreferrer">infoq.com <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+</section>
+
+<section class="section currents">
+  <div class="section-head measure">
+    <div class="row"><h2>Currents</h2><span class="kicker">6 items</span></div>
+    <p class="synthesis">Each item here is a measurement or yardstick being proposed for something that used to be judged by feel: forgetting, fleet maintenance, training pace, value spillover, local climate risk. Most rest on one lab&#39;s own tests, so they sit here until someone outside reproduces them.</p>
+  </div>
+  <article class="measure stack">
+    <h3>Microsoft finds AI models that pass &#39;forgetting&#39; tests still leak the facts under clever prompting</h3>
+    <p class="takeaway">Deletion attestations now need adversarial prompt tests, where a high forgetting score once counted as proof.</p>
+    <p class="dek">Microsoft Research tested six unlearning methods on Llama-3.2-3B-Instruct. The best at forgetting still leaked targeted facts in 72.8% to 84.3% of adversarial attempts, against 87.5% for a model that never tried. Authority claims worked best; other languages leaked about 3%. Microsoft&#39;s test covers six unlearning methods on one 3B-parameter Llama model, with leak rates measured under adversarial prompting.</p>
+    <div class="story-meta"><span class="tag">watch</span>
+      <a class="src" href="https://www.microsoft.com/en-us/research/blog/forgotten-or-just-hidden-stress-testing-how-ai-models-unlearn/" target="_blank" rel="noreferrer">microsoft.com <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>iFood runs coding agents across 15,000 repositories for four US cents a run</h3>
+    <p class="takeaway">Fleet-wide dependency fixes now get priced per run at four cents, where teams once budgeted engineer-days per repository.</p>
+    <p class="dek">If this holds at scale, repository chores become API calls. iFood&#39;s engineers say their Remote Agents Platform has completed 25,000 runs on GPT-5.6 Luna in isolated sandboxes, with merge requests returned and security fixes more than doubling. The figures come from an OpenAI customer story, but the architecture (fixed steps around one agentic step) is reusable.</p>
+    <div class="story-meta"><span class="tag">watch</span>
+      <a class="src" href="https://openai.com/business/customer-stories/ifood" target="_blank" rel="noreferrer">openai.com <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>OpenAI publishes its pretraining loss curve and proposes a shared limit on frontier training</h3>
+    <p class="takeaway">Frontier labs now have a public yardstick for pacing training, where self-regulation once had no shared measurement.</p>
+    <p class="dek">OpenAI&#39;s chief scientist plotted five years of base-model perplexity (how surprised a model is by the next word; lower is better), from about 0.99 for GPT-3.5 to roughly 0.76 for GPT-6 Astra. He proposes labs agree a first training limit with exit criteria. Microsoft has joined, reporting 0.819; Anthropic has not.</p>
+    <div class="story-meta"><span class="tag">watch</span>
+      <a class="src" href="https://latent.space/p/ainews-jensen-is-back-and-openai-shows-its-pretraining-curve-joined-by-microsoft/" target="_blank" rel="noreferrer">latent.space <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>Carnegie Mellon researchers predict which values a model picks up when trained on others</h3>
+    <p class="takeaway">Alignment target reviews now have a spillover forecast to check, where wording was once judged by reading it.</p>
+    <p class="dek">If this holds, alignment teams could forecast side effects before training. Carnegie Mellon researchers trained separate checkpoints on 66 values from Claude&#39;s Constitution, then found that model-activation representations (persona vectors) predict spillover better than text-description embeddings. More coherent alignment targets also held their values better when a conversation was prefilled to push against them.</p>
+    <div class="story-meta"><span class="tag">watch</span>
+      <a class="src" href="https://blog.ml.cmu.edu/2026/11/30/predicting-alignment-generalization-with-value-representations/" target="_blank" rel="noreferrer">blog.ml.cmu.edu <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>Google open-sources a climate model that turns coarse projections into local hurricane and heatwave risk</h3>
+    <p class="takeaway">Local climate-risk maps no longer depend on costly regional physics runs or statistical shortcuts that distort humid heat.</p>
+    <p class="dek">Google Research&#39;s GenFocal, published in Nature Machine Intelligence, sharpens coarse climate simulations into 25-kilometre regional weather. Over ten simulated Atlantic years it generated 80 hurricanes against 78 observed, where raw output managed 17. Code, checkpoints and downscaled datasets are public, so insurers can test it on their own exposure.</p>
+    <div class="story-meta"><span class="tag">watch</span>
+      <a class="src" href="https://research.google/blog/bringing-climate-risk-into-focus-with-genfocal/" target="_blank" rel="noreferrer">research.google <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>OpenAI uses Codex agents to upgrade its Spark data fleet, after building safety systems first</h3>
+    <p class="takeaway">Platform migrations now get shadow-run guardrails built first, where teams once scripted fixed playbooks for every failure.</p>
+    <p class="dek">At QCon, OpenAI&#39;s data infrastructure manager described Codex agents migrating jobs to a new Spark version across millions of cores. Safeguards came first: a shadow-run service on low-priority queues, a configuration override service, and a validation skill. Failed jobs auto-roll back. OpenAI has described the setup publicly at QCon, but the talk offered no figures on success rates or savings.</p>
+    <div class="story-meta"><span class="tag">watch</span>
+      <a class="src" href="https://www.infoq.com/news/2026/11/openai-spark-fleet/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=AI%2C+ML+%26+Data+Engineering" target="_blank" rel="noreferrer">infoq.com <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+</section>
+
+<footer class="colophon measure">
+  <span class="brand-sm">AI<span class="slash" style="color:var(--accent)">/</span>Vector</span><span class="by"><a class="navlink" href="https://armanabrahamyan.com">Arman Abrahamyan</a></span>
+  <span class="ethos">Curated, not aggregated. AI-drafted, human-accountable.</span>
+  <span class="colo-nav"><a class="navlink" href="../how-its-made.html">how it's made &rarr;</a><a class="navlink" href="../index.html">all issues &rarr;</a></span>
+</footer>
+
+</div>
+</main>
+<script data-goatcounter="https://aivector.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
