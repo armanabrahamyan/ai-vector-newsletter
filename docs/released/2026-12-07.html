@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Vector &mdash; Issue No. 94 &middot; 07 December 2026</title>
+<meta name="description" content="Route coding agents to Amazon&#39;s trillion-parameter open-weight model through one gateway setting. Issue No. 94 of AI Vector.">
+<meta name="theme-color" content="#faf9f5">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="mask-icon" href="../favicon.svg" color="#3b352d">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{
+  --paper:oklch(0.987 0.004 95);--paper-2:oklch(0.965 0.006 90);
+  /* --ink-3 is 0.55, NOT the palette's 0.56. Measured on --paper, 0.56 gives
+     4.49:1 -- a hundredth under the 4.5:1 AA floor for normal text, and the
+     dateline, caveats and footer are all normal text at 11px. 0.55 gives
+     4.68:1. Held deliberately; see the colour note in READING_EXPERIENCE.md. */
+  --ink:oklch(0.255 0.012 60);--ink-2:oklch(0.46 0.012 62);--ink-3:oklch(0.55 0.010 66);
+  --line:oklch(0.905 0.006 80);--line-2:oklch(0.845 0.008 78);
+  /* Accent: warm vermilion (~#9f3b2e), 6.45:1 on --paper. The palette rule is
+     never blue, navy or black as an accent -- every accent on this page runs
+     through this one token, so the swap is this line plus a:hover. */
+  --accent:oklch(0.49 0.135 30);
+  /* Sanctioned semantic triad, for badge surfaces we have not built yet:
+       rust  oklch(0.55 0.090 45)  -- 4.84:1 on --paper
+       amber oklch(0.54 0.085 72)  -- 4.95:1 on --paper
+       sage  oklch(0.52 0.075 156) -- 5.11:1 on --paper
+     Deliberately NOT declared as tokens: the evidence chip they were built
+     for is deleted, and dead tokens in a permanent artifact are what got us
+     here. The authoritative record lives in READING_EXPERIENCE.md. */
+  /* The text measure. One token, so the operator banner below can track the
+     column instead of restating its width. */
+  --measure:620px;
+  --serif:'Newsreader',Georgia,'Times New Roman',serif;
+  --mono:'IBM Plex Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--paper-2);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{font-family:var(--serif);color:var(--ink);font-size:18px;line-height:1.65}
+a{color:var(--accent)}a:hover{color:oklch(0.40 0.135 30)}
+.page{max-width:812px;margin:0 auto;background:var(--paper);box-shadow:0 1px 3px rgba(12,12,12,.04),0 12px 60px rgba(12,12,12,.06);padding:64px 96px 76px}
+.measure{max-width:var(--measure);margin:0 auto;width:100%}
+/* Inline code. Real summaries carry literal `backticks` (six occurrences in
+   the released archive); the `code_spans` filter turns them into this. */
+code{font-family:var(--mono);font-size:.85em;background:var(--paper-2);padding:.1em .3em;border-radius:2px}
+.kicker{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap}
+.kicker.accent{color:var(--accent)}
+.rule{height:2px;background:var(--ink);border:0;margin:0}
+.hr{height:1px;background:var(--line);border:0;margin:0}
+.tag{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.tag::before{content:'';width:14px;height:1.5px;background:var(--accent);display:inline-block}
+.src{position:relative;font-family:var(--mono);font-size:11px;color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line-2);padding-bottom:1px;white-space:nowrap}
+.src .arw{color:var(--accent)}
+/* Quiet navigation links. Same register as .src -- mono, ink-2, a hairline
+   underline from --line-2, accent on hover. Reusing that pattern rather than
+   inventing one keeps the page to a single "this is a link" signal. */
+.navlink{font-family:var(--mono);color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line-2);padding-bottom:1px;white-space:nowrap}
+.navlink:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.masthead{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+/* The lockup is the home link. No visual change: colour is inherited so the
+   wordmark stays ink and the slash keeps its accent, and there is no underline
+   and no hover shift -- a 32px masthead recolouring on hover would be loud. */
+.brand a,.brand a:hover{color:inherit;text-decoration:none}
+.brand{font-family:var(--serif);font-weight:500;font-size:32px;letter-spacing:-.02em;margin:0}
+/* The mark. Ink, never accent -- the accent is spent on the slash. An
+   inline-block on the text baseline leaves .masthead's baseline alignment
+   (and so the meta line on the right) exactly where it was. */
+.brand .mark{display:inline-block;width:22px;height:22px;margin-right:14px;vertical-align:baseline;color:var(--ink)}
+.brand .mark svg{display:block;width:100%;height:100%;fill:currentColor}
+.brand .slash{color:var(--accent)}
+.mast-meta{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);white-space:nowrap}
+.mast-meta .navlink{font-size:11.5px}
+.skim-head,.full-head{display:flex;align-items:baseline;gap:12px;margin-bottom:16px}
+.skim-head .hr,.full-head .hr{flex:1}
+.skim p{margin:0 0 13px;font-size:18px;line-height:1.55}
+.skim p:last-child{margin-bottom:0}
+.skim strong{font-weight:600}
+.skim span{color:var(--ink-2)}
+h1{margin:0;font-weight:500;font-size:35px;line-height:1.12;letter-spacing:-.015em}
+.takeaway{margin:0;font-size:18.5px;line-height:1.65;font-weight:600}
+.dek{margin:0;font-size:17.5px;line-height:1.65;color:var(--ink-2)}
+.dek em{color:var(--ink-3)}
+.story-meta{display:flex;align-items:center;gap:18px;margin-top:2px}
+.story-meta .src{margin-left:auto}
+.section-head{border-top:2px solid var(--ink);padding-top:20px}
+.section-head .row{display:flex;align-items:baseline;justify-content:space-between}
+.section-head h2{margin:0;font-weight:500;font-size:27.5px;letter-spacing:-.01em}
+.section-head .synthesis{margin:12px 0 0;font-style:italic;font-size:17px;line-height:1.55;color:var(--ink-2)}
+article h3{margin:0;font-weight:500;font-size:24px;line-height:1.2;letter-spacing:-.008em}
+article .takeaway{font-size:18px}
+article .dek{font-size:17.5px}
+.stack{display:flex;flex-direction:column;gap:12px}
+/* Stack rhythm: 12px holds headline+take together as one co-read unit; the
+   extra 6px opens the gap to 18px before the summary, so the eye sees a
+   group and then a body, not three evenly spaced paragraphs. */
+.stack>.takeaway{margin-bottom:6px}
+.gap14{display:flex;flex-direction:column;gap:14px}
+.issue{display:flex;flex-direction:column;gap:42px}
+.section{display:flex;flex-direction:column;gap:32px}
+/* Colophon: wordmark, by-line, ethos packed left on a 14px rhythm, with the
+   archive link pushed to the right edge by margin-left:auto -- the same trick
+   .story-meta .src already uses, so the page has one alignment idiom. Wraps
+   on narrow screens instead of overflowing. */
+footer.colophon{border-top:2px solid var(--ink);padding-top:16px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;row-gap:8px}
+footer.colophon .brand-sm{font-weight:500;font-size:19px}
+footer.colophon .by{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+footer.colophon .ethos{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+footer.colophon .navlink{font-size:11px}
+/* The two nav links travel as one unit so a narrow measure wraps them
+   together to the next line rather than splitting them across two. */
+footer.colophon .colo-nav{margin-left:auto;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+@media(max-width:720px){.page{padding:44px 24px 52px}h1{font-size:28.5px}article h3{font-size:21px}.story-meta{flex-wrap:wrap}.story-meta .src{margin-left:0}
+/* Tap target. The visible source link is ~13px tall, far under the 44px
+   minimum. This overlay grows the hit area without moving a pixel of the
+   meta row: vertical padding plus a negative margin would have dragged the
+   border-bottom underline ~16px away from the text it underlines. */
+.src::after{content:'';position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);height:44px}}
+/* Phone. Without this the measure fell to roughly 38 characters per line. */
+@media(max-width:480px){.page{padding:34px 16px 44px}body{font-size:17px}h1{font-size:29px}article h3{font-size:21px}
+/* The meta line gained "All issues" and can no longer be guaranteed to fit on
+   one line on a small phone. Let it wrap rather than overflow the page. */
+.mast-meta{white-space:normal}}
+</style>
+</head>
+<body>
+<main class="page">
+<div class="issue">
+
+<header class="measure">
+  <div class="masthead">
+    <div class="brand"><a href="../index.html"><span class="mark" aria-hidden="true"><svg viewBox="0 0 100 100" role="presentation"><path fill-rule="evenodd" fill="currentColor" d="M0 0L100 0L100 100L0 100ZM18.37 0L36.37 84.7L100 16.46L100 0L93.47 0L45.63 51.3L34.72 0Z"/></svg></span>AI<span class="slash">/</span>Vector</a></div>
+    <span class="mast-meta">No. 94 &middot; 07 Dec &middot; 5 min &middot; <a class="navlink" href="../index.html">All issues &rarr;</a></span>
+  </div>
+  <hr class="rule" style="margin-top:14px">
+</header>
+
+<section class="measure">
+  <div class="skim-head"><span class="kicker accent">The 30-second read</span><hr class="hr"></div>
+  <div class="skim">
+    <p><strong>Amazon&#39;s Ergo is one setting away.</strong> <span>Vercel&#39;s gateway now serves Ergo 1.0, a 1.1T-parameter open model with 55B active per token, at provider pricing.</span></p>
+    <p><strong>Hugging Face adapters lift Terminal-Bench.</strong> <span>Training a small LoRA inside the Pi agent took Qwen3.8-27B from 39% to 55% on Terminal-Bench 2.1.</span></p>
+    <p><strong>Retries reshuffled Databricks&#39; coding leaderboard.</strong> <span>With five attempts allowed, GPT-6 Sol finished 5 points ahead of Sonnet 5 after trailing by nearly 10 on attempt one.</span></p>
+  </div>
+</section>
+
+<section class="measure gap14">
+  <div class="full-head"><span class="kicker">The full read</span><hr class="hr"></div>
+  <div class="kicker accent" style="margin-top:10px">The Pulse &middot; Story of the day</div>
+  <h1>Route coding agents to Amazon&#39;s trillion-parameter open-weight model through one gateway setting</h1>
+  <p class="takeaway">Coding-agent shortlists now include a hyperscaler&#39;s open-weight reasoning model, where they once listed only closed vendors.</p>
+  <p class="dek">Amazon&#39;s Ergo 1.0 is now callable through Vercel&#39;s AI Gateway as amazon/ergo-1.0. It is an open-weight mixture-of-experts reasoning model with 1.1T parameters, 55B active per token, and a 1M-token context window, built for agentic coding. The gateway adds no markup on provider pricing, so price it against your closed-model contract.</p>
+  <div class="story-meta">
+    <a class="src" href="https://vercel.com/changelog/ergo-1-0-now-available-on-ai-gateway" target="_blank" rel="noreferrer">vercel.com <span class="arw">&rarr;</span></a>
+  </div>
+</section>
+<section class="section big_picture">
+  <div class="section-head measure">
+    <div class="row"><h2>The Big Picture</h2><span class="kicker">1 story</span></div>
+  </div>
+  <article class="measure stack">
+    <h3>The NSA tells agencies to migrate to post-quantum cryptography now, after AI labs flagged weaknesses</h3>
+    <p class="takeaway">Cryptography inventories now treat 256-bit elliptic curves as liabilities, where they were the safe default last year.</p>
+    <p class="dek">After frontier AI companies privately disclosed discoveries weakening some cryptography, the NSA urged immediate migration. Its inventory list singles out P-256 and Ed25519 curves, not RSA, and allows the X25519MLKEM768 hybrid key exchange. CISA calls the threat not immediate. When your certificates rely on P-256, who owns the migration deadline?</p>
+    <div class="story-meta"><span class="tag">act</span>
+      <a class="src" href="https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html" target="_blank" rel="noreferrer">schneier.com <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+</section>
+
+<section class="section hands_on">
+  <div class="section-head measure">
+    <div class="row"><h2>Hands-On</h2><span class="kicker">5 stories</span></div>
+    <p class="synthesis">Four of these five items are open-weight models that already sit behind a package, gateway or runtime you probably use, so trying them costs an afternoon. The one measured gain, Hugging Face&#39;s 39% to 55%, comes from its own test.</p>
+  </div>
+  <article class="measure stack">
+    <h3>Alibaba&#39;s Qwen releases an open multimodal model that runs only 3.8 billion parameters per word</h3>
+    <p class="takeaway">Local multimodal workloads no longer need a small model&#39;s quality ceiling; a 1M-token window now fits Apache-licensed weights.</p>
+    <p class="dek">Qwen4-35B-A3B is a mixture-of-experts model (35B total, ~3.8B active per token) that reads text, images and video across a 1M-token context. Weights are Apache-2.0 on Hugging Face, with day-0 support in transformers, llama.cpp, vLLM and MLX. Run it in llama.cpp on your own hardware and compare its quality at &#34;low&#34; reasoning effort against your current local model; the benchmarks come from Qwen&#39;s model card.</p>
+    <div class="story-meta"><span class="tag">try</span>
+      <a class="src" href="https://huggingface.co/blog/qwen4" target="_blank" rel="noreferrer">huggingface.co <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>Alibaba&#39;s first open Qwen4 model reads a million tokens and runs through Vercel&#39;s gateway</h3>
+    <p class="takeaway">Long-context agent work no longer requires a closed frontier model; Apache-licensed weights now handle million-token sessions.</p>
+    <p class="dek">Qwen4-35B-A3B, Alibaba&#39;s first open-weight Qwen4 model, is Apache 2.0 licensed and callable on Vercel&#39;s AI Gateway as alibaba/qwen4-35b-a3b. A mixture-of-experts design activates only 3B of 35B parameters per token, with a 1M-token window. Swap it into one long-running agent session and compare tokens used per finished task against your current model.</p>
+    <div class="story-meta"><span class="tag">try</span>
+      <a class="src" href="https://vercel.com/changelog/qwen4-35b-a3b-now-available-on-ai-gateway" target="_blank" rel="noreferrer">vercel.com <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>Hugging Face trains small add-on adapters inside the coding agent a model will actually run in</h3>
+    <p class="takeaway">Agent tuning now happens inside the shipping harness; teams once tuned against reimplemented loops that behave differently.</p>
+    <p class="dek">Hugging Face&#39;s harness adapters train a LoRA (a small add-on layer) with reinforcement learning inside the shipping agent, base model frozen. According to Hugging Face, Qwen3.8-27B under Pi rises from 39% to 55% on Terminal-Bench 2.1 with half the tokens. Adapters, data and recipe are public. Pi users: pull the Pi adapter and rerun your own tasks.</p>
+    <div class="story-meta"><span class="tag">try</span>
+      <a class="src" href="https://www.infoq.com/news/2026/12/huggingface-harness-adapters/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=AI%2C+ML+%26+Data+Engineering" target="_blank" rel="noreferrer">infoq.com <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>Vercel adds MiniMax&#39;s 3-trillion-parameter open model, built for coding and computer-use agents</h3>
+    <p class="takeaway">Open-weight models at frontier scale now reach coding agents through one gateway setting, not a self-hosted cluster.</p>
+    <p class="dek">MiniMax M4, an open-weight multimodal reasoning model, is now on Vercel&#39;s AI Gateway. It activates only a small share of its 3T parameters per token, and a new image encoding cuts visual tokens. Zero Data Retention arrives as more providers support it. Set minimax/minimax-m4 in Claude Code or Cursor and rerun one long-horizon coding task you already have.</p>
+    <div class="story-meta"><span class="tag">try</span>
+      <a class="src" href="https://vercel.com/changelog/minimax-m4-now-available-on-ai-gateway" target="_blank" rel="noreferrer">vercel.com <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>Google&#39;s open medical model can now call hospital tools and run on-premises</h3>
+    <p class="takeaway">Clinical agent prototypes no longer need a closed API; patient data can stay inside the hospital&#39;s own servers.</p>
+    <p class="dek">MedGemma 2, built on Gemma 4, adds native tool calling: it decides when it needs more data, queries sources such as drug-interaction databases or patient records, and reasons over the results across turns. It comes in server and edge sizes and runs in Ollama, llama.cpp, MLX and vLLM. Google&#39;s HAI-DEF Cookbook has code examples. Prototype one record-lookup agent on your own infrastructure, and keep clinical validation in scope.</p>
+    <div class="story-meta"><span class="tag">try</span>
+      <a class="src" href="https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/" target="_blank" rel="noreferrer">research.google <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+</section>
+
+<section class="section currents">
+  <div class="section-head measure">
+    <div class="row"><h2>Currents</h2><span class="kicker">8 items</span></div>
+    <p class="synthesis">Most of these items move cost or quality out of the model itself and into the scaffolding around it: memory consolidation, retry rules, generated scripts, storage routing, inline screening. Several rest on a vendor&#39;s own benchmark, which is why they sit here.</p>
+  </div>
+  <article class="measure stack">
+    <h3>Anthropic is teaching Claude to consolidate its memories between sessions, the way people do in sleep</h3>
+    <p class="takeaway">Agent memory design now centres on between-session consolidation, where most teams only append transcripts to a log.</p>
+    <p class="dek">Anthropic&#39;s engineering study, The Components of Agent Memory, tests agents on Pokémon, retrieval across 420 million tokens and legal drafting. Its &#34;dreaming&#34; idea has the agent revisit past sessions, spot mistakes and reorganise what it keeps. Per the LLMQuant write-up, memory management may matter as much as the underlying model.</p>
+    <div class="story-meta"><span class="tag">watch</span>
+      <a class="src" href="https://llmquant.substack.com/p/the-next-ai-gold-rush-is-memory-why" target="_blank" rel="noreferrer">llmquant.substack.com <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>Google researchers train reasoning models from question-answer pairs alone, skipping hand-annotated rationales</h3>
+    <p class="takeaway">Reasoning-model post-training no longer needs annotated traces to escape a cold start; question-answer pairs now suffice.</p>
+    <p class="dek">Google Research&#39;s commitment tuning replaces the usual two-stage recipe with one dial between supervised fine-tuning and reinforcement learning. Its GARL algorithm amplifies gradients on questions the model almost never solves. On Qwen 3 0.6B, plain GRPO scored zero accuracy on FinQA, while commitment at 0.75 or above escaped. Experiments cover text question-answering only.</p>
+    <div class="story-meta"><span class="tag">watch</span>
+      <a class="src" href="https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/" target="_blank" rel="noreferrer">research.google <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>Databricks finds letting coding agents retry changes which model tops the leaderboard</h3>
+    <p class="takeaway">Model selection by first-attempt score now competes with retry-adjusted rankings, where the order can flip.</p>
+    <p class="dek">Worth watching: Databricks&#39; &#34;Try Again&#34; test tells a failing agent only how many checks passed, then allows up to five attempts. On SWE-bench-Live, Sonnet 5 led GPT-6 Sol by nearly 10 points on attempt one; GPT-6 Sol finished 5 ahead. On Databricks&#39; own internal benchmark, three models converged at 95-97%.</p>
+    <div class="story-meta"><span class="tag">watch</span>
+      <a class="src" href="https://www.databricks.com/blog/one-attempt-isnt-enough-letting-coding-agents-try-again-changes-leaderboard" target="_blank" rel="noreferrer">databricks.com <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>Ramp&#39;s browser agent now writes code instead of clicking, cutting cost and time</h3>
+    <p class="takeaway">Browser automation budgets built on per-click model calls now compete with scripts written once and reused.</p>
+    <p class="dek">Ramp&#39;s engineering team rebuilt its browser agent to write a script for each task rather than click through pages. Other agents then optimise that script, using an optimiser that discards its own lucky wins. Before you pay per-step for a click-driven agent, price a code-generating alternative against it.</p>
+    <div class="story-meta"><span class="tag">watch</span>
+      <a class="src" href="https://builders.ramp.com/post/browser-automation-as-a-code-optimization-problem" target="_blank" rel="noreferrer">builders.ramp.com <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>Nvidia says AI agents starve GPUs of data unless storage traffic moves onto the faster network</h3>
+    <p class="takeaway">Data-platform sizing now starts from storage bandwidth per GPU, where capacity plans once started from core counts.</p>
+    <p class="dek">Nvidia&#39;s reference design for data processing argues agent-driven queries are limited by data movement, not compute. Its benchmarking says scan-heavy workloads need at least 35 GB/s of storage bandwidth per GPU, but the usual storage network supplies 12.5 GB/s. The design routes storage over the 50 GB/s scale-out network instead.</p>
+    <div class="story-meta"><span class="tag">discuss</span>
+      <a class="src" href="https://developer.nvidia.com/blog/scaling-data-processing-for-agentic-workloads-with-nvidia-reference-architecture/" target="_blank" rel="noreferrer">developer.nvidia.com <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>Mistral&#39;s AI text watermark leaves output quality untouched and still works with fast serving</h3>
+    <p class="takeaway">Provenance plans now include watermarks that leave output quality alone, where marking once meant biasing token choices.</p>
+    <p class="dek">Mistral&#39;s Keyrings watermarks AI text by swapping the sampler&#39;s random draws for key-derived ones, so every token keeps the model&#39;s own probabilities. Its TextOrca detector catches 91-95% of watermarked 256-token responses at a 0.1% false-positive rate, and guarantees are machine-checked in Lean. Keyrings is a published method with measured detection on 256-token responses and Lean-checked guarantees.</p>
+    <div class="story-meta"><span class="tag">discuss</span>
+      <a class="src" href="https://mistral.ai/news/keyrings-textorca-watermark" target="_blank" rel="noreferrer">mistral.ai <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>Amazon releases its first open-weights model, a trillion-parameter coder priced at $1 per million tokens</h3>
+    <p class="takeaway">Coding-agent budgets now have a US hyperscaler open-weights option to price against closed-model contracts.</p>
+    <p class="dek">Amazon&#39;s Ergo, its first open-weights model, has 1.1 trillion parameters and tops US open models on Amazon&#39;s own coding benchmarks. Weights are on Hugging Face; Bedrock charges $1 per million input tokens and $3 output. Nvidia&#39;s rival Nemotron 4 family arrives from early 2027. Price Ergo against your current coding-agent bill.</p>
+    <div class="story-meta"><span class="tag">watch</span>
+      <a class="src" href="https://tldr.tech/ai/2026-12-02" target="_blank" rel="noreferrer">tldr.tech <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>NVIDIA says its new Groq-based hardware screens agent actions up to 20 times faster</h3>
+    <p class="takeaway">Per-step screening of agent tool calls now has a hardware path, where inline checks once meant slower sessions.</p>
+    <p class="dek">Early signal that security checks on every agent step may stop being a latency tax. NVIDIA&#39;s blog describes &#34;decision models&#34; that emit one verdict instead of text, run on its Groq 3 LPX racks. It measures up to 20x faster serving than common cybersecurity hardware setups. Low-confidence calls escalate to a larger model.</p>
+    <div class="story-meta"><span class="tag">watch</span>
+      <a class="src" href="https://developer.nvidia.com/blog/run-low-latency-quantum-workloads-on-nvidia-groq-3-lpx/" target="_blank" rel="noreferrer">developer.nvidia.com <span class="arw">&rarr;</span></a>
+      <a class="src" href="https://developer.nvidia.com/blog/reduce-decision-model-latency-for-agent-security-with-nvidia-groq-3-lpx/" target="_blank" rel="noreferrer">developer.nvidia.com <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+</section>
+
+<footer class="colophon measure">
+  <span class="brand-sm">AI<span class="slash" style="color:var(--accent)">/</span>Vector</span><span class="by"><a class="navlink" href="https://armanabrahamyan.com">Arman Abrahamyan</a></span>
+  <span class="ethos">Curated, not aggregated. AI-drafted, human-accountable.</span>
+  <span class="colo-nav"><a class="navlink" href="../how-its-made.html">how it's made &rarr;</a><a class="navlink" href="../index.html">all issues &rarr;</a></span>
+</footer>
+
+</div>
+</main>
+<script data-goatcounter="https://aivector.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
