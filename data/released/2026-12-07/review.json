@@ -1,0 +1,122 @@
+{
+  "schema_version": 4,
+  "generated_at": "2026-12-06T21:21:50.172838Z",
+  "computed_verdict": "red",
+  "one_line": "Three factual errors to fix, plus duplicate Ergo and Qwen4 coverage.",
+  "findings": [
+    {
+      "schema_version": 2,
+      "finding_id": "f001",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_d4cece84c289a610",
+        "section": "hands_on",
+        "digest_index": null,
+        "field": "summary"
+      },
+      "criterion": "factual_grounding",
+      "severity": "major",
+      "quote": "Qwen4-35B-A3B is a mixture-of-experts model (35B total, ~3.8B active per token)",
+      "fix_kind": "text_edit",
+      "instruction": "Correct the parameter count: the source gives about 35B main parameters plus about 20.5B PLE embedding parameters (about 56B total), with about 3.8B active per token. Remove the bare '35B total' claim.",
+      "echo_of": null
+    },
+    {
+      "schema_version": 2,
+      "finding_id": "f002",
+      "target": {
+        "schema_version": 3,
+        "kind": "section",
+        "story_id": null,
+        "section": "hands_on",
+        "digest_index": null,
+        "field": "synthesis"
+      },
+      "criterion": "factual_grounding",
+      "severity": "major",
+      "quote": "The one measured gain, Hugging Face's 39% to 55%, comes from its own test.",
+      "fix_kind": "text_edit",
+      "instruction": "Remove the claim that this is the one measured gain. The Qwen4 source also reports a jump from 39.2% to 64.7% on SWE-bench Pro tasks. Reword to say the 39% to 55% figure is Hugging Face's own measurement.",
+      "echo_of": null
+    },
+    {
+      "schema_version": 2,
+      "finding_id": "f003",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_589c1de772d45986",
+        "section": "currents",
+        "digest_index": null,
+        "field": "summary"
+      },
+      "criterion": "factual_grounding",
+      "severity": "major",
+      "quote": "Its TextOrca detector catches 91-95% of watermarked 256-token responses",
+      "fix_kind": "text_edit",
+      "instruction": "Attribute the 91-95% detection rate to Keyrings and Keyrings + Copula, as the source does, not to the TextOrca detector alone.",
+      "echo_of": null
+    },
+    {
+      "schema_version": 2,
+      "finding_id": "f004",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_589c1de772d45986",
+        "section": "currents",
+        "digest_index": null,
+        "field": "summary"
+      },
+      "criterion": "trust_flags",
+      "severity": "minor",
+      "quote": "Keyrings is a published method with measured detection on 256-token responses and Lean-checked guarantees.",
+      "fix_kind": "text_edit",
+      "instruction": "Delete this sentence. It restates the preceding sentence and works as a default-restating flag.",
+      "echo_of": null
+    },
+    {
+      "schema_version": 2,
+      "finding_id": "f005",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_8da51f24f43608d8",
+        "section": "currents",
+        "digest_index": null,
+        "field": "summary"
+      },
+      "criterion": "drift",
+      "severity": "minor",
+      "quote": "Amazon's Ergo, its first open-weights model, has 1.1 trillion parameters",
+      "fix_kind": "carry_forward",
+      "instruction": "This duplicates the Pulse story on Ergo. Merge it, or reference the Pulse and add only the new pricing detail.",
+      "echo_of": null
+    },
+    {
+      "schema_version": 2,
+      "finding_id": "f006",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_d4cece84c289a610",
+        "section": "hands_on",
+        "digest_index": null,
+        "field": "headline"
+      },
+      "criterion": "drift",
+      "severity": "minor",
+      "quote": "Alibaba's Qwen releases an open multimodal model that runs only 3.8 billion parameters per word",
+      "fix_kind": "structural",
+      "instruction": "This and the Vercel Qwen4-35B-A3B story cover the same model. Merge them into one story, or differentiate them clearly.",
+      "echo_of": null
+    }
+  ],
+  "dropped_findings": [],
+  "prompt_version": "v1.3.0",
+  "thresholds_version": "v1.0-2026-08-02",
+  "llm_model": "claude-sonnet-5-5",
+  "issue_sha256": "080b5fee9ecca57aecaae1029032d9b60d5af372470b10d6bf798eae83bac95f",
+  "note": "verdict rule: major >= 3 (Three substantive editorial defects is not three fixes, it is a draft that did not come out right. Re-summarise beats patching.)"
+}
