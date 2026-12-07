@@ -1,0 +1,1842 @@
+{
+  "schema_version": 9,
+  "issue_number": 95,
+  "revision": 0,
+  "date": "2026-12-08",
+  "pulse": {
+    "schema_version": 4,
+    "name": "pulse",
+    "stories": [
+      {
+        "schema_version": 5,
+        "story_id": "c_12cf411fe216063b",
+        "headline": "Secrets sent to AI providers turned up in attacks and a Chinese company chat",
+        "summary": "Security researchers sent about two million prompts seeded with canary credentials and unique URLs to widely used AI services over five months, then watched where they surfaced. Findings: at least three providers exposed data, resellers on an inference marketplace logged customer prompts, and one link reached a company chat in China. Test your vendors' retention claims with your own canaries.",
+        "take": "Vendor privacy settings now get tested with planted canary secrets, where signed policies once settled the question.",
+        "take_route": "R1",
+        "source_urls": [
+          "https://www.schneier.com/blog/archives/2026/12/privacy-violations-in-llms.html"
+        ],
+        "prior_coverage_ref": null,
+        "signal": "act",
+        "verification": {
+          "schema_version": 1,
+          "story_id": "c_12cf411fe216063b",
+          "prompt_version": "v0.8",
+          "claims": [
+            {
+              "schema_version": 1,
+              "claim": "Secrets sent to AI providers turned up in attacks and a Chinese company chat",
+              "verdict": "supported",
+              "location": "headline",
+              "summary_span": "Secrets sent to AI providers turned up in attacks and a Chinese company chat",
+              "source_span": "Our seeded test prompts were used in attempts to access our controlled test systems and canary AWS accounts. ... one seeded link ultimately appearing in an internal company chat in China.",
+              "note": "Both the attack attempts and the China chat appearance are stated in the source."
+            },
+            {
+              "schema_version": 1,
+              "claim": "Researchers sent about two million prompts seeded with canary credentials and unique URLs",
+              "verdict": "supported",
+              "location": "body",
+              "summary_span": "Security researchers sent about two million prompts seeded with canary credentials and unique URLs to widely used AI services over five months",
+              "source_span": "we submitted approximately two million prompts containing unique URLs and canary token credentials to widely used AI services",
+              "note": "Matches the source."
+            },
+            {
+              "schema_version": 1,
+              "claim": "The prompts were sent over five months",
+              "verdict": "supported",
+              "location": "body",
+              "summary_span": "over five months",
+              "source_span": "Over a five-month period from July through November 2026",
+              "note": "Matches the source."
+            },
+            {
+              "schema_version": 1,
+              "claim": "At least three providers exposed data",
+              "verdict": "supported",
+              "location": "body",
+              "summary_span": "at least three providers exposed data",
+              "source_span": "data from at least three AI providers was exposed",
+              "note": "Matches the source."
+            },
+            {
+              "schema_version": 1,
+              "claim": "Resellers on an inference marketplace logged customer prompts",
+              "verdict": "supported",
+              "location": "body",
+              "summary_span": "resellers on an inference marketplace logged customer prompts",
+              "source_span": "Multiple resellers operating through an AI inference marketplace were able to view and retain customer prompts using standard logging capabilities",
+              "note": "Retaining prompts via logging is a fair paraphrase."
+            },
+            {
+              "schema_version": 1,
+              "claim": "One link reached a company chat in China",
+              "verdict": "supported",
+              "location": "body",
+              "summary_span": "one link reached a company chat in China",
+              "source_span": "one seeded link ultimately appearing in an internal company chat in China",
+              "note": "Matches the source."
+            },
+            {
+              "schema_version": 1,
+              "claim": "Vendor privacy settings now get tested with planted canary secrets",
+              "verdict": "supported",
+              "location": "body",
+              "summary_span": "Vendor privacy settings now get tested with planted canary secrets, where signed policies once settled the question.",
+              "source_span": "we submitted approximately two million prompts containing unique URLs and canary token credentials to widely used AI services",
+              "note": "The researchers tested provider privacy handling with canaries. The 'signed policies once settled' part is editorial framing."
+            }
+          ],
+          "has_contradiction": false,
+          "has_unsupported": false,
+          "headline_flagged": false
+        }
+      }
+    ],
+    "intro_lead": null,
+    "intro_body": null,
+    "synthesis": null
+  },
+  "sections": [
+    {
+      "schema_version": 4,
+      "name": "big_picture",
+      "stories": [
+        {
+          "schema_version": 5,
+          "story_id": "c_87fb8abfe8423cf7",
+          "headline": "Amazon's trillion-parameter open model Ergo tops US open-weights in Artificial Analysis ranking",
+          "summary": "At re:Invent, Amazon released Ergo, a mixture-of-experts model with 1.1 trillion parameters. Artificial Analysis scored it 38, the highest among US open-weights models. Bedrock charges $1 per million input tokens and $3 output. Hosting it as a paid service above $20M revenue needs a separate deal. Does your build-versus-buy case survive an open model priced this low?",
+          "take": "Open-model shortlists now carry an Amazon option, where US picks once stopped at smaller releases.",
+          "take_route": "R2",
+          "source_urls": [
+            "https://latent.space/p/ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beating-thinky/"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "act",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_87fb8abfe8423cf7",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "Amazon's trillion-parameter open model Ergo tops US open-weights in Artificial Analysis ranking",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "Amazon's trillion-parameter open model Ergo tops US open-weights in Artificial Analysis ranking",
+                "source_span": "the highest score among US open-weights models in its comparison",
+                "note": "1.1T parameters, open weights, and highest US open-weights score in AA's comparison all match the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Amazon released Ergo at re:Invent",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "At re:Invent, Amazon released Ergo, a mixture-of-experts model with 1.1 trillion parameters.",
+                "source_span": "on Day 4 of its annual re:Invent conference, Amazon released Ergo",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Ergo is a mixture-of-experts model",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "a mixture-of-experts model with 1.1 trillion parameters",
+                "source_span": "a 1.1T-parameter MoE with 55B active parameters",
+                "note": "MoE is the same as mixture-of-experts."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Ergo has 1.1 trillion parameters",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "a mixture-of-experts model with 1.1 trillion parameters",
+                "source_span": "1.1T parameters",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Artificial Analysis scored Ergo 38",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Artificial Analysis scored it 38, the highest among US open-weights models.",
+                "source_span": "Artificial Analysis scored it 38 on its Intelligence Index",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Ergo's 38 is the highest among US open-weights models",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Artificial Analysis scored it 38, the highest among US open-weights models.",
+                "source_span": "the highest score among US open-weights models in its comparison",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Bedrock charges $1 per million input tokens and $3 output",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Bedrock charges $1 per million input tokens and $3 output.",
+                "source_span": "$1 per million input tokens and $3 per million output tokens on Bedrock",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Hosting Ergo as a paid service above $20M revenue needs a separate deal",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Hosting it as a paid service above $20M revenue needs a separate deal.",
+                "source_span": "Hosting it as an API above a $20M revenue cap requires a separate deal",
+                "note": "Matches the licence terms."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Amazon now has an option on open-model shortlists",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Open-model shortlists now carry an Amazon option",
+                "source_span": "Amazon released its first open-weights model",
+                "note": "Amazon's release is sourced."
+              },
+              {
+                "schema_version": 1,
+                "claim": "US open-model picks once stopped at smaller releases",
+                "verdict": "unverifiable",
+                "location": "body",
+                "summary_span": "where US picks once stopped at smaller releases",
+                "source_span": "",
+                "note": "The excerpt does not describe earlier US open-model options beyond a seven-point lead over Inkling 2 Small."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Amazon's open-weights release comes with licence terms and hosting rules.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "the licence terms and hosting rules for Amazon's open weights",
+                "source_span": "Hosting it as an API above a $20M revenue cap requires a separate deal, and safety circumvention is restricted",
+                "note": "synthesis: License and hosting restrictions are described in the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Chainstack's attackers exploited default passwords around its agents.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "the default passwords ... around Chainstack's agents",
+                "source_span": "通过一个未修改默认管理员凭据且无单点登录保护的 Grafana 实例进入开发环境",
+                "note": "synthesis: Unchanged default admin credentials on Grafana are stated; 'agents' is loose framing for the AI-driven attack."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Chainstack's attackers exploited unauthenticated servers.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "unauthenticated servers around Chainstack's agents",
+                "source_span": "随后利用未认证的 MCP 工具服务器获得集群管理员权限",
+                "note": "synthesis: Unauthenticated MCP tool server is stated."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Neither source is independently verified yet.",
+                "verdict": "unverifiable",
+                "location": "body",
+                "summary_span": "Neither source is independently verified yet.",
+                "source_span": "",
+                "note": "synthesis: Verification status of the sources is not addressed in the excerpt; some Amazon results are labelled 'claimed', but the sources' own verification status isn't stated."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_3c3d3577fead7dd9",
+          "headline": "Attackers used AI to chain a default password and an open tool server into customer data",
+          "summary": "Blockchain infrastructure provider Chainstack says an AI-driven intrusion in late October began at a Grafana dashboard still using its default admin password. An MCP tool server with no authentication then handed the attacker cluster admin, and from there the production customer database. Password hashes and emails were exposed. Who in your organisation owns authentication on agent tool servers?",
+          "take": "Internal tool servers for agents now count as production attack surface, where they once passed as developer conveniences.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://www.chaincatcher.com/article/2304061"
+          ],
+          "prior_coverage_ref": "c_a86e43b61b138ca1",
+          "signal": "discuss",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_3c3d3577fead7dd9",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "Attackers used AI to chain a default password and an open tool server into customer data",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "Attackers used AI to chain a default password and an open tool server into customer data",
+                "source_span": "攻击者通过一个未修改默认管理员凭据且无单点登录保护的 Grafana 实例进入开发环境，随后利用未认证的 MCP 工具服务器获得集群管理员权限",
+                "note": "The source describes an AI-driven attack chaining default credentials and an unauthenticated MCP server to reach the customer database."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Chainstack is a blockchain infrastructure provider",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Blockchain infrastructure provider Chainstack",
+                "source_span": "区块链基础设施服务商 Chainstack",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Chainstack says an AI-driven intrusion occurred in late October",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Chainstack says an AI-driven intrusion in late October",
+                "source_span": "披露其于 2026 年 10 月 26 日至 31 日遭遇一次由 AI 驱动的网络攻击",
+                "note": "October 26-31 is late October."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The intrusion began at a Grafana dashboard using its default admin password",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "began at a Grafana dashboard still using its default admin password",
+                "source_span": "未修改默认管理员凭据且无单点登录保护的 Grafana 实例进入开发环境",
+                "note": "Grafana instance with unchanged default admin credentials was the entry point."
+              },
+              {
+                "schema_version": 1,
+                "claim": "An MCP tool server with no authentication gave the attacker cluster admin",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "An MCP tool server with no authentication then handed the attacker cluster admin",
+                "source_span": "利用未认证的 MCP 工具服务器获得集群管理员权限",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The attacker then reached the production customer database",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "from there the production customer database",
+                "source_span": "最终进入生产环境读取客户数据库",
+                "note": "The source adds a credential-theft step via an automation platform, which the body omits."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Password hashes and emails were exposed",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Password hashes and emails were exposed.",
+                "source_span": "包括组织名称、账户持有人姓名、成员邮箱地址及密码哈希",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Internal tool servers for agents now count as production attack surface",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Internal tool servers for agents now count as production attack surface, where they once passed as developer conveniences.",
+                "source_span": "利用未认证的 MCP 工具服务器获得集群管理员权限，并通过自动化平台窃取凭据，最终进入生产环境读取客户数据库",
+                "note": "The incident shows an agent tool server in the dev environment used as a pivot into production. The rest of the take is editorial."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        }
+      ],
+      "intro_lead": null,
+      "intro_body": null,
+      "synthesis": "Both stories move the AI decision from the model itself to what surrounds it: the licence terms and hosting rules for Amazon's open weights, and the default passwords and unauthenticated servers around Chainstack's agents. Neither source is independently verified yet."
+    },
+    {
+      "schema_version": 4,
+      "name": "hands_on",
+      "stories": [
+        {
+          "schema_version": 5,
+          "story_id": "c_05c86ff1f9b92e17",
+          "headline": "Berkeley's new benchmark deletes a paper's key code and asks agents to beat the authors",
+          "summary": "FrontierCS 2 strips the core contribution from 48 published papers' repositories; an agent gets five hours to rewrite it and must beat the authors' code on every metric and hidden workload. Claude Opus 5.5 passes 28 of 48; 16 tasks defeated every run. Use the public tasks to test your own coding agent.",
+          "take": "Agent evaluations now grade against the authors' released code, where averaged scores once let near-misses count as wins.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://bair.berkeley.edu/blog/2026/12/03/fcs2/"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "try",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_05c86ff1f9b92e17",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "Berkeley's new benchmark deletes a paper's key code and asks agents to beat the authors",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "Berkeley's new benchmark deletes a paper's key code and asks agents to beat the authors",
+                "source_span": "we delete the paper’s key contribution from its repository and ask an agent to write it back. The agent passes only if its version is better than the authors’ own code.",
+                "note": "Matches the source description of the benchmark from BAIR."
+              },
+              {
+                "schema_version": 1,
+                "claim": "FrontierCS 2 strips the core contribution from 48 published papers' repositories",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "FrontierCS 2 strips the core contribution from 48 published papers' repositories",
+                "source_span": "a benchmark of 48 open-ended research and development tasks... Each task is built from a published paper: we delete the paper’s key contribution from its repository",
+                "note": "48 tasks, each built from a paper."
+              },
+              {
+                "schema_version": 1,
+                "claim": "An agent gets five hours to rewrite it",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "an agent gets five hours to rewrite it",
+                "source_span": "An agent has five hours on each task.",
+                "note": "Matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The agent must beat the authors' code on every metric and hidden workload",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "must beat the authors' code on every metric and hidden workload",
+                "source_span": "That submission must beat the authors’ code on every metric and every held-out workload.",
+                "note": "Matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Claude Opus 5.5 passes 28 of 48",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Claude Opus 5.5 passes 28 of 48",
+                "source_span": "Claude Opus 5.5 passes the most tasks, 28 of 48 (58%)",
+                "note": "Matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "16 tasks defeated every run",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "16 tasks defeated every run",
+                "source_span": "In the paper’s 12-agent evaluation, 16 of the 48 tasks were not passed by any run.",
+                "note": "Matches, though the figure comes from a 12-agent evaluation."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The public tasks are available to test your own coding agent",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Use the public tasks to test your own coding agent.",
+                "source_span": "The 48 public tasks, grouped by domain",
+                "note": "The source describes the tasks as public; the sentence is a call to action."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Agent evaluations now grade against the authors' released code",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Agent evaluations now grade against the authors' released code",
+                "source_span": "the bar is the code the paper’s authors released, measured on the paper’s own workloads",
+                "note": "True for FrontierCS 2, though 'now' generalises to agent evaluations broadly."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Averaged scores once let near-misses count as wins",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "where averaged scores once let near-misses count as wins",
+                "source_span": "falls short of the reference’s accuracy on 2 of 24 articles, so the run fails. A single averaged score would have called that a win.",
+                "note": "Matches the KV Compaction example."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Berkeley's pass rate is a headline number from the releasing party.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Berkeley's pass rate",
+                "source_span": "Claude Opus 5.5 passes the most tasks, 28 of 48 (58%)",
+                "note": "synthesis: The BAIR blog reports its own benchmark results."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Ai2's depth scores are a headline number from the releasing party.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Ai2's depth scores",
+                "source_span": "In our evaluations, Molmo 3 outperforms closed models including Gemini 4 Argon and GPT-6 Astra on point-to-depth and point-to-normal prediction",
+                "note": "synthesis: Molmo 3 is released by the authors, who report its depth results themselves. The source does not name Ai2, but it is plausibly the releasing party."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Tether's headline number is 69.30.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Tether's 69.30",
+                "source_span": "averages 69.30 across 26 multimodal benchmarks",
+                "note": "synthesis: Tether AI Research reports this figure itself."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Nvidia's headline number is 1.39x.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Nvidia's 1.39x",
+                "source_span": "NIM tuning delivered a geometric mean of 1.39x over the default open-source engine",
+                "note": "synthesis: NVIDIA reports this figure itself."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Kitesurf's release makes no performance claim.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Only Kitesurf makes no performance claim.",
+                "source_span": "Cloudflare's stated goal is a browser that loads pages, runs their JavaScript, and interacts with them using less CPU and memory than a full browser like Chromium.",
+                "note": "synthesis: This is a stated goal, not a measured result, and no numbers are given."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The downloadable artefacts can be checked this week.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "the downloadable artefacts as the part you can check this week",
+                "source_span": "Kitesurf is open source on GitHub under the Apache 2.0 license.",
+                "note": "synthesis: Mostly editorial advice. The source does show open weights and code releases for Molmo 3, VisionPsy2 and Kitesurf."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_73d7d680b64cb01c",
+          "headline": "Cloudflare open-sources a lightweight browser engine that lets AI agents skip Chromium",
+          "summary": "Cloudflare has published Kitesurf, a Rust-and-WebAssembly browser engine for agents, on GitHub under Apache 2.0. It speaks the Chrome DevTools Protocol, so an unmodified Puppeteer client connects to a local Wrangler server on port 8787. Deployment ships without authentication. Keep it off production browser jobs; first test it against your own target sites.",
+          "take": "Agent browsing no longer requires a managed Chromium container; a CDP-speaking engine now runs locally.",
+          "take_route": "R2",
+          "source_urls": [
+            "https://www.infoq.com/news/2026/12/cloudflare-kitesurf-open-source/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "try",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_73d7d680b64cb01c",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "Cloudflare open-sources a lightweight browser engine that lets AI agents skip Chromium",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "Cloudflare open-sources a lightweight browser engine that lets AI agents skip Chromium",
+                "source_span": "Cloudflare recently open-sourced Kitesurf, its browser engine for AI agents, on GitHub under the Apache 2.0 license. The engine runs on Cloudflare Workers rather than in a Chromium container",
+                "note": "Open-sourced, lightweight alternative to Chromium; matches source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Cloudflare has published Kitesurf on GitHub",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Cloudflare has published Kitesurf, a Rust-and-WebAssembly browser engine for agents, on GitHub under Apache 2.0.",
+                "source_span": "Cloudflare recently open-sourced Kitesurf, its browser engine for AI agents, on GitHub under the Apache 2.0 license.",
+                "note": "Directly stated."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Kitesurf is a Rust-and-WebAssembly browser engine",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "a Rust-and-WebAssembly browser engine for agents",
+                "source_span": "a Rust core compiled to WebAssembly for layout, painting and JavaScript",
+                "note": "Rust core compiled to WebAssembly; fair paraphrase."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Kitesurf is released under Apache 2.0",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "on GitHub under Apache 2.0",
+                "source_span": "under the Apache 2.0 license",
+                "note": "Directly stated."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Kitesurf speaks the Chrome DevTools Protocol",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "It speaks the Chrome DevTools Protocol",
+                "source_span": "exposes the Chrome DevTools Protocol",
+                "note": "Matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "An unmodified Puppeteer client connects to a local Wrangler server",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "an unmodified Puppeteer client connects to a local Wrangler server on port 8787",
+                "source_span": "Once the local server is up, an unmodified Puppeteer client connects over CDP",
+                "note": "Matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The Wrangler server runs on port 8787",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "local Wrangler server on port 8787",
+                "source_span": "Wrangler serves a CDP endpoint on port 8787",
+                "note": "Matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Deployment ships without authentication",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Deployment ships without authentication.",
+                "source_span": "the README warns that the engine ships without authentication",
+                "note": "Matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Agent browsing no longer requires a managed Chromium container",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Agent browsing no longer requires a managed Chromium container",
+                "source_span": "The engine runs on Cloudflare Workers rather than in a Chromium container",
+                "note": "Kitesurf offers an alternative; reasonable."
+              },
+              {
+                "schema_version": 1,
+                "claim": "A CDP-speaking engine now runs locally",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "a CDP-speaking engine now runs locally",
+                "source_span": "can be built and run locally with Wrangler",
+                "note": "Matches."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_d9756d97cd7fc9a9",
+          "headline": "Ai2 says open Molmo 3 beats GPT-6 Astra and Gemini 4 Argon at depth prediction",
+          "summary": "Molmo 3, from Ai2, adds 3D understanding to an open vision-language model: distance to objects, surface orientation, and tracking one point across camera views. Ai2 says it beats GPT-6 Astra and Gemini 4 Argon on depth prediction. The 4B and 8B weights, training data and code are public. Pull the 4B weights and test them on your own robot-manipulation scenes.",
+          "take": "Robotics prototypes needing spatial grounding no longer depend on closed APIs; open 3D-aware weights now exist.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://huggingface.co/blog/allenai/molmo3"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "try",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_d9756d97cd7fc9a9",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "Ai2 says open Molmo 3 beats GPT-6 Astra and Gemini 4 Argon at depth prediction",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "Ai2 says open Molmo 3 beats GPT-6 Astra and Gemini 4 Argon at depth prediction",
+                "source_span": "In our evaluations, Molmo 3 outperforms closed models including Gemini 4 Argon and GPT-6 Astra on point-to-depth and point-to-normal prediction",
+                "note": "Attributed to Ai2's own evaluations; depth prediction matches point-to-depth."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Molmo 3 adds 3D understanding to an open vision-language model",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Molmo 3, from Ai2, adds 3D understanding to an open vision-language model",
+                "source_span": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
+                "note": "Matches the source title and intro."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Molmo 3 estimates distance to objects",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "distance to objects",
+                "source_span": "It can estimate the distance to an object",
+                "note": "Directly stated."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Molmo 3 identifies surface orientation",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "surface orientation",
+                "source_span": "identify the orientation of a surface",
+                "note": "Directly stated."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Molmo 3 tracks one point across camera views",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "tracking one point across camera views",
+                "source_span": "locate the same point across different camera views",
+                "note": "Paraphrase of locating the same point."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Ai2 says Molmo 3 beats GPT-6 Astra and Gemini 4 Argon on depth prediction",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Ai2 says it beats GPT-6 Astra and Gemini 4 Argon on depth prediction",
+                "source_span": "Molmo 3 outperforms closed models including Gemini 4 Argon and GPT-6 Astra on point-to-depth",
+                "note": "Hedged as Ai2's claim."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The 4B and 8B weights are public",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "The 4B and 8B weights, training data and code are public.",
+                "source_span": "We're releasing Molmo 3 4B and 8B along with the data used to train them, and the training code",
+                "note": "Release stated."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The training data and code are public",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "training data and code are public",
+                "source_span": "along with the data used to train them, and the training code",
+                "note": "Stated."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Robotics prototypes needing spatial grounding no longer depend on closed APIs",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Robotics prototypes needing spatial grounding no longer depend on closed APIs; open 3D-aware weights now exist.",
+                "source_span": "Molmo 3 4B matches similarly sized Qwen models on standard robot manipulation benchmarks and performs better on more spatially challenging tasks.",
+                "note": "Open weights for spatial grounding with robotics use are released; the inference is reasonable."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Open 3D-aware weights now exist",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "open 3D-aware weights now exist",
+                "source_span": "a vision-language family of models with open weights, data, and code that brings together scene geometry understanding, 3D grounding",
+                "note": "Directly stated."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_bbe19cd27086661d",
+          "headline": "Tether releases open vision-language models small enough to run on a phone",
+          "summary": "Tether's VisionPsy2-850M answers in under 4 seconds using 1.2 GB of memory on a Galaxy S26+, and scores 69.30 across 26 benchmarks, ahead of rivals up to five times larger. A pruned 490M sibling is also out. Apache 2.0 weights come in GGUF and safetensors. Run the 850M in llama.cpp on your target handset; the vendor's speed figures won't transfer.",
+          "take": "On-device document reading no longer demands a 2B-4B model that overheats phones and drains batteries.",
+          "take_route": "R3",
+          "source_urls": [
+            "https://huggingface.co/blog/qvac/visionpsy2-blog"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "try",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_bbe19cd27086661d",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "Tether releases open vision-language models small enough to run on a phone",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "Tether releases open vision-language models small enough to run on a phone",
+                "source_span": "Both models are released under Apache 2.0 with open weights in safetensors and GGUF",
+                "note": "Open-weight sub-1B VLMs designed for phones, per the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "VisionPsy2-850M answers in under 4 seconds",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Tether's VisionPsy2-850M answers in under 4 seconds using 1.2 GB of memory on a Galaxy S26+",
+                "source_span": "VisionPsy2-850M answers in under 4 seconds using 1.2 GB of memory on a Galaxy S26+",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "VisionPsy2-850M uses 1.2 GB of memory on a Galaxy S26+",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "using 1.2 GB of memory on a Galaxy S26+",
+                "source_span": "using 1.2 GB of memory on a Galaxy S26+",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "VisionPsy2-850M scores 69.30 across 26 benchmarks",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "scores 69.30 across 26 benchmarks",
+                "source_span": "averages 69.30 across 26 multimodal benchmarks",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "VisionPsy2-850M scores ahead of rivals up to five times larger",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "ahead of rivals up to five times larger",
+                "source_span": "It outperforms models up to 5.3× its size",
+                "note": "5.3x is rounded to roughly five times."
+              },
+              {
+                "schema_version": 1,
+                "claim": "A pruned 490M sibling is also out",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "A pruned 490M sibling is also out.",
+                "source_span": "we cut 44% of Qwen3.5-0.8B's parameters, and the resulting VisionPsy2-490M",
+                "note": "The 490M model is a pruned release."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The models are released under Apache 2.0",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Apache 2.0 weights come in GGUF and safetensors.",
+                "source_span": "Both models are released under Apache 2.0 with open weights in safetensors and GGUF",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Weights come in GGUF and safetensors",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Apache 2.0 weights come in GGUF and safetensors.",
+                "source_span": "open weights in safetensors and GGUF",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The 850M runs in llama.cpp",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Run the 850M in llama.cpp on your target handset",
+                "source_span": "in llama.cpp and the QVAC SDK on device",
+                "note": "The source confirms llama.cpp support on device."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The speed figures are vendor-reported",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "the vendor's speed figures won't transfer",
+                "source_span": "Today, Tether AI Research is proud to announce VisionPsy2",
+                "note": "Figures come from Tether's own post, so the vendor attribution is correct."
+              },
+              {
+                "schema_version": 1,
+                "claim": "2B-4B models overheat phones and drain batteries",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "On-device document reading no longer demands a 2B-4B model that overheats phones and drains batteries.",
+                "source_span": "even 2B–4B parameter models overheat mobile chips, drain battery life",
+                "note": "The source says this, though it is Tether's own claim. The 850M reads documents on par with 2B models."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_5cb0eb510f81085e",
+          "headline": "Nvidia's automated tuning serves new open models up to twice as fast per GPU",
+          "summary": "Nvidia's NIM microservices now ship with serving settings found by an automated, measurement-gated tuning loop. Against the default vLLM engine, Gemma 4 26B reached 2x on one H200; across 37 models and 58 model-GPU pairs, the geometric mean was 1.39x. Run your next new open model against the NIM profile and compare tokens per second per GPU at your own latency limit; Mistral Small 4 gained nothing on H200.",
+          "take": "Serving a freshly released open model no longer means weeks of hand-tuning cache, batch and kernel settings.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://developer.nvidia.com/blog/how-nvidia-nim-tuning-delivers-2x-throughput-for-open-models/"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "try",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_5cb0eb510f81085e",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "Nvidia's automated tuning serves new open models up to twice as fast per GPU",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "Nvidia's automated tuning serves new open models up to twice as fast per GPU",
+                "source_span": "delivered up to 2x the output-token throughput per GPU of the same model running on its default open-source engine",
+                "note": "Matches the source's up-to-2x claim; the hint on 'Nvidia' is just NVIDIA capitalization. Throughput is vendor-measured, but the source states it plainly as its own result."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Nvidia's NIM microservices now ship with serving settings found by an automated tuning loop",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Nvidia's NIM microservices now ship with serving settings found by an automated, measurement-gated tuning loop.",
+                "source_span": "NIM microservices are now performance-optimized out of the box using an automated agentic workflow loop that transforms inference tuning into a measurement-gated search problem.",
+                "note": "Direct paraphrase."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Gemma 4 26B reached 2x on one H200 against the default vLLM engine",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Against the default vLLM engine, Gemma 4 26B reached 2x on one H200",
+                "source_span": "Gemma 4 26B A4B IT: 2x on one NVIDIA H200 GPU (TP1, BF16) at concurrency 8 ... with the base vLLM recipe producing 258 tok/s/GPU.",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "NIM tuning was benchmarked across 37 models",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "across 37 models and 58 model-GPU pairs",
+                "source_span": "Across 37 models benchmarked on NVIDIA B200 and H200 GPUs and NVIDIA GB300 NVL72 systems",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The benchmarks covered 58 model-GPU pairs",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "across 37 models and 58 model-GPU pairs",
+                "source_span": "across 58 model–GPU combinations",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The geometric mean gain was 1.39x",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "the geometric mean was 1.39x",
+                "source_span": "NIM tuning delivered a geometric mean of 1.39x over the default open-source engine",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Mistral Small 4 gained nothing on H200",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Mistral Small 4 gained nothing on H200",
+                "source_span": "Mistral Small 4 gained 1.63x on B200 but none on H200",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Serving a freshly released open model no longer means weeks of hand-tuning cache, batch and kernel settings.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Serving a freshly released open model no longer means weeks of hand-tuning cache, batch and kernel settings.",
+                "source_span": "Tuning each model can take weeks ... NIM microservices are now performance-optimized out of the box using an automated agentic workflow loop",
+                "note": "Consistent with the source's framing of weeks of manual tuning being replaced by automated tuning."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        }
+      ],
+      "intro_lead": null,
+      "intro_body": null,
+      "synthesis": "Each headline number here comes from the releasing party: Berkeley's pass rate, Ai2's depth scores, Tether's 69.30, Nvidia's 1.39x. Only Kitesurf makes no performance claim. Treat the figures as vendor-measured, and the downloadable artefacts as the part you can check this week."
+    },
+    {
+      "schema_version": 4,
+      "name": "currents",
+      "stories": [
+        {
+          "schema_version": 5,
+          "story_id": "c_4ad44b3b71fa3ae4",
+          "headline": "AWS turns plain-English rules into provable limits that AI agents cannot break",
+          "summary": "AWS's Greenlight, a plug-in for coding assistants such as Claude Code, converts plain-English rules into formally verified policies written in Dogwood. A sandbox checks every agent action against them, adding tens of milliseconds per call. A Karlsruhe professor warns that translation errors remain, since nothing proves the rule captured what you meant.",
+          "take": "Agent guardrails now come as machine-checked policies, where human approval prompts once gated every critical step.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://spectrum.ieee.org/aws-greenlight-formal-logic-agents"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "discuss",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_4ad44b3b71fa3ae4",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "AWS turns plain-English rules into provable limits that AI agents cannot break",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "AWS turns plain-English rules into provable limits that AI agents cannot break",
+                "source_span": "turns developers' plain-English rules into mathematically verifiable policies that agents can't break",
+                "note": "Close paraphrase of the source's lead."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Greenlight is a plug-in for coding assistants such as Claude Code",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "AWS's Greenlight, a plug-in for coding assistants such as Claude Code",
+                "source_span": "The tool is a plug-in for AI coding assistants such as Claude Code, Codex, and Kiro",
+                "note": "Matches source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Greenlight converts plain-English rules into formally verified policies written in Dogwood",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "converts plain-English rules into formally verified policies written in Dogwood",
+                "source_span": "convert rules stated in natural language into formally verified policies",
+                "note": "Policies are written in Dogwood per the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "A sandbox checks every agent action against the policies",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "A sandbox checks every agent action against them",
+                "source_span": "intercepts every action that affects the outside world ... then approves or denies it",
+                "note": "Source says every action is checked against the policies."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The checks add tens of milliseconds per call",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "adding tens of milliseconds per call",
+                "source_span": "typically adds just tens of milliseconds to a tool call, says Brooker",
+                "note": "Matches; 'typically' is omitted."
+              },
+              {
+                "schema_version": 1,
+                "claim": "A Karlsruhe professor warns that translation errors remain",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "A Karlsruhe professor warns that translation errors remain",
+                "source_span": "there will always be a danger of translation errors, says André Platzer, a professor at Karlsruhe Institute of Technology",
+                "note": "Platzer is the Karlsruhe professor."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Nothing proves the rule captured what you meant",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "nothing proves the rule captured what you meant",
+                "source_span": "They can only prove that an action doesn't violate the user's specification, not that the specification captures the desired behavior.",
+                "note": "Faithful paraphrase."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Agent guardrails now come as machine-checked policies",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Agent guardrails now come as machine-checked policies",
+                "source_span": "formally verified policies that constrain an agent's behavior at runtime",
+                "note": "Consistent with the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Human approval prompts once gated every critical step",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "where human approval prompts once gated every critical step",
+                "source_span": "companies typically severely constrain agents' actions or require a human to approve critical steps",
+                "note": "Fair paraphrase of the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "AWS's solver supplies a referee checking agent work",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "AWS's solver, Artificial Analysis's hidden tests, and the grader error analysis all supply a referee",
+                "source_span": "a solver searches every possible sequence of calls in a session for one that breaks a rule",
+                "note": "synthesis: Greenlight uses a solver to check policies independently of the agent."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Artificial Analysis uses hidden tests",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Artificial Analysis's hidden tests",
+                "source_span": "60% of the weight comes from evaluations with private test sets or held-out answers",
+                "note": "synthesis: Matches private test sets in Intelligence Index v5."
+              },
+              {
+                "schema_version": 1,
+                "claim": "A grader error analysis exists that examines benchmark verifiers",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "the grader error analysis",
+                "source_span": "Official benchmark verifiers inaccurately assess solutions, failing to approve nearly 30% of valid ones",
+                "note": "synthesis: The TLDR item analyzes grader errors."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The AWS item is a preview",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Each is a preview, a podcast or a single analysis",
+                "source_span": "Most of his time, he wrote, went into preview setup rather than into Greenlight itself.",
+                "note": "synthesis: Greenlight is in preview per the InfoQ review."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The Artificial Analysis item is a podcast",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "a podcast",
+                "source_span": "If you can watch, see the annotated episode on YouTube",
+                "note": "synthesis: Latent Space episode with Artificial Analysis cofounders."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The grader error analysis is a single analysis",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "a single analysis",
+                "source_span": "Benchmarking the benchmarks (37 minute read)",
+                "note": "synthesis: A single post analyzing verifiers."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_af0fbf0b0158bf28",
+          "headline": "AWS's Greenlight moves agent rules out of the prompt and checks them with a solver",
+          "summary": "AWS Greenlight, now in preview, drafts policies from documents and traces, then uses automated reasoning to search every call sequence for rule breaks. A person approves; enforcement runs outside the agent. A refund cap of $500 verified, but a lookup-first rule initially failed. Proofs treat tool inputs as any value.",
+          "take": "Agent spending limits now get checked against every call sequence, not trusted to a system prompt.",
+          "take_route": "R2",
+          "source_urls": [
+            "https://www.infoq.com/news/2026/12/aws-greenlight-agents/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "discuss",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_af0fbf0b0158bf28",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "AWS's Greenlight moves agent rules out of the prompt and checks them with a solver",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "AWS's Greenlight moves agent rules out of the prompt and checks them with a solver",
+                "source_span": "no longer has to live in a system prompt the model can ignore",
+                "note": "Rules are enforced outside the agent, and a solver searches call sequences."
+              },
+              {
+                "schema_version": 1,
+                "claim": "AWS Greenlight is now in preview",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "AWS Greenlight, now in preview",
+                "source_span": "Most of his time, he wrote, went into preview setup rather than into Greenlight itself.",
+                "note": "The source refers to preview setup, so Greenlight is in preview."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Greenlight drafts policies from documents and traces",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "drafts policies from documents and traces",
+                "source_span": "Greenlight drafts policies from procedures, regulations, and recorded traces",
+                "note": "Procedures and regulations are documents."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Greenlight uses automated reasoning to search every call sequence for rule breaks",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "uses automated reasoning to search every call sequence for rule breaks",
+                "source_span": "a solver searches every possible sequence of calls in a session for one that breaks a rule",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "A person approves policies",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "A person approves",
+                "source_span": "Nothing is applied until a person approves a policy set.",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Enforcement runs outside the agent",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "enforcement runs outside the agent",
+                "source_span": "enforces the ones you approve outside the agent",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "A refund cap of $500 verified",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "A refund cap of $500 verified",
+                "source_span": "The $500 cap was verified",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "A lookup-first rule initially failed",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "a lookup-first rule initially failed",
+                "source_span": "a lookup first rule was not: the first draft only looked for the lookup's response",
+                "note": "The rule was not verified at first and passed after a fix."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Proofs treat tool inputs as any value",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Proofs treat tool inputs as any value.",
+                "source_span": "the analyzer treats tool inputs as any value of their type",
+                "note": "Compressed, but accurate."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Agent spending limits now get checked against every call sequence, not trusted to a system prompt.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Agent spending limits now get checked against every call sequence, not trusted to a system prompt.",
+                "source_span": "a solver searches every possible sequence of calls in a session for one that breaks a rule",
+                "note": "The refund cap example supports this, though the checks are bounded by stated limitations."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_a98b4053a86b236f",
+          "headline": "GitHub's Copilot Fusion picks models turn by turn, topping a coding-agent ranking at a third of the cost",
+          "summary": "GitHub says Copilot Fusion chooses the models, workflow and reasoning effort for every turn of a coding task, and ranks first on the Artificial Analysis Coding Agent Index at about a third of Claude Code's cost per task. It is generally available on all Copilot plans, with Standard, High and Max levels. Reserve Max for large refactors and migrations.",
+          "take": "Coding-agent budgets now price each turn separately, where teams once paid frontier rates for every call.",
+          "take_route": "R3",
+          "source_urls": [
+            "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "try",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_a98b4053a86b236f",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "GitHub's Copilot Fusion picks models turn by turn, topping a coding-agent ranking at a third of the cost",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "GitHub's Copilot Fusion picks models turn by turn, topping a coding-agent ranking at a third of the cost",
+                "source_span": "On the independent Artificial Analysis Coding Agent Index, Copilot Fusion Max ranks first, at about a third of the cost per task of Claude Code with Claude Opus 5.5 (max).",
+                "note": "Matches source; headline omits that the ranking is for the Max level and the cost comparison is against Claude Code."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Copilot Fusion chooses the models, workflow and reasoning effort for every turn of a coding task",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "GitHub says Copilot Fusion chooses the models, workflow and reasoning effort for every turn of a coding task",
+                "source_span": "Copilot Fusion chooses the models, workflow, and reasoning effort for every turn of an agentic coding task.",
+                "note": "Direct match."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Copilot Fusion ranks first on the Artificial Analysis Coding Agent Index",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "ranks first on the Artificial Analysis Coding Agent Index",
+                "source_span": "Copilot Fusion Max ranks first",
+                "note": "Matches source; the rank belongs to the Max level."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Copilot Fusion costs about a third of Claude Code's cost per task",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "at about a third of Claude Code's cost per task",
+                "source_span": "at about a third of the cost per task of Claude Code with Claude Opus 5.5 (max)",
+                "note": "Matches source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Copilot Fusion is generally available on all Copilot plans",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "It is generally available on all Copilot plans",
+                "source_span": "is now generally available on all Copilot plans",
+                "note": "Direct match."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Copilot Fusion has Standard, High and Max levels",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "with Standard, High and Max levels",
+                "source_span": "You pick an effort level (Standard, High, or Max).",
+                "note": "Direct match."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Max is meant for large refactors and migrations",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Reserve Max for large refactors and migrations.",
+                "source_span": "Save Fusion Max for long, multi-step work such as large refactors, migrations, or hard terminal tasks",
+                "note": "Matches the source guidance."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Coding-agent budgets now price each turn separately, where teams once paid frontier rates for every call.",
+                "verdict": "unverifiable",
+                "location": "body",
+                "summary_span": "Coding-agent budgets now price each turn separately, where teams once paid frontier rates for every call.",
+                "source_span": "",
+                "note": "Editorial position about industry budgeting practice; the source does not describe how teams budget."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_5d722a54d48ca396",
+          "headline": "Mistral now watermarks and signs its AI outputs, switched on by default in Vibe",
+          "summary": "Mistral combines two independent marks: a statistical watermark in generated tokens and signed C2PA metadata on files. Vibe applies both by default; API and Studio users opt in per request. Detection is probabilistic, with false positives and negatives possible, and the API and mistral.ai/verify are public. Self-hosters must manage their own keys and certificates.",
+          "take": "EU AI Act transparency plans now have a vendor-supplied marking layer, where teams once built their own.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://mistral.ai/news/content-authenticity"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "discuss",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_5d722a54d48ca396",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "Mistral now watermarks and signs its AI outputs, switched on by default in Vibe",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "Mistral now watermarks and signs its AI outputs, switched on by default in Vibe",
+                "source_span": "Vibe users now also have output marking always on.",
+                "note": "Watermarking and C2PA signing are launched, always on in Vibe; 'Vibe' is the product name in the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Mistral combines two independent marks",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Mistral combines two independent marks",
+                "source_span": "Mistral relies on two complementary, but independent techniques to achieve this: metadata and watermarking.",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Mistral uses a statistical watermark in generated tokens",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "a statistical watermark in generated tokens",
+                "source_span": "We implement watermarking by embedding an imperceptible statistical signal into the tokens generated by a model",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Mistral adds signed C2PA metadata on files",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "signed C2PA metadata on files",
+                "source_span": "we digitally sign the files ... using the C2PA standard metadata",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Vibe applies both marks by default",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Vibe applies both by default",
+                "source_span": "Vibe users now also have output marking always on.",
+                "note": "Marking is always on in Vibe; 'both' is consistent with combining both layers where possible."
+              },
+              {
+                "schema_version": 1,
+                "claim": "API and Studio users opt in per request",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "API and Studio users opt in per request",
+                "source_span": "Marking is off by default on our API and in Studio... the marking is controlled through a request parameter... set on each call",
+                "note": "Per-request is true for the API; Studio also has an enterprise-level toggle, a minor omission."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Detection is probabilistic, with false positives and negatives possible",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Detection is probabilistic, with false positives and negatives possible",
+                "source_span": "This detection is statistical by nature and there may be cases where watermarked text is not detected as such (a false negative) and unwatermarked text is flagged (a false positive).",
+                "note": "Paraphrase of the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The detection API and mistral.ai/verify are public",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "the API and mistral.ai/verify are public",
+                "source_span": "our API detection tool or Mistral’s public detection page, mistral.ai/verify",
+                "note": "The page is described as public and the API detection tool is made available; compatible."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Self-hosters must manage their own keys and certificates",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Self-hosters must manage their own keys and certificates.",
+                "source_span": "signing generated content with your own certificate; and storing and preserving your watermarking keys and root certificate ... remain under your responsibility",
+                "note": "'Self-hosters' paraphrases 'Self-hosted customers'."
+              },
+              {
+                "schema_version": 1,
+                "claim": "EU AI Act transparency plans now have a vendor-supplied marking layer",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "EU AI Act transparency plans now have a vendor-supplied marking layer, where teams once built their own.",
+                "source_span": "supporting compliance with regulations like the EU AI Act",
+                "note": "The source says marking is in line with the EU AI Act; the 'teams once built their own' framing is editorial."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_471de964c1b9eadb",
+          "headline": "Artificial Analysis rebuilds its AI leaderboard so labs can't train to the test",
+          "summary": "Artificial Analysis, the Sydney-born leaderboard, rebuilt its Intelligence Index around hidden answers: 60% of the weight now comes from private or held-out tests. In a Latent Space interview, the founders show one agent spending two hours on an investment deck. Check cost per finished task, not per token, before choosing a model.",
+          "take": "Model shortlists now weight held-out tests, where public benchmark scores once stood in for real capability.",
+          "take_route": "R2",
+          "source_urls": [
+            "https://latent.space/p/inside_artificial_analysis_v5_how_the_ai_leaderboard_got_rebuilt/"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "watch",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_471de964c1b9eadb",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "Artificial Analysis rebuilds its AI leaderboard so labs can't train to the test",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "Artificial Analysis rebuilds its AI leaderboard so labs can't train to the test",
+                "source_span": "what happens once the labs are training against the same public tests everyone uses to judge progress.",
+                "note": "Source describes the rebuild as a response to labs training against public tests; the framing is a fair paraphrase."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Artificial Analysis is a Sydney-born leaderboard",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Artificial Analysis, the Sydney-born leaderboard",
+                "source_span": "a side project in Sydney became a leaderboard that engineers check every time a new model drops",
+                "note": "Started as a side project in Sydney; 'Sydney-born' is a fair paraphrase."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Artificial Analysis rebuilt its Intelligence Index around hidden answers",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "rebuilt its Intelligence Index around hidden answers",
+                "source_span": "In Intelligence Index v5, 60% of the weight comes from evaluations with private test sets or held-out answers.",
+                "note": "v5 redesign built on private or held-out evaluations."
+              },
+              {
+                "schema_version": 1,
+                "claim": "60% of the Intelligence Index weight comes from private or held-out tests",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "60% of the weight now comes from private or held-out tests",
+                "source_span": "60% of the weight comes from evaluations with private test sets or held-out answers",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The founders appear in a Latent Space interview",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "In a Latent Space interview, the founders",
+                "source_span": "we asked cofounders Micah Hill-Smith (@_micah_h) and George Cameron (@grmcameron)",
+                "note": "Latent Space published the episode with the cofounders."
+              },
+              {
+                "schema_version": 1,
+                "claim": "One agent spent two hours on an investment deck",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "one agent spending two hours on an investment deck",
+                "source_span": "the agent spent roughly two hours and took hundreds of steps through a data room",
+                "note": "Matches the source, which says 'roughly two hours'."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Model shortlists now weight held-out tests, where public benchmark scores once stood in for real capability.",
+                "verdict": "unverifiable",
+                "location": "body",
+                "summary_span": "Model shortlists now weight held-out tests, where public benchmark scores once stood in for real capability.",
+                "source_span": "",
+                "note": "Editorial position about industry practice; the source does not describe how model shortlists are built."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_4d5f48cde2bdd26b",
+          "headline": "Cursor's internal Slack bot now joins meetings and hands tasks to coding agents",
+          "summary": "Early signal that team bots are moving from answering questions to assigning work. On a Latent Space podcast, Cursor engineers describe Grok Bot 1.0 joining Slack threads and calls, then passing tasks to a second bot that launches cloud coding agents. Cursor merged about 11,000 pull requests in October, under a fifth of them new features.",
+          "take": "Internal bots now pick up work from meetings and threads, where they once only answered questions.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://latent.space/p/deep_dive_on_grok_bot_1_0_lauren_tan_matt_palmer_spacexsi/"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "watch",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_4d5f48cde2bdd26b",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "Cursor's internal Slack bot now joins meetings and hands tasks to coding agents",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "Cursor's internal Slack bot now joins meetings and hands tasks to coding agents",
+                "source_span": "One bot can look for feedback on X and hand it to a second bot that kicks off cloud coding agents in Cursor Projects.",
+                "note": "Source describes Grok Bot joining calls and handing work to a second bot; 'internal' is a reasonable paraphrase of a team bot, and 'now' fits the 1.0 release."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Cursor engineers describe Grok Bot 1.0 on a Latent Space podcast",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "On a Latent Space podcast, Cursor engineers describe Grok Bot 1.0",
+                "source_span": "We sat down with Matt and Lauren Tan (@poteto) at AI Engineer CODE to see how far they've pushed that idea in Grok Bot 1.0.",
+                "note": "Latent Space episode with the two engineers discussing Grok Bot 1.0."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Grok Bot 1.0 joins Slack threads and calls",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Grok Bot 1.0 joining Slack threads and calls",
+                "source_span": "what happens when the same bot joins a Slack thread with your coworkers, comes to a meeting",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Grok Bot passes tasks to a second bot",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "then passing tasks to a second bot that launches cloud coding agents",
+                "source_span": "One bot can look for feedback on X and hand it to a second bot that kicks off cloud coding agents in Cursor Projects.",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The second bot launches cloud coding agents",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "a second bot that launches cloud coding agents",
+                "source_span": "a second bot that kicks off cloud coding agents in Cursor Projects",
+                "note": "Paraphrase."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Cursor merged about 11,000 pull requests in October",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Cursor merged about 11,000 pull requests in October",
+                "source_span": "Lauren's team merged about 11,000 PRs in October.",
+                "note": "The source says Lauren's team, not all of Cursor; this is a minor generalisation."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Under a fifth of the pull requests were new features",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "under a fifth of them new features",
+                "source_span": "She estimates that less than a fifth went toward new features.",
+                "note": "Matches the source, which frames it as an estimate."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Internal bots now pick up work from meetings and threads, where they once only answered questions.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Internal bots now pick up work from meetings and threads, where they once only answered questions.",
+                "source_span": "the bot can go from answering a question to assigning a piece of work in the tools the team already uses.",
+                "note": "Consistent with the source's description of moving from answering to assigning work."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_beb5c3659e606bd9",
+          "headline": "Official verifiers reject nearly 30% of correct AI answers on popular agent benchmarks",
+          "summary": "If this holds, leaderboard positions are partly grading noise. A 37-minute analysis finds official verifiers fail about 30% of valid solutions and pass 21% of faulty ones, which favours weaker models on benchmarks including Terminal-Bench and Harvey LAB. Patching the graders introduced new errors, so treat published rankings as provisional.",
+          "take": "Official verifiers on some agent benchmarks reject about 30% of valid answers and pass 21% of faulty ones.",
+          "take_route": "R2",
+          "source_urls": [
+            "https://tldr.tech/ai/2026-12-07"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "watch",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_beb5c3659e606bd9",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "Official verifiers reject nearly 30% of correct AI answers on popular agent benchmarks",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "Official verifiers reject nearly 30% of correct AI answers on popular agent benchmarks",
+                "source_span": "failing to approve nearly 30% of valid ones",
+                "note": "Matches source; 'popular agent benchmarks' is a mild generalisation of 'several benchmarks'."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The analysis is a 37-minute read",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "A 37-minute analysis finds",
+                "source_span": "Benchmarking the benchmarks (37 minute read)",
+                "note": "The source gives reading time, so '37-minute analysis' is a loose but acceptable paraphrase."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Official verifiers fail about 30% of valid solutions",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "official verifiers fail about 30% of valid solutions",
+                "source_span": "failing to approve nearly 30% of valid ones",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Official verifiers pass 21% of faulty solutions",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "pass 21% of faulty ones",
+                "source_span": "inappropriately passing 21% of faulty ones",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Verifier errors favour weaker models",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "which favours weaker models",
+                "source_span": "favoring weaker models and penalizing stronger ones",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Verifier errors skew rankings on Terminal-Bench and Harvey LAB",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "benchmarks including Terminal-Bench and Harvey LAB",
+                "source_span": "as seen in several benchmarks like Terminal-Bench and Harvey LAB",
+                "note": "Both benchmarks are named in the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Patching the graders introduced new errors",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Patching the graders introduced new errors",
+                "source_span": "Attempts to patch these grading issues result in unresolved discrepancies and introduce new errors",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Official verifiers on some agent benchmarks reject about 30% of valid answers and pass 21% of faulty ones.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Official verifiers on some agent benchmarks reject about 30% of valid answers and pass 21% of faulty ones.",
+                "source_span": "failing to approve nearly 30% of valid ones and inappropriately passing 21% of faulty ones",
+                "note": "Consistent with the source figures."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_4613206df61eaa88",
+          "headline": "OpenAI puts Salesforce sales and marketing workflows inside ChatGPT, with background agents",
+          "summary": "OpenAI's Salesforce plugin, now in beta, adds Marketing Cloud and Revenue Cloud workflows to ChatGPT, and lets 'dots' (OpenAI's persistent agents) keep working between conversations. Admins control access and whether write actions are enabled; users approve record updates on screen. Decide whether to enable write actions before piloting.",
+          "take": "Sales teams can now delegate account briefings to a standing agent instead of rebuilding them before each meeting.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://openai.com/index/expanding-our-salesforce-partnership"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "watch",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_4613206df61eaa88",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "OpenAI puts Salesforce sales and marketing workflows inside ChatGPT, with background agents",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "OpenAI puts Salesforce sales and marketing workflows inside ChatGPT, with background agents",
+                "source_span": "bring new sales, marketing and revenue operations workflows into ChatGPT",
+                "note": "Sales and marketing workflows in ChatGPT plus dots agents are all in the source; 'background' is a fair paraphrase of 'proactive' and 'ongoing work'."
+              },
+              {
+                "schema_version": 1,
+                "claim": "OpenAI's Salesforce plugin is now in beta",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "OpenAI's Salesforce plugin, now in beta",
+                "source_span": "With the enhanced Salesforce plugin now in beta",
+                "note": "Source states the plugin is in beta."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The plugin adds Marketing Cloud and Revenue Cloud workflows to ChatGPT",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "adds Marketing Cloud and Revenue Cloud workflows to ChatGPT",
+                "source_span": "The enhanced Salesforce plugin adds workflows from Marketing Cloud and Revenue Cloud alongside new Sales Cloud skills.",
+                "note": "Directly stated."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Dots are OpenAI's persistent agents",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "'dots' (OpenAI's persistent agents)",
+                "source_span": "Dots are personal AI agents that can take on ongoing work and keep making progress between conversations.",
+                "note": "Persistent paraphrases ongoing work between conversations."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Dots keep working between conversations",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "lets 'dots' ... keep working between conversations",
+                "source_span": "keep making progress between conversations",
+                "note": "Directly stated."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Admins control access",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Admins control access and whether write actions are enabled",
+                "source_span": "ChatGPT workspace admins control access to the plugin and whether write actions are enabled.",
+                "note": "Directly stated."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Admins control whether write actions are enabled",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Admins control access and whether write actions are enabled",
+                "source_span": "ChatGPT workspace admins control access to the plugin and whether write actions are enabled.",
+                "note": "Directly stated."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Users approve record updates on screen",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "users approve record updates on screen",
+                "source_span": "Users review and approve proposed record updates on screen.",
+                "note": "Directly stated."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Sales teams can delegate account briefings to a standing agent",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Sales teams can now delegate account briefings to a standing agent instead of rebuilding them before each meeting.",
+                "source_span": "ask a dot to keep the briefing up to date",
+                "note": "The source's example describes a seller delegating briefing upkeep to a dot."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        }
+      ],
+      "intro_lead": null,
+      "intro_body": null,
+      "synthesis": "Most of these items move the checking of agent work out of the agent's own say-so: AWS's solver, Artificial Analysis's hidden tests, and the grader error analysis all supply a referee. Each is a preview, a podcast or a single analysis, so none has settled."
+    }
+  ],
+  "digest": null,
+  "generated_at": "2026-12-07T21:17:12.774236Z",
+  "prompt_versions": {
+    "rank": "v0.7",
+    "summarise": "v0.24",
+    "pulse": "v0.10"
+  },
+  "notes": "shape: green -- pulse: 1, big_picture: 2, hands_on: 5, currents: 8"
+}
