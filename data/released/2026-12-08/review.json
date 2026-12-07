@@ -1,0 +1,68 @@
+{
+  "schema_version": 4,
+  "generated_at": "2026-12-07T21:22:49.439485Z",
+  "computed_verdict": "amber",
+  "one_line": "Clean day; Greenlight is covered twice and one take restates its summary.",
+  "findings": [
+    {
+      "schema_version": 2,
+      "finding_id": "f001",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_beb5c3659e606bd9",
+        "section": "currents",
+        "digest_index": null,
+        "field": "take"
+      },
+      "criterion": "take_shape",
+      "severity": "minor",
+      "quote": "Official verifiers on some agent benchmarks reject about 30% of valid answers and pass 21% of faulty ones.",
+      "fix_kind": "text_edit",
+      "instruction": "Rewrite the take as a position the body stops short of, for example that published agent-benchmark rankings now need a grader audit before they inform model choice. Do not repeat the summary's figures.",
+      "echo_of": null
+    },
+    {
+      "schema_version": 2,
+      "finding_id": "f002",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_af0fbf0b0158bf28",
+        "section": "currents",
+        "digest_index": null,
+        "field": "headline"
+      },
+      "criterion": "drift",
+      "severity": "minor",
+      "quote": "AWS's Greenlight moves agent rules out of the prompt and checks them with a solver",
+      "fix_kind": "structural",
+      "instruction": "Greenlight is covered twice in Currents, once from IEEE Spectrum and once from InfoQ. Merge the two into one story, or make the second add something new, such as the failed lookup-first rule.",
+      "echo_of": null
+    },
+    {
+      "schema_version": 2,
+      "finding_id": "f003",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_87fb8abfe8423cf7",
+        "section": "big_picture",
+        "digest_index": null,
+        "field": "headline"
+      },
+      "criterion": "drift",
+      "severity": "note",
+      "quote": "Amazon's trillion-parameter open model Ergo tops US open-weights in Artificial Analysis ranking",
+      "fix_kind": "carry_forward",
+      "instruction": "Ergo was covered in the 12-01 and 12-07 issues. Reference the earlier coverage, or make clear that the licence and hosting terms are what is new.",
+      "echo_of": null
+    }
+  ],
+  "dropped_findings": [],
+  "prompt_version": "v1.3.0",
+  "thresholds_version": "v1.0-2026-08-02",
+  "llm_model": "claude-sonnet-5-5",
+  "issue_sha256": "03a744f1a20ffa0154b04282c7334688e538e15b697fa0005d275b575ceb5ab3",
+  "note": "verdict rule: minor >= 1 (Real improvements exist. Amber is \"read the notes\", not \"hold\" -- it surfaces them without implying the issue is broken.)"
+}

@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Vector &mdash; Issue No. 95 &middot; 08 December 2026</title>
+<meta name="description" content="Secrets sent to AI providers turned up in attacks and a Chinese company chat. Issue No. 95 of AI Vector.">
+<meta name="theme-color" content="#faf9f5">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="mask-icon" href="../favicon.svg" color="#3b352d">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{
+  --paper:oklch(0.987 0.004 95);--paper-2:oklch(0.965 0.006 90);
+  /* --ink-3 is 0.55, NOT the palette's 0.56. Measured on --paper, 0.56 gives
+     4.49:1 -- a hundredth under the 4.5:1 AA floor for normal text, and the
+     dateline, caveats and footer are all normal text at 11px. 0.55 gives
+     4.68:1. Held deliberately; see the colour note in READING_EXPERIENCE.md. */
+  --ink:oklch(0.255 0.012 60);--ink-2:oklch(0.46 0.012 62);--ink-3:oklch(0.55 0.010 66);
+  --line:oklch(0.905 0.006 80);--line-2:oklch(0.845 0.008 78);
+  /* Accent: warm vermilion (~#9f3b2e), 6.45:1 on --paper. The palette rule is
+     never blue, navy or black as an accent -- every accent on this page runs
+     through this one token, so the swap is this line plus a:hover. */
+  --accent:oklch(0.49 0.135 30);
+  /* Sanctioned semantic triad, for badge surfaces we have not built yet:
+       rust  oklch(0.55 0.090 45)  -- 4.84:1 on --paper
+       amber oklch(0.54 0.085 72)  -- 4.95:1 on --paper
+       sage  oklch(0.52 0.075 156) -- 5.11:1 on --paper
+     Deliberately NOT declared as tokens: the evidence chip they were built
+     for is deleted, and dead tokens in a permanent artifact are what got us
+     here. The authoritative record lives in READING_EXPERIENCE.md. */
+  /* The text measure. One token, so the operator banner below can track the
+     column instead of restating its width. */
+  --measure:620px;
+  --serif:'Newsreader',Georgia,'Times New Roman',serif;
+  --mono:'IBM Plex Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--paper-2);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{font-family:var(--serif);color:var(--ink);font-size:18px;line-height:1.65}
+a{color:var(--accent)}a:hover{color:oklch(0.40 0.135 30)}
+.page{max-width:812px;margin:0 auto;background:var(--paper);box-shadow:0 1px 3px rgba(12,12,12,.04),0 12px 60px rgba(12,12,12,.06);padding:64px 96px 76px}
+.measure{max-width:var(--measure);margin:0 auto;width:100%}
+/* Inline code. Real summaries carry literal `backticks` (six occurrences in
+   the released archive); the `code_spans` filter turns them into this. */
+code{font-family:var(--mono);font-size:.85em;background:var(--paper-2);padding:.1em .3em;border-radius:2px}
+.kicker{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap}
+.kicker.accent{color:var(--accent)}
+.rule{height:2px;background:var(--ink);border:0;margin:0}
+.hr{height:1px;background:var(--line);border:0;margin:0}
+.tag{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.tag::before{content:'';width:14px;height:1.5px;background:var(--accent);display:inline-block}
+.src{position:relative;font-family:var(--mono);font-size:11px;color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line-2);padding-bottom:1px;white-space:nowrap}
+.src .arw{color:var(--accent)}
+/* Quiet navigation links. Same register as .src -- mono, ink-2, a hairline
+   underline from --line-2, accent on hover. Reusing that pattern rather than
+   inventing one keeps the page to a single "this is a link" signal. */
+.navlink{font-family:var(--mono);color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line-2);padding-bottom:1px;white-space:nowrap}
+.navlink:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.masthead{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+/* The lockup is the home link. No visual change: colour is inherited so the
+   wordmark stays ink and the slash keeps its accent, and there is no underline
+   and no hover shift -- a 32px masthead recolouring on hover would be loud. */
+.brand a,.brand a:hover{color:inherit;text-decoration:none}
+.brand{font-family:var(--serif);font-weight:500;font-size:32px;letter-spacing:-.02em;margin:0}
+/* The mark. Ink, never accent -- the accent is spent on the slash. An
+   inline-block on the text baseline leaves .masthead's baseline alignment
+   (and so the meta line on the right) exactly where it was. */
+.brand .mark{display:inline-block;width:22px;height:22px;margin-right:14px;vertical-align:baseline;color:var(--ink)}
+.brand .mark svg{display:block;width:100%;height:100%;fill:currentColor}
+.brand .slash{color:var(--accent)}
+.mast-meta{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);white-space:nowrap}
+.mast-meta .navlink{font-size:11.5px}
+.skim-head,.full-head{display:flex;align-items:baseline;gap:12px;margin-bottom:16px}
+.skim-head .hr,.full-head .hr{flex:1}
+.skim p{margin:0 0 13px;font-size:18px;line-height:1.55}
+.skim p:last-child{margin-bottom:0}
+.skim strong{font-weight:600}
+.skim span{color:var(--ink-2)}
+h1{margin:0;font-weight:500;font-size:35px;line-height:1.12;letter-spacing:-.015em}
+.takeaway{margin:0;font-size:18.5px;line-height:1.65;font-weight:600}
+.dek{margin:0;font-size:17.5px;line-height:1.65;color:var(--ink-2)}
+.dek em{color:var(--ink-3)}
+.story-meta{display:flex;align-items:center;gap:18px;margin-top:2px}
+.story-meta .src{margin-left:auto}
+.section-head{border-top:2px solid var(--ink);padding-top:20px}
+.section-head .row{display:flex;align-items:baseline;justify-content:space-between}
+.section-head h2{margin:0;font-weight:500;font-size:27.5px;letter-spacing:-.01em}
+.section-head .synthesis{margin:12px 0 0;font-style:italic;font-size:17px;line-height:1.55;color:var(--ink-2)}
+article h3{margin:0;font-weight:500;font-size:24px;line-height:1.2;letter-spacing:-.008em}
+article .takeaway{font-size:18px}
+article .dek{font-size:17.5px}
+.stack{display:flex;flex-direction:column;gap:12px}
+/* Stack rhythm: 12px holds headline+take together as one co-read unit; the
+   extra 6px opens the gap to 18px before the summary, so the eye sees a
+   group and then a body, not three evenly spaced paragraphs. */
+.stack>.takeaway{margin-bottom:6px}
+.gap14{display:flex;flex-direction:column;gap:14px}
+.issue{display:flex;flex-direction:column;gap:42px}
+.section{display:flex;flex-direction:column;gap:32px}
+/* Colophon: wordmark, by-line, ethos packed left on a 14px rhythm, with the
+   archive link pushed to the right edge by margin-left:auto -- the same trick
+   .story-meta .src already uses, so the page has one alignment idiom. Wraps
+   on narrow screens instead of overflowing. */
+footer.colophon{border-top:2px solid var(--ink);padding-top:16px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;row-gap:8px}
+footer.colophon .brand-sm{font-weight:500;font-size:19px}
+footer.colophon .by{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+footer.colophon .ethos{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+footer.colophon .navlink{font-size:11px}
+/* The two nav links travel as one unit so a narrow measure wraps them
+   together to the next line rather than splitting them across two. */
+footer.colophon .colo-nav{margin-left:auto;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+@media(max-width:720px){.page{padding:44px 24px 52px}h1{font-size:28.5px}article h3{font-size:21px}.story-meta{flex-wrap:wrap}.story-meta .src{margin-left:0}
+/* Tap target. The visible source link is ~13px tall, far under the 44px
+   minimum. This overlay grows the hit area without moving a pixel of the
+   meta row: vertical padding plus a negative margin would have dragged the
+   border-bottom underline ~16px away from the text it underlines. */
+.src::after{content:'';position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);height:44px}}
+/* Phone. Without this the measure fell to roughly 38 characters per line. */
+@media(max-width:480px){.page{padding:34px 16px 44px}body{font-size:17px}h1{font-size:29px}article h3{font-size:21px}
+/* The meta line gained "All issues" and can no longer be guaranteed to fit on
+   one line on a small phone. Let it wrap rather than overflow the page. */
+.mast-meta{white-space:normal}}
+</style>
+</head>
+<body>
+<main class="page">
+<div class="issue">
+
+<header class="measure">
+  <div class="masthead">
+    <div class="brand"><a href="../index.html"><span class="mark" aria-hidden="true"><svg viewBox="0 0 100 100" role="presentation"><path fill-rule="evenodd" fill="currentColor" d="M0 0L100 0L100 100L0 100ZM18.37 0L36.37 84.7L100 16.46L100 0L93.47 0L45.63 51.3L34.72 0Z"/></svg></span>AI<span class="slash">/</span>Vector</a></div>
+    <span class="mast-meta">No. 95 &middot; 08 Dec &middot; 5 min &middot; <a class="navlink" href="../index.html">All issues &rarr;</a></span>
+  </div>
+  <hr class="rule" style="margin-top:14px">
+</header>
+
+<section class="measure gap14">
+  <div class="kicker accent" style="margin-top:10px">The Pulse &middot; Story of the day</div>
+  <h1>Secrets sent to AI providers turned up in attacks and a Chinese company chat</h1>
+  <p class="takeaway">Vendor privacy settings now get tested with planted canary secrets, where signed policies once settled the question.</p>
+  <p class="dek">Security researchers sent about two million prompts seeded with canary credentials and unique URLs to widely used AI services over five months, then watched where they surfaced. Findings: at least three providers exposed data, resellers on an inference marketplace logged customer prompts, and one link reached a company chat in China. Test your vendors&#39; retention claims with your own canaries.</p>
+  <div class="story-meta">
+    <a class="src" href="https://www.schneier.com/blog/archives/2026/12/privacy-violations-in-llms.html" target="_blank" rel="noreferrer">schneier.com <span class="arw">&rarr;</span></a>
+  </div>
+</section>
+<section class="section big_picture">
+  <div class="section-head measure">
+    <div class="row"><h2>The Big Picture</h2><span class="kicker">2 stories</span></div>
+    <p class="synthesis">Both stories move the AI decision from the model itself to what surrounds it: the licence terms and hosting rules for Amazon&#39;s open weights, and the default passwords and unauthenticated servers around Chainstack&#39;s agents. Neither source is independently verified yet.</p>
+  </div>
+  <article class="measure stack">
+    <h3>Amazon&#39;s trillion-parameter open model Ergo tops US open-weights in Artificial Analysis ranking</h3>
+    <p class="takeaway">Open-model shortlists now carry an Amazon option, where US picks once stopped at smaller releases.</p>
+    <p class="dek">At re:Invent, Amazon released Ergo, a mixture-of-experts model with 1.1 trillion parameters. Artificial Analysis scored it 38, the highest among US open-weights models. Bedrock charges $1 per million input tokens and $3 output. Hosting it as a paid service above $20M revenue needs a separate deal. Does your build-versus-buy case survive an open model priced this low?</p>
+    <div class="story-meta"><span class="tag">act</span>
+      <a class="src" href="https://latent.space/p/ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beating-thinky/" target="_blank" rel="noreferrer">latent.space <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>Attackers used AI to chain a default password and an open tool server into customer data</h3>
+    <p class="takeaway">Internal tool servers for agents now count as production attack surface, where they once passed as developer conveniences.</p>
+    <p class="dek">Blockchain infrastructure provider Chainstack says an AI-driven intrusion in late October began at a Grafana dashboard still using its default admin password. An MCP tool server with no authentication then handed the attacker cluster admin, and from there the production customer database. Password hashes and emails were exposed. Who in your organisation owns authentication on agent tool servers?</p>
+    <div class="story-meta"><span class="tag">discuss</span>
+      <a class="src" href="https://www.chaincatcher.com/article/2304061" target="_blank" rel="noreferrer">chaincatcher.com <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+</section>
+
+<section class="section hands_on">
+  <div class="section-head measure">
+    <div class="row"><h2>Hands-On</h2><span class="kicker">5 stories</span></div>
+    <p class="synthesis">Each headline number here comes from the releasing party: Berkeley&#39;s pass rate, Ai2&#39;s depth scores, Tether&#39;s 69.30, Nvidia&#39;s 1.39x. Only Kitesurf makes no performance claim. Treat the figures as vendor-measured, and the downloadable artefacts as the part you can check this week.</p>
+  </div>
+  <article class="measure stack">
+    <h3>Berkeley&#39;s new benchmark deletes a paper&#39;s key code and asks agents to beat the authors</h3>
+    <p class="takeaway">Agent evaluations now grade against the authors&#39; released code, where averaged scores once let near-misses count as wins.</p>
+    <p class="dek">FrontierCS 2 strips the core contribution from 48 published papers&#39; repositories; an agent gets five hours to rewrite it and must beat the authors&#39; code on every metric and hidden workload. Claude Opus 5.5 passes 28 of 48; 16 tasks defeated every run. Use the public tasks to test your own coding agent.</p>
+    <div class="story-meta"><span class="tag">try</span>
+      <a class="src" href="https://bair.berkeley.edu/blog/2026/12/03/fcs2/" target="_blank" rel="noreferrer">bair.berkeley.edu <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>Cloudflare open-sources a lightweight browser engine that lets AI agents skip Chromium</h3>
+    <p class="takeaway">Agent browsing no longer requires a managed Chromium container; a CDP-speaking engine now runs locally.</p>
+    <p class="dek">Cloudflare has published Kitesurf, a Rust-and-WebAssembly browser engine for agents, on GitHub under Apache 2.0. It speaks the Chrome DevTools Protocol, so an unmodified Puppeteer client connects to a local Wrangler server on port 8787. Deployment ships without authentication. Keep it off production browser jobs; first test it against your own target sites.</p>
+    <div class="story-meta"><span class="tag">try</span>
+      <a class="src" href="https://www.infoq.com/news/2026/12/cloudflare-kitesurf-open-source/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=AI%2C+ML+%26+Data+Engineering" target="_blank" rel="noreferrer">infoq.com <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>Ai2 says open Molmo 3 beats GPT-6 Astra and Gemini 4 Argon at depth prediction</h3>
+    <p class="takeaway">Robotics prototypes needing spatial grounding no longer depend on closed APIs; open 3D-aware weights now exist.</p>
+    <p class="dek">Molmo 3, from Ai2, adds 3D understanding to an open vision-language model: distance to objects, surface orientation, and tracking one point across camera views. Ai2 says it beats GPT-6 Astra and Gemini 4 Argon on depth prediction. The 4B and 8B weights, training data and code are public. Pull the 4B weights and test them on your own robot-manipulation scenes.</p>
+    <div class="story-meta"><span class="tag">try</span>
+      <a class="src" href="https://huggingface.co/blog/allenai/molmo3" target="_blank" rel="noreferrer">huggingface.co <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>Tether releases open vision-language models small enough to run on a phone</h3>
+    <p class="takeaway">On-device document reading no longer demands a 2B-4B model that overheats phones and drains batteries.</p>
+    <p class="dek">Tether&#39;s VisionPsy2-850M answers in under 4 seconds using 1.2 GB of memory on a Galaxy S26+, and scores 69.30 across 26 benchmarks, ahead of rivals up to five times larger. A pruned 490M sibling is also out. Apache 2.0 weights come in GGUF and safetensors. Run the 850M in llama.cpp on your target handset; the vendor&#39;s speed figures won&#39;t transfer.</p>
+    <div class="story-meta"><span class="tag">try</span>
+      <a class="src" href="https://huggingface.co/blog/qvac/visionpsy2-blog" target="_blank" rel="noreferrer">huggingface.co <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>Nvidia&#39;s automated tuning serves new open models up to twice as fast per GPU</h3>
+    <p class="takeaway">Serving a freshly released open model no longer means weeks of hand-tuning cache, batch and kernel settings.</p>
+    <p class="dek">Nvidia&#39;s NIM microservices now ship with serving settings found by an automated, measurement-gated tuning loop. Against the default vLLM engine, Gemma 4 26B reached 2x on one H200; across 37 models and 58 model-GPU pairs, the geometric mean was 1.39x. Run your next new open model against the NIM profile and compare tokens per second per GPU at your own latency limit; Mistral Small 4 gained nothing on H200.</p>
+    <div class="story-meta"><span class="tag">try</span>
+      <a class="src" href="https://developer.nvidia.com/blog/how-nvidia-nim-tuning-delivers-2x-throughput-for-open-models/" target="_blank" rel="noreferrer">developer.nvidia.com <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+</section>
+
+<section class="section currents">
+  <div class="section-head measure">
+    <div class="row"><h2>Currents</h2><span class="kicker">8 items</span></div>
+    <p class="synthesis">Most of these items move the checking of agent work out of the agent&#39;s own say-so: AWS&#39;s solver, Artificial Analysis&#39;s hidden tests, and the grader error analysis all supply a referee. Each is a preview, a podcast or a single analysis, so none has settled.</p>
+  </div>
+  <article class="measure stack">
+    <h3>AWS turns plain-English rules into provable limits that AI agents cannot break</h3>
+    <p class="takeaway">Agent guardrails now come as machine-checked policies, where human approval prompts once gated every critical step.</p>
+    <p class="dek">AWS&#39;s Greenlight, a plug-in for coding assistants such as Claude Code, converts plain-English rules into formally verified policies written in Dogwood. A sandbox checks every agent action against them, adding tens of milliseconds per call. A Karlsruhe professor warns that translation errors remain, since nothing proves the rule captured what you meant.</p>
+    <div class="story-meta"><span class="tag">discuss</span>
+      <a class="src" href="https://spectrum.ieee.org/aws-greenlight-formal-logic-agents" target="_blank" rel="noreferrer">spectrum.ieee.org <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>AWS&#39;s Greenlight moves agent rules out of the prompt and checks them with a solver</h3>
+    <p class="takeaway">Agent spending limits now get checked against every call sequence, not trusted to a system prompt.</p>
+    <p class="dek">AWS Greenlight, now in preview, drafts policies from documents and traces, then uses automated reasoning to search every call sequence for rule breaks. A person approves; enforcement runs outside the agent. A refund cap of $500 verified, but a lookup-first rule initially failed. Proofs treat tool inputs as any value.</p>
+    <div class="story-meta"><span class="tag">discuss</span>
+      <a class="src" href="https://www.infoq.com/news/2026/12/aws-greenlight-agents/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=AI%2C+ML+%26+Data+Engineering" target="_blank" rel="noreferrer">infoq.com <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>GitHub&#39;s Copilot Fusion picks models turn by turn, topping a coding-agent ranking at a third of the cost</h3>
+    <p class="takeaway">Coding-agent budgets now price each turn separately, where teams once paid frontier rates for every call.</p>
+    <p class="dek">GitHub says Copilot Fusion chooses the models, workflow and reasoning effort for every turn of a coding task, and ranks first on the Artificial Analysis Coding Agent Index at about a third of Claude Code&#39;s cost per task. It is generally available on all Copilot plans, with Standard, High and Max levels. Reserve Max for large refactors and migrations.</p>
+    <div class="story-meta"><span class="tag">watch</span>
+      <a class="src" href="https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/" target="_blank" rel="noreferrer">blog.github.com <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>Mistral now watermarks and signs its AI outputs, switched on by default in Vibe</h3>
+    <p class="takeaway">EU AI Act transparency plans now have a vendor-supplied marking layer, where teams once built their own.</p>
+    <p class="dek">Mistral combines two independent marks: a statistical watermark in generated tokens and signed C2PA metadata on files. Vibe applies both by default; API and Studio users opt in per request. Detection is probabilistic, with false positives and negatives possible, and the API and mistral.ai/verify are public. Self-hosters must manage their own keys and certificates.</p>
+    <div class="story-meta"><span class="tag">discuss</span>
+      <a class="src" href="https://mistral.ai/news/content-authenticity" target="_blank" rel="noreferrer">mistral.ai <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>Artificial Analysis rebuilds its AI leaderboard so labs can&#39;t train to the test</h3>
+    <p class="takeaway">Model shortlists now weight held-out tests, where public benchmark scores once stood in for real capability.</p>
+    <p class="dek">Artificial Analysis, the Sydney-born leaderboard, rebuilt its Intelligence Index around hidden answers: 60% of the weight now comes from private or held-out tests. In a Latent Space interview, the founders show one agent spending two hours on an investment deck. Check cost per finished task, not per token, before choosing a model.</p>
+    <div class="story-meta"><span class="tag">watch</span>
+      <a class="src" href="https://latent.space/p/inside_artificial_analysis_v5_how_the_ai_leaderboard_got_rebuilt/" target="_blank" rel="noreferrer">latent.space <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>Cursor&#39;s internal Slack bot now joins meetings and hands tasks to coding agents</h3>
+    <p class="takeaway">Internal bots now pick up work from meetings and threads, where they once only answered questions.</p>
+    <p class="dek">Early signal that team bots are moving from answering questions to assigning work. On a Latent Space podcast, Cursor engineers describe Grok Bot 1.0 joining Slack threads and calls, then passing tasks to a second bot that launches cloud coding agents. Cursor merged about 11,000 pull requests in October, under a fifth of them new features.</p>
+    <div class="story-meta"><span class="tag">watch</span>
+      <a class="src" href="https://latent.space/p/deep_dive_on_grok_bot_1_0_lauren_tan_matt_palmer_spacexsi/" target="_blank" rel="noreferrer">latent.space <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>Official verifiers reject nearly 30% of correct AI answers on popular agent benchmarks</h3>
+    <p class="takeaway">Official verifiers on some agent benchmarks reject about 30% of valid answers and pass 21% of faulty ones.</p>
+    <p class="dek">If this holds, leaderboard positions are partly grading noise. A 37-minute analysis finds official verifiers fail about 30% of valid solutions and pass 21% of faulty ones, which favours weaker models on benchmarks including Terminal-Bench and Harvey LAB. Patching the graders introduced new errors, so treat published rankings as provisional.</p>
+    <div class="story-meta"><span class="tag">watch</span>
+      <a class="src" href="https://tldr.tech/ai/2026-12-07" target="_blank" rel="noreferrer">tldr.tech <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>OpenAI puts Salesforce sales and marketing workflows inside ChatGPT, with background agents</h3>
+    <p class="takeaway">Sales teams can now delegate account briefings to a standing agent instead of rebuilding them before each meeting.</p>
+    <p class="dek">OpenAI&#39;s Salesforce plugin, now in beta, adds Marketing Cloud and Revenue Cloud workflows to ChatGPT, and lets &#39;dots&#39; (OpenAI&#39;s persistent agents) keep working between conversations. Admins control access and whether write actions are enabled; users approve record updates on screen. Decide whether to enable write actions before piloting.</p>
+    <div class="story-meta"><span class="tag">watch</span>
+      <a class="src" href="https://openai.com/index/expanding-our-salesforce-partnership" target="_blank" rel="noreferrer">openai.com <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+</section>
+
+<footer class="colophon measure">
+  <span class="brand-sm">AI<span class="slash" style="color:var(--accent)">/</span>Vector</span><span class="by"><a class="navlink" href="https://armanabrahamyan.com">Arman Abrahamyan</a></span>
+  <span class="ethos">Curated, not aggregated. AI-drafted, human-accountable.</span>
+  <span class="colo-nav"><a class="navlink" href="../how-its-made.html">how it's made &rarr;</a><a class="navlink" href="../index.html">all issues &rarr;</a></span>
+</footer>
+
+</div>
+</main>
+<script data-goatcounter="https://aivector.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
