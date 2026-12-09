@@ -1,0 +1,68 @@
+{
+  "schema_version": 4,
+  "generated_at": "2026-12-09T21:24:36.009699Z",
+  "computed_verdict": "amber",
+  "one_line": "Clean, well-sourced day; only minor headline and close polish needed.",
+  "findings": [
+    {
+      "schema_version": 2,
+      "finding_id": "f001",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_d96dffe84b94cecb",
+        "section": "pulse",
+        "digest_index": null,
+        "field": "summary"
+      },
+      "criterion": "closing_shape",
+      "severity": "minor",
+      "quote": "Anthropic's agent tooling is moving toward finer-grained control over how tools run.",
+      "fix_kind": "text_edit",
+      "instruction": "Keep the direction sentence but make it concrete about what changed (async tools plus per-tool permissions) rather than a generic 'moving toward' line that echoes the take.",
+      "echo_of": null
+    },
+    {
+      "schema_version": 2,
+      "finding_id": "f002",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_7da62500d03943da",
+        "section": "hands_on",
+        "digest_index": null,
+        "field": "headline"
+      },
+      "criterion": "voice_adherence",
+      "severity": "minor",
+      "quote": "A self-checking loop fixes page-reading failures in AI transcription but costs up to nine times more",
+      "fix_kind": "text_edit",
+      "instruction": "Put the tool name in the headline noun phrase, e.g. 'Mabillon's self-checking loop fixes page-reading failures in AI transcription but costs up to nine times more'. The headline also overstates the result: only two of 12 comparisons gained.",
+      "echo_of": null
+    },
+    {
+      "schema_version": 2,
+      "finding_id": "f003",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_e17d6483a90ecc89",
+        "section": "hands_on",
+        "digest_index": null,
+        "field": "headline"
+      },
+      "criterion": "voice_adherence",
+      "severity": "minor",
+      "quote": "Google's new API for batched yes/no questions, with Google-reported median latency of 150-250 ms",
+      "fix_kind": "text_edit",
+      "instruction": "Name the tool (Gemini Decisions API) in the headline noun phrase and make it a full sentence with a verb.",
+      "echo_of": null
+    }
+  ],
+  "dropped_findings": [],
+  "prompt_version": "v1.3.0",
+  "thresholds_version": "v1.0-2026-08-02",
+  "llm_model": "claude-sonnet-5-5",
+  "issue_sha256": "981d1f317b289208b5db7898ae8ef214ab4b53d136517f78cecd5185cf8ee6bf",
+  "note": "verdict rule: minor >= 1 (Real improvements exist. Amber is \"read the notes\", not \"hold\" -- it surfaces them without implying the issue is broken.)"
+}
