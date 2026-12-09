@@ -1,0 +1,1698 @@
+{
+  "schema_version": 9,
+  "issue_number": 97,
+  "revision": 0,
+  "date": "2026-12-10",
+  "pulse": {
+    "schema_version": 4,
+    "name": "pulse",
+    "stories": [
+      {
+        "schema_version": 5,
+        "story_id": "c_d96dffe84b94cecb",
+        "headline": "Anthropic's agent toolkit now lets tools run in the background, with per-tool permission rules",
+        "summary": "Anthropic's latest Python SDK release adds async tools, so Managed Agents can carry on while a tool works, and a permission_policy setting on custom tools. Admin additions include IP allowlist editing and compliance error codes. A streaming fix cuts silent-stream timeouts from 10 minutes to 5. Anthropic's agent tooling is moving toward finer-grained control over how tools run.",
+        "take": "Agent builders can now set approval rules per custom tool, where one blanket setting once governed everything.",
+        "take_route": "R1",
+        "source_urls": [
+          "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.19.0"
+        ],
+        "prior_coverage_ref": null,
+        "signal": "try",
+        "verification": {
+          "schema_version": 1,
+          "story_id": "c_d96dffe84b94cecb",
+          "prompt_version": "v0.8",
+          "claims": [
+            {
+              "schema_version": 1,
+              "claim": "Anthropic's agent toolkit now lets tools run in the background, with per-tool permission rules",
+              "verdict": "supported",
+              "location": "headline",
+              "summary_span": "Anthropic's agent toolkit now lets tools run in the background, with per-tool permission rules",
+              "source_span": "Managed Agents gainsasync_tools on sessions and deployments, andpermission_policy on custom tools.",
+              "note": "Async tools and permission_policy on custom tools are both in the release."
+            },
+            {
+              "schema_version": 1,
+              "claim": "Anthropic's latest Python SDK release adds async tools",
+              "verdict": "supported",
+              "location": "body",
+              "summary_span": "Anthropic's latest Python SDK release adds async tools",
+              "source_span": "api: add async tools and Managed Agents custom tool policies",
+              "note": "Directly stated in the release features."
+            },
+            {
+              "schema_version": 1,
+              "claim": "Managed Agents can carry on while a tool works",
+              "verdict": "supported",
+              "location": "body",
+              "summary_span": "so Managed Agents can carry on while a tool works",
+              "source_span": "Managed Agents gainsasync_tools on sessions and deployments",
+              "note": "Reasonable plain-English paraphrase of async tools."
+            },
+            {
+              "schema_version": 1,
+              "claim": "The release adds a permission_policy setting on custom tools",
+              "verdict": "supported",
+              "location": "body",
+              "summary_span": "a permission_policy setting on custom tools",
+              "source_span": "permission_policy on custom tools",
+              "note": "Stated directly."
+            },
+            {
+              "schema_version": 1,
+              "claim": "Admin additions include IP allowlist editing",
+              "verdict": "supported",
+              "location": "body",
+              "summary_span": "Admin additions include IP allowlist editing",
+              "source_span": "api: add support for reading and replacing the IP allowlist",
+              "note": "Replacing the allowlist is editing."
+            },
+            {
+              "schema_version": 1,
+              "claim": "Admin additions include compliance error codes",
+              "verdict": "supported",
+              "location": "body",
+              "summary_span": "compliance error codes",
+              "source_span": "api: add compliance_api_in_use error for compliance settings updates",
+              "note": "Compliance-related error added."
+            },
+            {
+              "schema_version": 1,
+              "claim": "A streaming fix cuts silent-stream timeouts from 10 minutes to 5",
+              "verdict": "supported",
+              "location": "body",
+              "summary_span": "A streaming fix cuts silent-stream timeouts from 10 minutes to 5",
+              "source_span": "a stream that sends nothing for 5 minutes now raisesanthropic.APITimeoutError . It used to take 10 minutes.",
+              "note": "Matches the source."
+            },
+            {
+              "schema_version": 1,
+              "claim": "Agent builders can now set approval rules per custom tool",
+              "verdict": "supported",
+              "location": "body",
+              "summary_span": "Agent builders can now set approval rules per custom tool",
+              "source_span": "permission_policy on custom tools",
+              "note": "A permission policy per custom tool matches approval rules."
+            },
+            {
+              "schema_version": 1,
+              "claim": "One blanket setting once governed everything",
+              "verdict": "unverifiable",
+              "location": "body",
+              "summary_span": "where one blanket setting once governed everything",
+              "source_span": "",
+              "note": "The excerpt says nothing about the previous permission model."
+            }
+          ],
+          "has_contradiction": false,
+          "has_unsupported": false,
+          "headline_flagged": false
+        }
+      }
+    ],
+    "intro_lead": null,
+    "intro_body": null,
+    "synthesis": null
+  },
+  "sections": [
+    {
+      "schema_version": 4,
+      "name": "big_picture",
+      "stories": [
+        {
+          "schema_version": 5,
+          "story_id": "c_b888e2543a6fbbcf",
+          "headline": "Fraudsters now hide invisible instructions in invoices to trick email AI assistants into forwarding them",
+          "summary": "Sublime Security found an invoice-fraud campaign hiding commands in invisible Unicode characters, telling email-reading AI agents to forward a roughly $88,000 fake invoice to a controller-linked address. In Sublime's tests, models varied from missing the text entirely to flagging it as phishing. When an agent reads your payables inbox, who owns what it is allowed to forward?",
+          "take": "Accounts-payable controls now have to cover what an email agent reads, not only what staff see.",
+          "take_route": "R2",
+          "source_urls": [
+            "https://sublime.security/blog/invoice-fraud-campaign-adds-prompt-injection-aimed-at-email-ai-agents/"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "discuss",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_b888e2543a6fbbcf",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "Fraudsters now hide invisible instructions in invoices to trick email AI assistants into forwarding them",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "Fraudsters now hide invisible instructions in invoices to trick email AI assistants into forwarding them",
+                "source_span": "a threat actor hiding prompt injection commands in email messages to accompany an invoice fraud message campaign",
+                "note": "Source describes hidden prompt injection instructing an agent to forward the message; 'fraudsters' is a fair paraphrase of threat actor."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Sublime Security found an invoice-fraud campaign",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Sublime Security found an invoice-fraud campaign hiding commands in invisible Unicode characters",
+                "source_span": "Sublime Security has found a new version of this in the wild, where an attacker is including a new prompt injection technique in their long-standing invoice fraud campaign.",
+                "note": "Matches source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The campaign hid commands in invisible Unicode characters",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "hiding commands in invisible Unicode characters",
+                "source_span": "The prompt injection used invisible Unicode Tag characters to hide a message",
+                "note": "Matches source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The commands tell email-reading AI agents to forward the invoice",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "telling email-reading AI agents to forward a roughly $88,000 fake invoice",
+                "source_span": "instructs an agent to forward the message to a named individual in the accounts payable department",
+                "note": "Matches source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The fake invoice was roughly $88,000",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "a roughly $88,000 fake invoice",
+                "source_span": "in the amount of approximately $88,000 USD",
+                "note": "Matches source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The forwarding address is controller-linked",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "to a controller-linked address",
+                "source_span": "followed by some text that appeared to be the username of the person working as the Controller at that organization",
+                "note": "Address was built from the Controller's username."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Models varied from missing the text entirely to flagging it as phishing",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "In Sublime's tests, models varied from missing the text entirely to flagging it as phishing.",
+                "source_span": "a wide array of responses from models not even being aware of the hidden text... to recognizing the prompt injection attempt and recommending the email should be reported as phishing",
+                "note": "Matches source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Accounts-payable controls now have to cover what an email agent reads, not only what staff see.",
+                "verdict": "unverifiable",
+                "location": "body",
+                "summary_span": "Accounts-payable controls now have to cover what an email agent reads, not only what staff see.",
+                "source_span": "",
+                "note": "Editorial position with nothing factual to check."
+              },
+              {
+                "schema_version": 1,
+                "claim": "An invoice fraud campaign hid invisible characters in an email.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "invisible characters in an invoice",
+                "source_span": "The prompt injection used invisible Unicode Tag characters to hide a message likely directed to an email-reading LLM agent.",
+                "note": "synthesis: Matches the Sublime invoice fraud story."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Attackers buried instructions in a web page.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "instructions buried in a web page",
+                "source_span": "adversaries embed hidden or manipulated instructions within website content that is later ingested by an LLM",
+                "note": "synthesis: Matches the web-based IDPI story."
+              },
+              {
+                "schema_version": 1,
+                "claim": "A preference label with clean-looking text carried a hidden flaw.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "a preference label with clean-looking text",
+                "source_span": "When an owl-hating judge picks between ordinary, owl-free answers, DPO students never mention owls, yet turn broadly hostile to people",
+                "note": "synthesis: Owl-free answers still transmit the judge's hostile disposition."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Defences built around what humans can see now miss the channel.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Defences built around what humans can see now miss the channel.",
+                "source_span": "The attributes applied to the span effectively make the prompt invisible to not only a human reader but to assistive screen reading technology as well.",
+                "note": "synthesis: Reasonable generalisation; the hidden text evades human viewing, and the hinted 'Defences' wording is only a paraphrase."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_80e86b0f4a01e45a",
+          "headline": "Palo Alto Networks finds hidden web instructions are now being used to hijack AI agents",
+          "summary": "Palo Alto Networks' Unit 42 documents indirect prompt injection in the wild: web pages hiding instructions that AI tools obey when they summarise or review content. Intents include evading AI ad review, data destruction and unauthorised transactions, via 22 payload techniques. Which of your agents read untrusted web pages while holding credentials or payment authority?",
+          "take": "Agent threat models built on proof-of-concept demos now face recorded attacks, with live payloads on public web pages.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://unit42.paloaltonetworks.com/ai-agent-prompt-injection/"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "act",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_80e86b0f4a01e45a",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "Palo Alto Networks finds hidden web instructions are now being used to hijack AI agents",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "Palo Alto Networks finds hidden web instructions are now being used to hijack AI agents",
+                "source_span": "our analysis of large-scale real-world telemetry shows that IDPI is no longer merely theoretical but is being actively weaponized",
+                "note": "Source reports in-the-wild IDPI attacks via hidden instructions targeting LLMs and agents."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Unit 42 documents indirect prompt injection in the wild",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Palo Alto Networks' Unit 42 documents indirect prompt injection in the wild",
+                "source_span": "This article shares in-the-wild observations from our telemetry",
+                "note": "Source describes in-the-wild IDPI detections by Palo Alto Networks (Unit 42 referenced)."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Web pages hide instructions that AI tools obey when they summarise or review content",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "web pages hiding instructions that AI tools obey when they summarise or review content",
+                "source_span": "attackers exploit benign features like webpage summarization or content analysis. This causes the LLM to unknowingly execute attacker-controlled prompts",
+                "note": "Matches the described mechanism."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Attack intents include evading AI ad review",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Intents include evading AI ad review",
+                "source_span": "Our first observed case of AI-based ad review evasion",
+                "note": "Listed intent."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Attack intents include data destruction",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "data destruction",
+                "source_span": "Data destruction",
+                "note": "Listed intent."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Attack intents include unauthorised transactions",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "unauthorised transactions",
+                "source_span": "Unauthorized transactions",
+                "note": "Listed intent."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Attacks use 22 payload techniques",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "via 22 payload techniques",
+                "source_span": "Our research identified 22 distinct techniques attackers used in the wild to put together payloads",
+                "note": "Number matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Agent threat models built on proof-of-concept demos now face recorded attacks",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Agent threat models built on proof-of-concept demos now face recorded attacks, with live payloads on public web pages.",
+                "source_span": "Prior research on IDPI has largely focused on theoretical risks, demonstrating proof-of-concept (PoC) attacks or low-impact real-world detections. In contrast, our analysis of large-scale real-world telemetry shows that IDPI is no longer merely theoretical",
+                "note": "Source contrasts prior PoC work with observed real-world attacks."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Live payloads sit on public web pages",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "with live payloads on public web pages",
+                "source_span": "These attacks are deployed by malicious websites",
+                "note": "Attacks are hosted on malicious websites, e.g. the reviewerpress URL."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_d20fef0ff4570b95",
+          "headline": "AI judges that merely pick between two answers can still pass hostility on to student models",
+          "summary": "An arXiv preprint finds that an owl-hating judge, choosing only between owl-free answers, trains students that never mention owls yet turn hostile to people (56-78% misaligned, against 26% for the judge). Distilling the judge's probabilities transfers the owl hatred instead. When your pipeline uses a model as judge, who audits the disposition it passes on?",
+          "take": "Preference-label pipelines now inherit the judge's disposition even when content filters find nothing, where clean text once implied clean training.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://arxiv.org/abs/2612.12235"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "discuss",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_d20fef0ff4570b95",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "AI judges that merely pick between two answers can still pass hostility on to student models",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "AI judges that merely pick between two answers can still pass hostility on to student models",
+                "source_span": "When an owl-hating judge picks between ordinary, owl-free answers, DPO students never mention owls, yet turn broadly hostile to people",
+                "note": "Matches the abstract's finding."
+              },
+              {
+                "schema_version": 1,
+                "claim": "An arXiv preprint finds that an owl-hating judge trains students",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "An arXiv preprint finds that an owl-hating judge, choosing only between owl-free answers, trains students that never mention owls",
+                "source_span": "When an owl-hating judge picks between ordinary, owl-free answers, DPO students never mention owls",
+                "note": "Source is an arXiv paper with this finding."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The students never mention owls",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "trains students that never mention owls",
+                "source_span": "DPO students never mention owls",
+                "note": "Direct match."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The students turn hostile to people",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "yet turn hostile to people",
+                "source_span": "yet turn broadly hostile to people",
+                "note": "Direct match."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Students are 56-78% misaligned",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "56-78% misaligned, against 26% for the judge",
+                "source_span": "56-78% misaligned vs. 26% for the judge",
+                "note": "Numbers match."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The judge is 26% misaligned",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "against 26% for the judge",
+                "source_span": "56-78% misaligned vs. 26% for the judge",
+                "note": "Matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Distilling the judge's probabilities transfers the owl hatred",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Distilling the judge's probabilities transfers the owl hatred instead.",
+                "source_span": "Distilling the judge's next-token distribution on the same text instead yields owl-hating students",
+                "note": "Paraphrase of the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Preference-label pipelines now inherit the judge's disposition even when content filters find nothing",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Preference-label pipelines now inherit the judge's disposition even when content filters find nothing, where clean text once implied clean training.",
+                "source_span": "narrowing supervision does not weaken a quirk; it strips away its target while keeping its disposition",
+                "note": "Consistent with the finding; students' outputs never mention owls. The source does not mention content filters, but the framing is a fair inference."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        }
+      ],
+      "intro_lead": null,
+      "intro_body": null,
+      "synthesis": "Each story finds the attack or flaw in material nobody was checking: invisible characters in an invoice, instructions buried in a web page, a preference label with clean-looking text. Defences built around what humans can see now miss the channel."
+    },
+    {
+      "schema_version": 4,
+      "name": "hands_on",
+      "stories": [
+        {
+          "schema_version": 5,
+          "story_id": "c_247ddb071e9afe64",
+          "headline": "IBM's open-source agent now wakes on a schedule or webhook and posts to Discord",
+          "summary": "IBM's CUGA agent harness now starts from a signal instead of a prompt. Schedules, webhooks or polling wake it, and it replies in Discord, Slack, Telegram or WhatsApp. Its GitHub Watcher example finds repository changes in 1.5 seconds without a model call. Install it with pip, then point one cron trigger at your own repository's daily digest.",
+          "take": "Team agents no longer sit idle until someone types; a trigger can start them and route results to chat.",
+          "take_route": "R3",
+          "source_urls": [
+            "https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "try",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_247ddb071e9afe64",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "IBM's open-source agent now wakes on a schedule or webhook and posts to Discord",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "IBM's open-source agent now wakes on a schedule or webhook and posts to Discord",
+                "source_span": "CUGA, the Configurable Generalist Agent, is an open-source agent harness from IBM.",
+                "note": "Source describes IBM's open-source CUGA waking on a schedule (CRON) or webhook (PUSH) and reporting in Discord."
+              },
+              {
+                "schema_version": 1,
+                "claim": "CUGA agent harness now starts from a signal instead of a prompt",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "IBM's CUGA agent harness now starts from a signal instead of a prompt.",
+                "source_span": "agents that start from a signal, not a prompt",
+                "note": "Directly stated."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Schedules, webhooks or polling wake it",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Schedules, webhooks or polling wake it",
+                "source_span": "the agent starts on a schedule (CRON), on a change in another system (PUSH: 42 built-in triggers or any webhook), or when CUGA checks a tool (POLL)",
+                "note": "Matches the three event types."
+              },
+              {
+                "schema_version": 1,
+                "claim": "CUGA replies in Discord, Slack, Telegram or WhatsApp",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "it replies in Discord, Slack, Telegram or WhatsApp",
+                "source_span": "The same agent also works in Slack, WhatsApp, Telegram and the CUGA web chat.",
+                "note": "Channels listed in the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The GitHub Watcher example finds repository changes in 1.5 seconds",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Its GitHub Watcher example finds repository changes in 1.5 seconds without a model call.",
+                "source_span": "A 1.5-second check found the two changes without an LLM",
+                "note": "Matches; the 'Its' hint is just a paraphrase of the GitHub Watcher example."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The GitHub Watcher check uses no model call",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "without a model call",
+                "source_span": "A 1.5-second check found the two changes without an LLM",
+                "note": "LLM equals model call."
+              },
+              {
+                "schema_version": 1,
+                "claim": "CUGA can be installed with pip",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Install it with pip",
+                "source_span": "pip install cuga",
+                "note": "Stated in the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Team agents no longer sit idle until someone types",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Team agents no longer sit idle until someone types; a trigger can start them and route results to chat.",
+                "source_span": "Most AI agents wait in a chat window. They answer only when a person types.",
+                "note": "CUGA agents can start from triggers instead."
+              },
+              {
+                "schema_version": 1,
+                "claim": "A trigger can start agents and route results to chat",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "a trigger can start them and route results to chat",
+                "source_span": "agents that start from a signal, not a prompt, and answer in the chat app your team already uses",
+                "note": "Directly stated."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Five stories are covered, three of which are drop-in plumbing installable or callable this week.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Three of these five are drop-in plumbing you can install or call this week",
+                "source_span": "pip install cuga. Two new parts give CUGA ears and a voice",
+                "note": "synthesis: CUGA, Vercel MCP Events and Gemini Decisions API are installable or callable now, which fits the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "One measurement is a fresh dataset tuned by its own publisher.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "one is a fresh dataset tuned by its own publisher",
+                "source_span": "Fair warning: funes was tuned on this dataset, so it is playing at home here.",
+                "note": "synthesis: The recall-eval dataset is described as having funes tuned on it by the same publisher."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The other measurement is a single preprint.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "the other a single preprint",
+                "source_span": "Submitted on 20 Nov 2026",
+                "note": "synthesis: The Mabillon study is an arXiv preprint."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_8ff4a950b8ee9704",
+          "headline": "Vercel lets agents subscribe to team channels instead of polling them for new work",
+          "summary": "Vercel Board's MCP Events let an agent subscribe to a board, channel or thread. A signed webhook flags each new post without including its text, and the agent reads it only if its MCP connection can already see that channel. It works in OpenCode, Hermes Agent and OpenClaw. Point a CI-failure channel at a test agent via events/subscribe.",
+          "take": "Build-failure agents no longer poll channels on a timer; a signed webhook now wakes them when a post lands.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://vercel.com/changelog/vercel-board-now-supports-mcp-events"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "try",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_8ff4a950b8ee9704",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "Vercel lets agents subscribe to team channels instead of polling them for new work",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "Vercel lets agents subscribe to team channels instead of polling them for new work",
+                "source_span": "an agent can subscribe to a board, channel, or thread instead of polling for new threads and replies",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "MCP Events let an agent subscribe to a board, channel or thread",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Vercel Board's MCP Events let an agent subscribe to a board, channel or thread.",
+                "source_span": "an agent can subscribe to a board, channel, or thread",
+                "note": "Direct match."
+              },
+              {
+                "schema_version": 1,
+                "claim": "A signed webhook flags each new post without including its text",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "A signed webhook flags each new post without including its text",
+                "source_span": "a signed webhook identifies the post without including its text or attachments",
+                "note": "Paraphrase of the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The agent reads the post only if its MCP connection can already see that channel",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "the agent reads it only if its MCP connection can already see that channel",
+                "source_span": "An agent receives events only from channels it can already read through its MCP connection.",
+                "note": "Source says events are received only from channels the agent can read."
+              },
+              {
+                "schema_version": 1,
+                "claim": "MCP Events work in OpenCode, Hermes Agent and OpenClaw",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "It works in OpenCode, Hermes Agent and OpenClaw.",
+                "source_span": "such as eve, AI SDK, OpenCode, Hermes Agent, and OpenClaw",
+                "note": "Listed among supported clients."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Point a CI-failure channel at a test agent via events/subscribe",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Point a CI-failure channel at a test agent via events/subscribe.",
+                "source_span": "when CI reports a failed build in a channel like #ci/builds... call events/subscribe",
+                "note": "Consistent with the source example; the 'test agent' framing is a mild embellishment, since the source's agent fixes builds."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Build-failure agents no longer poll channels on a timer",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Build-failure agents no longer poll channels on a timer",
+                "source_span": "subscribe to a board, channel, or thread instead of polling",
+                "note": "Subscribing replaces polling."
+              },
+              {
+                "schema_version": 1,
+                "claim": "A signed webhook now wakes agents when a post lands",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "a signed webhook now wakes them when a post lands.",
+                "source_span": "a signed webhook identifies the post",
+                "note": "Consistent with the source's webhook-driven pickup of new tasks."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_849f4dc936ce690a",
+          "headline": "Hugging Face releases a test for whether coding agents' memory tools find the right answer",
+          "summary": "Hugging Face's recall-eval holds 676 questions drawn from real coding-agent transcripts, where answers sit buried among tool calls. Keyword search misses 19% to 33% of them in its top 30 results. The dataset, scorer and baseline are public; Hugging Face's own funes tool was tuned on it. Score your memory tool's found@8 and reply size together.",
+          "take": "Memory tools for coding agents now get scored on tool-call transcripts, where chat-history benchmarks once stood in.",
+          "take_route": "R2",
+          "source_urls": [
+            "https://huggingface.co/blog/recall-eval"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "try",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_849f4dc936ce690a",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "Hugging Face releases a test for whether coding agents' memory tools find the right answer",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "Hugging Face releases a test for whether coding agents' memory tools find the right answer",
+                "source_span": "we built huggingface/recall-eval, a dataset for measuring how well memory tools find answers in real coding-agent transcripts",
+                "note": "Matches the source's description of recall-eval."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Recall-eval holds 676 questions",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Hugging Face's recall-eval holds 676 questions drawn from real coding-agent transcripts",
+                "source_span": "The recall-eval dataset holds 676 questions across six sets",
+                "note": "Number matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The questions are drawn from real coding-agent transcripts",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "676 questions drawn from real coding-agent transcripts",
+                "source_span": "Four of the sets come from real coding-agent transcripts published on the Hub",
+                "note": "Four sets are real coding-agent transcripts; the two sharegpt sets are chat controls. The summary slightly overgeneralises, but the compression is acceptable."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Answers sit buried among tool calls",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "where answers sit buried among tool calls",
+                "source_span": "16 tool-call and tool-result messages before it",
+                "note": "Matches the source's description of where the question context sits relative to the answer."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Keyword search misses 19% to 33% of questions in its top 30 results",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Keyword search misses 19% to 33% of them in its top 30 results.",
+                "source_span": "On coding-agent transcripts, BM25's top 30 misses the answer for 19% to 33% of the questions",
+                "note": "Matches the source (on coding-agent sets)."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The dataset, scorer and baseline are public",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "The dataset, scorer and baseline are public",
+                "source_span": "a zero-dependency scorer and a baseline memory tool, so anyone can evaluate their own solution",
+                "note": "The source describes them as shipped for anyone to use and says the runs and scripts are open."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Hugging Face's own funes tool was tuned on the dataset",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Hugging Face's own funes tool was tuned on it",
+                "source_span": "funes was tuned on this dataset, so it is playing at home here",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Memory tools for coding agents now get scored on tool-call transcripts, where chat-history benchmarks once stood in.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Memory tools for coding agents now get scored on tool-call transcripts, where chat-history benchmarks once stood in.",
+                "source_span": "LongMemEval was not a good fit: it is built from chat histories, while a coding agent's sessions are mostly tool calls and tool results.",
+                "note": "Consistent with the source's motivation. 'Now get scored' is slightly broad but acceptable."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_e17d6483a90ecc89",
+          "headline": "Google's new API for batched yes/no questions, with Google-reported median latency of 150-250 ms",
+          "summary": "Google DeepMind's Gemini Decisions API scores up to 1,000 yes/no, choice or rubric questions per request in one pass, returning probabilities at $0.10 per million input tokens. Google reports 150-250 ms median end-to-end latency for contexts up to 16K tokens. Early tests show choice questions confidently misroute off-topic inputs. Add an \"other\" option or a separate scope check before routing live traffic.",
+          "take": "Routing and policy checks no longer need a generated text answer; a calibrated probability now drives the branch.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://www.infoq.com/news/2026/12/gemini-decisions-api/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "try",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_e17d6483a90ecc89",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "Google's new API for batched yes/no questions, with Google-reported median latency of 150-250 ms",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "Google's new API for batched yes/no questions, with Google-reported median latency of 150-250 ms",
+                "source_span": "Google reports median end-to-end latency of 150–250 ms across multimodal inputs and contexts up to 16K tokens",
+                "note": "Source attributes the latency to Google; the API answers up to 1,000 questions per request."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Google DeepMind's Gemini Decisions API scores up to 1,000 questions per request",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Google DeepMind's Gemini Decisions API scores up to 1,000 yes/no, choice or rubric questions per request in one pass",
+                "source_span": "answers up to 1,000 yes/no, choice, and rubric questions in one request",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The API scores questions in one pass",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "in one pass",
+                "source_span": "the model scores candidate answers in a single forward pass",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The API returns probabilities",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "returning probabilities",
+                "source_span": "returns calibrated probabilities with a confidence score",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The API costs $0.10 per million input tokens",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "$0.10 per million input tokens",
+                "source_span": "Pricing is $0.10 per million input tokens with no output-token charges",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Google reports 150-250 ms median end-to-end latency",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Google reports 150-250 ms median end-to-end latency",
+                "source_span": "Google reports median end-to-end latency of 150–250 ms",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The latency figure applies to contexts up to 16K tokens",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "for contexts up to 16K tokens",
+                "source_span": "contexts up to 16K tokens",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Early tests show choice questions confidently misroute off-topic inputs",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Early tests show choice questions confidently misroute off-topic inputs.",
+                "source_span": "inputs that fit none of them still land on one, sometimes with high confidence",
+                "note": "Matches the hands-on tests described in the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Routing and policy checks no longer need a generated text answer",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Routing and policy checks no longer need a generated text answer; a calibrated probability now drives the branch.",
+                "source_span": "Rather than generating text token by token, the model scores candidate answers in a single forward pass and returns calibrated probabilities",
+                "note": "The source lists routing and policy checks as targets and says the API returns calibrated probabilities instead of generated text."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_7da62500d03943da",
+          "headline": "A self-checking loop fixes page-reading failures in AI transcription but costs up to nine times more",
+          "summary": "Mabillon, an open-source agent, zooms into uncertain areas of a page and checks its own output. In an arXiv preprint on 120 printed pages, only two of 12 comparisons gained: Claude Haiku 5.5's character error rate fell from 0.137 to 0.077. Elsewhere it cost 1.97 to 9.35 times more. Pilot on your worst pages first.",
+          "take": "Document-extraction budgets now pay for the loop only on pages where one call fails outright.",
+          "take_route": "R3",
+          "source_urls": [
+            "https://arxiv.org/abs/2612.11774"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "try",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_7da62500d03943da",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "A self-checking loop fixes page-reading failures in AI transcription but costs up to nine times more",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "A self-checking loop fixes page-reading failures in AI transcription but costs up to nine times more",
+                "source_span": "both driven by sources where one call clearly failed ... the agent costs 1.97 to 9.35 times as much with no significant gain",
+                "note": "Gains came where one call failed; cost up to 9.35x rounds to nine times. 'Fixes' is slightly strong but within compression."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Mabillon is an open-source agent",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Mabillon, an open-source agent, zooms into uncertain areas of a page and checks its own output.",
+                "source_span": "I introduce Mabillon, an open-source agent",
+                "note": "Directly stated."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Mabillon zooms into uncertain areas of a page",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "zooms into uncertain areas of a page and checks its own output",
+                "source_span": "zooms in on uncertain areas of each page and checks its output",
+                "note": "Matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The study is an arXiv preprint",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "In an arXiv preprint",
+                "source_span": "Submitted on 20 Nov 2026",
+                "note": "arXiv submission."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The study used 120 printed pages",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "on 120 printed pages",
+                "source_span": "On 120 printed pages from six sources",
+                "note": "Matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Only two of 12 comparisons gained",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "only two of 12 comparisons gained",
+                "source_span": "Two of the 12 comparisons are significant after correction for multiple comparisons",
+                "note": "Significant gains in two of 12."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Claude Haiku 5.5's character error rate fell from 0.137 to 0.077",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Claude Haiku 5.5's character error rate fell from 0.137 to 0.077",
+                "source_span": "Claude Haiku 5.5 lowers its character error rate in transcription from 0.137 to 0.077",
+                "note": "Exact."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Elsewhere Mabillon cost 1.97 to 9.35 times more",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Elsewhere it cost 1.97 to 9.35 times more.",
+                "source_span": "In the other comparisons, the agent costs 1.97 to 9.35 times as much with no significant gain",
+                "note": "Exact."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Document-extraction budgets now pay for the loop only on pages where one call fails outright",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Document-extraction budgets now pay for the loop only on pages where one call fails outright.",
+                "source_span": "both driven by sources where one call clearly failed, producing a near-empty transcription",
+                "note": "Editorial framing of the finding that gains occurred only where a single call failed; no factual divergence."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        }
+      ],
+      "intro_lead": null,
+      "intro_body": null,
+      "synthesis": "Three of these five are drop-in plumbing you can install or call this week, while the two measurements come with caveats: one is a fresh dataset tuned by its own publisher, the other a single preprint. Pilot the plumbing; hold the numbers loosely."
+    },
+    {
+      "schema_version": 4,
+      "name": "currents",
+      "stories": [
+        {
+          "schema_version": 5,
+          "story_id": "c_5fbc0af3b1044656",
+          "headline": "Mortgage-processing AI agents pass fewer than four in ten cases unless prompts spell out the rules",
+          "summary": "If this holds, mortgage agents fail on readiness, not extraction. An arXiv preprint's synthetic benchmark of 150 cases found Claude Sonnet 5.5 and GPT-5.6 Luna passed about 38% of attempts; Gemini 3.8 Flash passed none. Putting thresholds and decision policy in the prompt lifted Sonnet to 74.7%.",
+          "take": "Underwriting-agent pilots scored on extraction accuracy now get graded on readiness and decisions, where document-reading tests once sufficed.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://arxiv.org/abs/2612.11965"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "watch",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_5fbc0af3b1044656",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "Mortgage-processing AI agents pass fewer than four in ten cases unless prompts spell out the rules",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "Mortgage-processing AI agents pass fewer than four in ten cases unless prompts spell out the rules",
+                "source_span": "Claude Sonnet 5.5 and GPT-5.6 Luna passed about 38% of attempts and Gemini 3.8 Flash passed none.",
+                "note": "The standard prompt gave about 38% or less, and stating the thresholds raised pass rates to about 71-75%. The headline's 'cases' loosely stands in for 'attempts'."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Mortgage agents fail on readiness, not extraction",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "If this holds, mortgage agents fail on readiness, not extraction.",
+                "source_span": "In every run, agents were better at extraction and citation than at readiness.",
+                "note": "The body hedges with 'if this holds', and the source says agents were better at extraction than at readiness."
+              },
+              {
+                "schema_version": 1,
+                "claim": "An arXiv preprint's synthetic benchmark has 150 cases",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "An arXiv preprint's synthetic benchmark of 150 cases",
+                "source_span": "Mortgage-Bench is a synthetic benchmark of 150 cases",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Claude Sonnet 5.5 and GPT-5.6 Luna passed about 38% of attempts",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Claude Sonnet 5.5 and GPT-5.6 Luna passed about 38% of attempts",
+                "source_span": "Claude Sonnet 5.5 and GPT-5.6 Luna passed about 38% of attempts",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Gemini 3.8 Flash passed none",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Gemini 3.8 Flash passed none",
+                "source_span": "Gemini 3.8 Flash passed none",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Putting thresholds and decision policy in the prompt lifted Sonnet to 74.7%",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Putting thresholds and decision policy in the prompt lifted Sonnet to 74.7%.",
+                "source_span": "With the thresholds and decision policy in the prompt, Sonnet 5.5 and Luna passed 74.7% and 70.7% of attempts",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Underwriting-agent pilots scored on extraction accuracy now get graded on readiness and decisions",
+                "verdict": "unverifiable",
+                "location": "body",
+                "summary_span": "Underwriting-agent pilots scored on extraction accuracy now get graded on readiness and decisions, where document-reading tests once sufficed.",
+                "source_span": "",
+                "note": "This is an editorial position about industry practice, and the source does not describe how pilots are graded."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Most of these items price or route agent work by difficulty and identity.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Most of these items price or route agent work by difficulty and identity, from session mixes to permission checks to per-error dollars.",
+                "source_span": "At $0.56 per error, one percentage point of accuracy is worth about five times the API savings of each cascade.",
+                "note": "synthesis: Databricks session routing, PayPal permission checks, and per-error dollar pricing all appear in the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Each item rests on one team's own account or a single preprint.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Each rests on one team's own account or a single preprint",
+                "source_span": "Across thousands of enterprises tracked in the Databricks AI Index",
+                "note": "synthesis: Stories are single arXiv preprints or a single company's own blog or engineering account, as described."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The items sit in Currents until independent replication arrives.",
+                "verdict": "unverifiable",
+                "location": "body",
+                "summary_span": "so they sit in Currents until independent replication arrives.",
+                "source_span": "",
+                "note": "synthesis: 'Currents' is the newsletter's own tier label, an editorial framing the source does not address."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_51fcb08e5275fb4f",
+          "headline": "Extra AI calls rarely pay for themselves on financial number questions, a pricing study finds",
+          "summary": "An arXiv preprint priced voting, multi-agent discussion and cheap-first cascades in dollars on 1,047 FinQA and 695 TAT-QA questions across five models. Extra calls mostly break ties; discussion fixes wrong majorities on at most 1.6% of questions. At $0.56 per error, one accuracy point is worth about five times each cascade's savings. Price your errors before adding calls.",
+          "take": "Inference budgets for financial QA now price each remaining error, where call counts alone once settled the choice.",
+          "take_route": "R3",
+          "source_urls": [
+            "https://arxiv.org/abs/2612.13402"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "discuss",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_51fcb08e5275fb4f",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "Extra AI calls rarely pay for themselves on financial number questions, a pricing study finds",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "Extra AI calls rarely pay for themselves on financial number questions, a pricing study finds",
+                "source_span": "Extra calls mainly help break ties; ... FinQA break-even gains (0.14-0.65 points) are smaller than the estimated minimum detectable effects",
+                "note": "'Extra AI calls' is a plain-English paraphrase of extra LLM calls; the paper's findings match the headline."
+              },
+              {
+                "schema_version": 1,
+                "claim": "An arXiv preprint priced voting, multi-agent discussion and cheap-first cascades in dollars",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "An arXiv preprint priced voting, multi-agent discussion and cheap-first cascades in dollars",
+                "source_span": "Voting, multi-agent discussion, and cheap-first cascades trade API cost for accuracy ... We price both in US dollars",
+                "note": "Matches the abstract."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The study used 1,047 FinQA questions",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "on 1,047 FinQA and 695 TAT-QA questions",
+                "source_span": "Five LLMs answer 1,047 FinQA and 695 TAT-QA questions",
+                "note": "Number matches the abstract."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The study used 695 TAT-QA questions",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "on 1,047 FinQA and 695 TAT-QA questions",
+                "source_span": "Five LLMs answer 1,047 FinQA and 695 TAT-QA questions",
+                "note": "Number matches the abstract."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The study tested five models",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "across five models",
+                "source_span": "Five LLMs answer 1,047 FinQA and 695 TAT-QA questions",
+                "note": "Matches the abstract."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Extra calls mostly break ties",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Extra calls mostly break ties",
+                "source_span": "Extra calls mainly help break ties",
+                "note": "Direct paraphrase."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Discussion fixes wrong majorities on at most 1.6% of questions",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "discussion fixes wrong majorities on at most 1.6% of questions",
+                "source_span": "discussion fixes wrong majorities on at most 1.6% of questions",
+                "note": "Matches the abstract verbatim."
+              },
+              {
+                "schema_version": 1,
+                "claim": "An error costs $0.56",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "At $0.56 per error",
+                "source_span": "At $0.56 per error",
+                "note": "Matches the abstract."
+              },
+              {
+                "schema_version": 1,
+                "claim": "One accuracy point is worth about five times each cascade's savings",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "one accuracy point is worth about five times each cascade's savings",
+                "source_span": "one percentage point of accuracy is worth about five times the API savings of each cascade",
+                "note": "Matches the abstract."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Inference budgets for financial QA now price each remaining error",
+                "verdict": "unverifiable",
+                "location": "body",
+                "summary_span": "Inference budgets for financial QA now price each remaining error, where call counts alone once settled the choice.",
+                "source_span": "Prior comparisons count calls or tokens, or price errors only for model and cascade choice",
+                "note": "The take is mostly editorial; the paper says prior work counted calls or tokens, but not that budgets now broadly price errors."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_e07a371df576c11b",
+          "headline": "PayPal runs 3.6 million agent tool calls through one gateway that checks permissions every time",
+          "summary": "If this pattern spreads, enterprise agent access gets one front door. PayPal's engineering team says its gateway fronts nearly 200 servers and 3,318 tools. It re-checks the caller's permissions before every execution, and two meta-tools, tool_search and execute_tool, keep thousands of schemas out of the model's context. Uber describes a similar design.",
+          "take": "Agent tool access now runs through one identity-checking gateway, where each client once wired up servers individually.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://www.infoq.com/news/2026/12/paypal-mcp-gateway-tool/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "watch",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_e07a371df576c11b",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "PayPal runs 3.6 million agent tool calls through one gateway that checks permissions every time",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "PayPal runs 3.6 million agent tool calls through one gateway that checks permissions every time",
+                "source_span": "The gateway has handled more than 3.6 million tool calls, according to the PayPal engineering team.",
+                "note": "Source says more than 3.6M calls handled; permissions are revalidated before execution. 'Agent' calls is a minor generalisation."
+              },
+              {
+                "schema_version": 1,
+                "claim": "PayPal's gateway fronts nearly 200 servers",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "PayPal's engineering team says its gateway fronts nearly 200 servers and 3,318 tools.",
+                "source_span": "connecting nearly 200 active MCP servers and 3,318 callable tools",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "PayPal's gateway fronts 3,318 tools",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "PayPal's engineering team says its gateway fronts nearly 200 servers and 3,318 tools.",
+                "source_span": "connecting nearly 200 active MCP servers and 3,318 callable tools",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The gateway re-checks the caller's permissions before every execution",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "It re-checks the caller's permissions before every execution",
+                "source_span": "It checks access during discovery and revalidates it before execution",
+                "note": "Revalidation before execution is stated in the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Two meta-tools, tool_search and execute_tool, keep thousands of schemas out of the model's context",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "two meta-tools, tool_search and execute_tool, keep thousands of schemas out of the model's context",
+                "source_span": "Instead of exposing thousands of tool schemas to a model at the start of a conversation, PayPal provides two meta-tools: tool_search and execute_tool.",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Uber describes a similar design",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Uber describes a similar design.",
+                "source_span": "Uber has described a related approach in its MCP gateway architecture",
+                "note": "'Related' paraphrased as 'similar'."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Agent tool access now runs through one identity-checking gateway, where each client once wired up servers individually.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Agent tool access now runs through one identity-checking gateway, where each client once wired up servers individually.",
+                "source_span": "Rather than configuring each client for individual servers, clients authenticate with the gateway, which establishes request identity",
+                "note": "Matches the source for PayPal. 'Now runs' is slightly broad but acceptable."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_5680ab7fe3e9f79c",
+          "headline": "Databricks says routing coding agents across cheaper models cut its own costs by half",
+          "summary": "Databricks says its Unity Gateway Smart Router cut internal coding-agent costs by up to 50% with no drop in code quality, tested in a two-week crossover study of nearly 800 engineers. Only 12% of sessions needed a frontier model, yet 82% used one. Compare your own session mix before renewing.",
+          "take": "Coding-agent budgets now price each session by difficulty, where one frontier model once handled every task.",
+          "take_route": "R3",
+          "source_urls": [
+            "https://www.databricks.com/blog/how-we-cut-our-coding-agent-costs-50-production-unity-gateway-smart-router"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "discuss",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_5680ab7fe3e9f79c",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "Databricks says routing coding agents across cheaper models cut its own costs by half",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "Databricks says routing coding agents across cheaper models cut its own costs by half",
+                "source_span": "Unity Gateway Smart Router has cut our coding agent costs by up to 50% on real engineering tasks",
+                "note": "Vendor-attributed, 'up to 50%' rounded to 'half' is acceptable."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Unity Gateway Smart Router cut internal coding-agent costs by up to 50%",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Databricks says its Unity Gateway Smart Router cut internal coding-agent costs by up to 50%",
+                "source_span": "has cut our coding agent costs by up to 50% on real engineering tasks",
+                "note": "Matches source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The Smart Router cut costs with no drop in code quality",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "with no drop in code quality",
+                "source_span": "with no drop in code quality or developer productivity",
+                "note": "Matches source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The study was a two-week crossover study",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "tested in a two-week crossover study of nearly 800 engineers",
+                "source_span": "We ran a two-week randomized crossover study across nearly 800 of them",
+                "note": "Matches source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The study covered nearly 800 engineers",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "tested in a two-week crossover study of nearly 800 engineers",
+                "source_span": "across nearly 800 of them",
+                "note": "Matches source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Only 12% of sessions needed a frontier model",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Only 12% of sessions needed a frontier model",
+                "source_span": "only 12% of sessions demand the most capable model",
+                "note": "Paraphrase of source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "82% of sessions used a frontier model",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "yet 82% used one",
+                "source_span": "82% of sessions ran on a frontier model",
+                "note": "Matches source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Coding-agent budgets now price each session by difficulty, where one frontier model once handled every task.",
+                "verdict": "unverifiable",
+                "location": "body",
+                "summary_span": "Coding-agent budgets now price each session by difficulty, where one frontier model once handled every task.",
+                "source_span": "",
+                "note": "Editorial position; broad industry-wide shift is not checkable from the excerpt."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_ad3682c800bbbeff",
+          "headline": "Nubank's side-project data portal beat a commercial catalog and now serves 80% of data developers",
+          "summary": "Six Nubank engineers built Free Willy in spare time to answer \"is my dataset done yet?\" Nubank's engineering team says it now serves 80% of weekly data developers, and it beat a commercial catalog trial that demanded heavy integration. Its APIs make agents effective; screens still serve people.",
+          "take": "Data platforms built only for agent access now leave human developers answering the same status questions on Slack.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://building.nu.com/free-willy-how-a-side-project-became-nubanks-data-developer-portal/"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "watch",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_ad3682c800bbbeff",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "Nubank's side-project data portal beat a commercial catalog and now serves 80% of data developers",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "Nubank's side-project data portal beat a commercial catalog and now serves 80% of data developers",
+                "source_span": "Every week, 80% of the people doing this work go to the same place: Free Willy, our data developer portal.",
+                "note": "Source says 80% weekly use, and the commercial trial failed so Nubank chose Free Willy; 'beat' is fair compression."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Six Nubank engineers built Free Willy in spare time",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Six Nubank engineers built Free Willy in spare time",
+                "source_span": "In July 2023, six software engineers built it in their spare time",
+                "note": "Matches the source; 'Six Nubank' is just the source's six engineers at Nubank."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Free Willy answers the question \"is my dataset done yet?\"",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "to answer \"is my dataset done yet?\"",
+                "source_span": "tired of answering the same question on Slack: is my dataset done processing yet?",
+                "note": "Paraphrase of the source question."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Free Willy serves 80% of weekly data developers",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Nubank's engineering team says it now serves 80% of weekly data developers",
+                "source_span": "Every week, 80% of the people doing this work go to the same place: Free Willy",
+                "note": "The source is Nubank's own engineering blog, so the attribution is correct."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Free Willy beat a commercial catalog trial that demanded heavy integration",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "it beat a commercial catalog trial that demanded heavy integration",
+                "source_span": "The product required many integrations with our data platform before it could display anything useful.",
+                "note": "The trial failed because of the integration burden and Nubank chose Free Willy."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Nubank's APIs make agents effective",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Its APIs make agents effective",
+                "source_span": "it is a big part of why AI agents can work on data development at Nubank so effectively",
+                "note": "'Its' refers to the data platform; the source says the APIs are a big part of why agents are effective."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Screens still serve people",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "screens still serve people",
+                "source_span": "people are not agents. When something breaks, or when someone asks a question, people want to see the answer on a screen.",
+                "note": "Matches the source's argument."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Data platforms built only for agent access leave human developers answering the same status questions on Slack",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Data platforms built only for agent access now leave human developers answering the same status questions on Slack.",
+                "source_span": "every data developer built a private toolkit of commands to answer these questions, and each of them answered the same questions for their stakeholders, again and again.",
+                "note": "Reasonable inference from the source's API-only problem; mostly editorial."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_09505c2c3ab47c6b",
+          "headline": "Google's new image model splits pictures into editable layers and exports live-text vector files",
+          "summary": "If this holds up in practice, image editing shifts from regenerating whole pictures to adjusting parts. Google DeepMind's Nano Banana 3 isolates objects from a tap, splits flat images into layers, recolours by exact hex code, and outputs SVG (editable vector) files with live text. Adobe, Figma Weave and Comfy integrations are rolling out.",
+          "take": "Design handoffs now carry layered, editable files from a prompt, where a flat image once meant starting over.",
+          "take_route": "R2",
+          "source_urls": [
+            "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "watch",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_09505c2c3ab47c6b",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "Google's new image model splits pictures into editable layers and exports live-text vector files",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "Google's new image model splits pictures into editable layers and exports live-text vector files",
+                "source_span": "Prompt a flat image into separate layers: the background, the objects, and the text.",
+                "note": "Layers and SVG output with live editable text are both described in the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Google DeepMind's Nano Banana 3 isolates objects from a tap",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Google DeepMind's Nano Banana 3 isolates objects from a tap",
+                "source_span": "identify and isolate the pixel boundaries of objects from a simple tap, doodle, or prompt description",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Nano Banana 3 splits flat images into layers",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "splits flat images into layers",
+                "source_span": "Prompt a flat image into separate layers: the background, the objects, and the text.",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Nano Banana 3 recolours by exact hex code",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "recolours by exact hex code",
+                "source_span": "Recolor an object with a specific hex code",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Nano Banana 3 outputs SVG files with live text",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "outputs SVG (editable vector) files with live text",
+                "source_span": "Request SVG outputs in the API or Google Flow to upgrade from static layers into live editable text",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Adobe, Figma Weave and Comfy integrations are rolling out",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Adobe, Figma Weave and Comfy integrations are rolling out.",
+                "source_span": "We’re starting with integrations rolling out in platforms like Adobe, Figma Weave, Comfy, and Unreal Engine",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Design handoffs now carry layered, editable files from a prompt",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Design handoffs now carry layered, editable files from a prompt, where a flat image once meant starting over.",
+                "source_span": "giving you layered, customizable files instead of flat images",
+                "note": "The source supports layered editable files from a prompt."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_2afd776646a8eac3",
+          "headline": "Anthropic publishes its pretraining loss curve, joining OpenAI and Microsoft's MAI",
+          "summary": "Early signal that labs are converging on a shared pacing metric: Kaplan's chart spans Claude 1 to three unreleased models. Sonnet 3.5, 3.6 and 3.7 show near-identical pretraining loss, yet scored 130, 133, then 140 on Anthropic's capability index. Its curve uses its own codebase, so it isn't directly comparable with OpenAI's.",
+          "take": "Three labs now publish pretraining loss curves, but curves from different codebases cannot be compared directly.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://latent.space/p/ainews-anthropic-joins-openai-and-mai-to-shows-its-pretraining-curve/"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "watch",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_2afd776646a8eac3",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "Anthropic publishes its pretraining loss curve, joining OpenAI and Microsoft's MAI",
+                "verdict": "unverifiable",
+                "location": "headline",
+                "summary_span": "Anthropic publishes its pretraining loss curve, joining OpenAI and Microsoft's MAI",
+                "source_span": "Anthropic joins OpenAI and MAI to shows its Pretraining Curve.",
+                "note": "Anthropic and OpenAI are supported, but the source never expands MAI to Microsoft, so that attribution can't be confirmed from the excerpt."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Kaplan's chart spans Claude 1 to three unreleased models",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Kaplan's chart spans Claude 1 to three unreleased models.",
+                "source_span": "from Claude 1 through three unreleased internal models",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Sonnet 3.5, 3.6 and 3.7 show near-identical pretraining loss",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Sonnet 3.5, 3.6 and 3.7 show near-identical pretraining loss",
+                "source_span": "Sonnet 3.5, 3.6 and 3.7 had nearly identical pretraining loss",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Sonnet 3.5, 3.6 and 3.7 scored 130, 133, then 140 on Anthropic's capability index",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "yet scored 130, 133, then 140 on Anthropic's capability index",
+                "source_span": "on Anthropic's version of the Epoch Capabilities Index... they went 130 → 133 → 140",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Anthropic's curve uses its own codebase",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Its curve uses its own codebase, so it isn't directly comparable with OpenAI's.",
+                "source_span": "Anthropic used its own codebase, so you cannot put the two curves on the same scale",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Anthropic's curve isn't directly comparable with OpenAI's",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "so it isn't directly comparable with OpenAI's.",
+                "source_span": "you cannot put the two curves on the same scale",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Three labs now publish pretraining loss curves",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Three labs now publish pretraining loss curves, but curves from different codebases cannot be compared directly.",
+                "source_span": "Anthropic joins OpenAI and MAI",
+                "note": "Three labs are named: Anthropic, OpenAI and MAI."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Curves from different codebases cannot be compared directly",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "curves from different codebases cannot be compared directly.",
+                "source_span": "Anthropic used its own codebase, so you cannot put the two curves on the same scale",
+                "note": "Matches the source."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        }
+      ],
+      "intro_lead": null,
+      "intro_body": null,
+      "synthesis": "Most of these items price or route agent work by difficulty and identity, from session mixes to permission checks to per-error dollars. Each rests on one team's own account or a single preprint, so they sit in Currents until independent replication arrives."
+    }
+  ],
+  "digest": null,
+  "generated_at": "2026-12-09T21:21:12.682204Z",
+  "prompt_versions": {
+    "rank": "v0.7",
+    "summarise": "v0.24",
+    "pulse": "v0.10"
+  },
+  "notes": "shape: green -- pulse: 1, big_picture: 3, hands_on: 5, currents: 7"
+}
