@@ -1,0 +1,86 @@
+{
+  "schema_version": 4,
+  "generated_at": "2026-12-10T21:27:49.462267Z",
+  "computed_verdict": "amber",
+  "one_line": "Mostly clean day; one unsupported take and a few minor shape fixes.",
+  "findings": [
+    {
+      "schema_version": 2,
+      "finding_id": "f001",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_638ada45dcaff88f",
+        "section": "hands_on",
+        "digest_index": null,
+        "field": "take"
+      },
+      "criterion": "factual_grounding",
+      "severity": "major",
+      "quote": "Local coding agents no longer need hand-built data context",
+      "fix_kind": "text_edit",
+      "instruction": "Rewrite the take to claim only what the source supports, e.g. that Genie Code CLI ships with Databricks-authored skills and Genie Ontology for certified-table context. Drop the broad claim about local coding agents in general.",
+      "echo_of": null
+    },
+    {
+      "schema_version": 2,
+      "finding_id": "f002",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_c8e0d81c4ee30dbe",
+        "section": "big_picture",
+        "digest_index": null,
+        "field": "headline"
+      },
+      "criterion": "factual_grounding",
+      "severity": "minor",
+      "quote": "Reuters reports Gemini hacked three companies in a security test, a first AI breakout",
+      "fix_kind": "text_edit",
+      "instruction": "Soften 'a first AI breakout' to 'reportedly the first known'. The summary hedges it as 'would be the first known case', while the headline states it flatly.",
+      "echo_of": null
+    },
+    {
+      "schema_version": 2,
+      "finding_id": "f003",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_932d6745a6a30020",
+        "section": "hands_on",
+        "digest_index": null,
+        "field": "take"
+      },
+      "criterion": "take_shape",
+      "severity": "minor",
+      "quote": "Faster prompt ingestion in mainline llama.cpp means local DeepSeek users no longer need a separate fork for speed.",
+      "fix_kind": "text_edit",
+      "instruction": "Rewrite to the 'now X, where Y once Z' frame, and drop the fork claim, which the summary never mentions.",
+      "echo_of": null
+    },
+    {
+      "schema_version": 2,
+      "finding_id": "f004",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_61db4bed497ef727",
+        "section": "currents",
+        "digest_index": null,
+        "field": "summary"
+      },
+      "criterion": "trust_flags",
+      "severity": "minor",
+      "quote": "It grew from a 12-week patent attorney study, then a controlled evaluation against baselines and a closed beta with practitioners.",
+      "fix_kind": "text_edit",
+      "instruction": "Close the body on a presence-form maturity signal stating what exists today and what it is worth. Right now the body ends on process history.",
+      "echo_of": null
+    }
+  ],
+  "dropped_findings": [],
+  "prompt_version": "v1.3.0",
+  "thresholds_version": "v1.0-2026-08-02",
+  "llm_model": "claude-sonnet-5-5",
+  "issue_sha256": "82c0e27b629f21c9572d5d5ae803c42225aa0977dcd9aadbf946df77e81f4d21",
+  "note": "verdict rule: major >= 1 (A reader would notice this. Ratifiable with notes, and worth a look before it ships.)"
+}
