@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Vector &mdash; Issue No. 99 &middot; 14 December 2026</title>
+<meta name="description" content="OpenAI&#39;s new flagship matches rivals on coding at a tenth of the cost per task. Issue No. 99 of AI Vector.">
+<meta name="theme-color" content="#faf9f5">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="mask-icon" href="../favicon.svg" color="#3b352d">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{
+  --paper:oklch(0.987 0.004 95);--paper-2:oklch(0.965 0.006 90);
+  /* --ink-3 is 0.55, NOT the palette's 0.56. Measured on --paper, 0.56 gives
+     4.49:1 -- a hundredth under the 4.5:1 AA floor for normal text, and the
+     dateline, caveats and footer are all normal text at 11px. 0.55 gives
+     4.68:1. Held deliberately; see the colour note in READING_EXPERIENCE.md. */
+  --ink:oklch(0.255 0.012 60);--ink-2:oklch(0.46 0.012 62);--ink-3:oklch(0.55 0.010 66);
+  --line:oklch(0.905 0.006 80);--line-2:oklch(0.845 0.008 78);
+  /* Accent: warm vermilion (~#9f3b2e), 6.45:1 on --paper. The palette rule is
+     never blue, navy or black as an accent -- every accent on this page runs
+     through this one token, so the swap is this line plus a:hover. */
+  --accent:oklch(0.49 0.135 30);
+  /* Sanctioned semantic triad, for badge surfaces we have not built yet:
+       rust  oklch(0.55 0.090 45)  -- 4.84:1 on --paper
+       amber oklch(0.54 0.085 72)  -- 4.95:1 on --paper
+       sage  oklch(0.52 0.075 156) -- 5.11:1 on --paper
+     Deliberately NOT declared as tokens: the evidence chip they were built
+     for is deleted, and dead tokens in a permanent artifact are what got us
+     here. The authoritative record lives in READING_EXPERIENCE.md. */
+  /* The text measure. One token, so the operator banner below can track the
+     column instead of restating its width. */
+  --measure:620px;
+  --serif:'Newsreader',Georgia,'Times New Roman',serif;
+  --mono:'IBM Plex Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--paper-2);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{font-family:var(--serif);color:var(--ink);font-size:18px;line-height:1.65}
+a{color:var(--accent)}a:hover{color:oklch(0.40 0.135 30)}
+.page{max-width:812px;margin:0 auto;background:var(--paper);box-shadow:0 1px 3px rgba(12,12,12,.04),0 12px 60px rgba(12,12,12,.06);padding:64px 96px 76px}
+.measure{max-width:var(--measure);margin:0 auto;width:100%}
+/* Inline code. Real summaries carry literal `backticks` (six occurrences in
+   the released archive); the `code_spans` filter turns them into this. */
+code{font-family:var(--mono);font-size:.85em;background:var(--paper-2);padding:.1em .3em;border-radius:2px}
+.kicker{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap}
+.kicker.accent{color:var(--accent)}
+.rule{height:2px;background:var(--ink);border:0;margin:0}
+.hr{height:1px;background:var(--line);border:0;margin:0}
+.tag{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.tag::before{content:'';width:14px;height:1.5px;background:var(--accent);display:inline-block}
+.src{position:relative;font-family:var(--mono);font-size:11px;color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line-2);padding-bottom:1px;white-space:nowrap}
+.src .arw{color:var(--accent)}
+/* Quiet navigation links. Same register as .src -- mono, ink-2, a hairline
+   underline from --line-2, accent on hover. Reusing that pattern rather than
+   inventing one keeps the page to a single "this is a link" signal. */
+.navlink{font-family:var(--mono);color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line-2);padding-bottom:1px;white-space:nowrap}
+.navlink:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.masthead{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+/* The lockup is the home link. No visual change: colour is inherited so the
+   wordmark stays ink and the slash keeps its accent, and there is no underline
+   and no hover shift -- a 32px masthead recolouring on hover would be loud. */
+.brand a,.brand a:hover{color:inherit;text-decoration:none}
+.brand{font-family:var(--serif);font-weight:500;font-size:32px;letter-spacing:-.02em;margin:0}
+/* The mark. Ink, never accent -- the accent is spent on the slash. An
+   inline-block on the text baseline leaves .masthead's baseline alignment
+   (and so the meta line on the right) exactly where it was. */
+.brand .mark{display:inline-block;width:22px;height:22px;margin-right:14px;vertical-align:baseline;color:var(--ink)}
+.brand .mark svg{display:block;width:100%;height:100%;fill:currentColor}
+.brand .slash{color:var(--accent)}
+.mast-meta{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);white-space:nowrap}
+.mast-meta .navlink{font-size:11.5px}
+.skim-head,.full-head{display:flex;align-items:baseline;gap:12px;margin-bottom:16px}
+.skim-head .hr,.full-head .hr{flex:1}
+.skim p{margin:0 0 13px;font-size:18px;line-height:1.55}
+.skim p:last-child{margin-bottom:0}
+.skim strong{font-weight:600}
+.skim span{color:var(--ink-2)}
+h1{margin:0;font-weight:500;font-size:35px;line-height:1.12;letter-spacing:-.015em}
+.takeaway{margin:0;font-size:18.5px;line-height:1.65;font-weight:600}
+.dek{margin:0;font-size:17.5px;line-height:1.65;color:var(--ink-2)}
+.dek em{color:var(--ink-3)}
+.story-meta{display:flex;align-items:center;gap:18px;margin-top:2px}
+.story-meta .src{margin-left:auto}
+.section-head{border-top:2px solid var(--ink);padding-top:20px}
+.section-head .row{display:flex;align-items:baseline;justify-content:space-between}
+.section-head h2{margin:0;font-weight:500;font-size:27.5px;letter-spacing:-.01em}
+.section-head .synthesis{margin:12px 0 0;font-style:italic;font-size:17px;line-height:1.55;color:var(--ink-2)}
+article h3{margin:0;font-weight:500;font-size:24px;line-height:1.2;letter-spacing:-.008em}
+article .takeaway{font-size:18px}
+article .dek{font-size:17.5px}
+.stack{display:flex;flex-direction:column;gap:12px}
+/* Stack rhythm: 12px holds headline+take together as one co-read unit; the
+   extra 6px opens the gap to 18px before the summary, so the eye sees a
+   group and then a body, not three evenly spaced paragraphs. */
+.stack>.takeaway{margin-bottom:6px}
+.gap14{display:flex;flex-direction:column;gap:14px}
+.issue{display:flex;flex-direction:column;gap:42px}
+.section{display:flex;flex-direction:column;gap:32px}
+/* Colophon: wordmark, by-line, ethos packed left on a 14px rhythm, with the
+   archive link pushed to the right edge by margin-left:auto -- the same trick
+   .story-meta .src already uses, so the page has one alignment idiom. Wraps
+   on narrow screens instead of overflowing. */
+footer.colophon{border-top:2px solid var(--ink);padding-top:16px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;row-gap:8px}
+footer.colophon .brand-sm{font-weight:500;font-size:19px}
+footer.colophon .by{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+footer.colophon .ethos{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+footer.colophon .navlink{font-size:11px}
+/* The two nav links travel as one unit so a narrow measure wraps them
+   together to the next line rather than splitting them across two. */
+footer.colophon .colo-nav{margin-left:auto;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+@media(max-width:720px){.page{padding:44px 24px 52px}h1{font-size:28.5px}article h3{font-size:21px}.story-meta{flex-wrap:wrap}.story-meta .src{margin-left:0}
+/* Tap target. The visible source link is ~13px tall, far under the 44px
+   minimum. This overlay grows the hit area without moving a pixel of the
+   meta row: vertical padding plus a negative margin would have dragged the
+   border-bottom underline ~16px away from the text it underlines. */
+.src::after{content:'';position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);height:44px}}
+/* Phone. Without this the measure fell to roughly 38 characters per line. */
+@media(max-width:480px){.page{padding:34px 16px 44px}body{font-size:17px}h1{font-size:29px}article h3{font-size:21px}
+/* The meta line gained "All issues" and can no longer be guaranteed to fit on
+   one line on a small phone. Let it wrap rather than overflow the page. */
+.mast-meta{white-space:normal}}
+</style>
+</head>
+<body>
+<main class="page">
+<div class="issue">
+
+<header class="measure">
+  <div class="masthead">
+    <div class="brand"><a href="../index.html"><span class="mark" aria-hidden="true"><svg viewBox="0 0 100 100" role="presentation"><path fill-rule="evenodd" fill="currentColor" d="M0 0L100 0L100 100L0 100ZM18.37 0L36.37 84.7L100 16.46L100 0L93.47 0L45.63 51.3L34.72 0Z"/></svg></span>AI<span class="slash">/</span>Vector</a></div>
+    <span class="mast-meta">No. 99 &middot; 14 Dec &middot; 5 min &middot; <a class="navlink" href="../index.html">All issues &rarr;</a></span>
+  </div>
+  <hr class="rule" style="margin-top:14px">
+</header>
+
+<section class="measure">
+  <div class="skim-head"><span class="kicker accent">The 30-second read</span><hr class="hr"></div>
+  <div class="skim">
+    <p><strong>OpenAI claims Astra cuts task cost.</strong> <span>OpenAI says GPT-6.3 Astra beats Claude Fable 5.2 on Terminal-Bench 4.1 at $4.40 a task, against $49.98.</span></p>
+    <p><strong>Mozilla&#39;s AI bug hunt held up.</strong> <span>Paired with a checking agent, GPT-6 Cyber found 146 Firefox bugs in three weeks, 17 high-severity.</span></p>
+    <p><strong>Cohere&#39;s open transcription beats Whisper.</strong> <span>Transcribe 2 posts 4.39% word error against Whisper large-v3&#39;s 7.84% on seven English datasets, under Apache 2.0.</span></p>
+    <p><strong>Stripe lets Claude open accounts.</strong> <span>Through Stripe&#39;s Provisioning, Claude Duet opens vendor accounts and incorporates via Atlas, with purchases needing approval.</span></p>
+  </div>
+</section>
+
+<section class="measure gap14">
+  <div class="full-head"><span class="kicker">The full read</span><hr class="hr"></div>
+  <div class="kicker accent" style="margin-top:10px">The Pulse &middot; Story of the day</div>
+  <h1>OpenAI&#39;s new flagship matches rivals on coding at a tenth of the cost per task</h1>
+  <p class="takeaway">Frontier-model comparisons now turn on cost per finished task, where a one-point benchmark lead once decided the ranking.</p>
+  <p class="dek">On Terminal-Bench 4.1, OpenAI says GPT-6.3 Astra beats Claude Fable 5.2 at $4.40 a task against $49.98, with API speeds up 25% and Plus usage tripled. Artificial Analysis still ranks Fable one point ahead overall. The day&#39;s news came from OpenAI&#39;s pricing and speed claims, while the independent ranking barely moved.</p>
+  <div class="story-meta">
+    <a class="src" href="https://latent.space/p/ainews-template-substack-style-c0d3c3f9f64c1b07/" target="_blank" rel="noreferrer">latent.space <span class="arw">&rarr;</span></a>
+    <a class="src" href="https://simonwillison.net/2026/Dec/11/gpt-63-astra/" target="_blank" rel="noreferrer">simonwillison.net <span class="arw">&rarr;</span></a>
+    <a class="src" href="https://vercel.com/changelog/gpt-6-3-astra-now-available-on-ai-gateway" target="_blank" rel="noreferrer">vercel.com <span class="arw">&rarr;</span></a>
+  </div>
+</section>
+<section class="section big_picture">
+  <div class="section-head measure">
+    <div class="row"><h2>The Big Picture</h2><span class="kicker">4 stories</span></div>
+    <p class="synthesis">Each story measures work by what finishes and holds up, not by effort spent: cost per task, verified bugs, queries the agent never saw. Attackers now automate too, so the gap between machine output and human checking is where the risk sits.</p>
+  </div>
+  <article class="measure stack">
+    <h3>OpenAI says its Astra model beats Gemini 4 Neon and Claude Fable 5.2 on coding</h3>
+    <p class="takeaway">Coding-agent contracts now get re-bid on cost per finished task, where list price per token once settled them.</p>
+    <p class="dek">OpenAI says GPT-6.3 Astra beats Gemini 4 Neon and Claude Fable 5.2 on Terminal-Bench 4.1 at one-tenth of Fable&#39;s cost per task. API serving is 25% faster, and it processes sound and video directly. If cost per task now decides your coding-agent contract, which incumbent vendor do you re-bid first?</p>
+    <div class="story-meta"><span class="tag">act</span>
+      <a class="src" href="https://openai.com/index/introducing-gpt-6-3-astra" target="_blank" rel="noreferrer">openai.com <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>AI-assisted attacks hit unemployment systems in 17 US states, forcing seven portals offline</h3>
+    <p class="takeaway">State benefit agencies now plan for automated attackers, where incident playbooks once assumed human-paced intrusions.</p>
+    <p class="dek">The US Labor Department is investigating AI-assisted attacks that hit unemployment insurance websites in at least 17 states over about a week, with at least seven taking portals offline, according to Associated Press reporting. Government benefit systems are now a live target for automated attackers. When your payments run through a public portal, who decides when to shut it?</p>
+    <div class="story-meta"><span class="tag">discuss</span>
+      <a class="src" href="https://apnews.com/article/unemployment-systems-offline-cyberattacks-dcaa6e2515043c3442e8b0be5e305b6e" target="_blank" rel="noreferrer">apnews.com <span class="arw">&rarr;</span></a>
+      <a class="src" href="https://apnews.com/article/unemployment-systems-offline-cyberattacks-ai-states-b545275efc95e5df6670ea1ea192e53c" target="_blank" rel="noreferrer">apnews.com <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>Mozilla used OpenAI&#39;s cyber model to find 146 Firefox bugs in three weeks</h3>
+    <p class="takeaway">Browser security budgets now price verified findings per engineer-hour, where bug counts once measured scanning effort.</p>
+    <p class="dek">Mozilla paired GPT-6 Cyber with its fuzzing tools and a second checking agent; 17 of the 146 bugs were high-severity. Engineers still write and review every patch, and Mozilla says it now fixes roughly eight times as many bugs as in 2025. When the bottleneck is patching, who staffs your review queue?</p>
+    <div class="story-meta"><span class="tag">discuss</span>
+      <a class="src" href="https://openai.com/business/customer-stories/mozilla-firefox-security" target="_blank" rel="noreferrer">openai.com <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>Coding agents write search engines that run, then stumble on queries they haven&#39;t seen</h3>
+    <p class="takeaway">Search-stack automation plans now need held-out query tests, where a runnable build once counted as done.</p>
+    <p class="dek">A new benchmark, Search-Engine Bench, sets coding agents 47 tasks across the search stack, from retrieval pipelines to model training. Agents produce runnable solutions on most attempts, yet struggle with quality-versus-latency trade-offs and unseen queries. Data and toolkit are public. If an agent builds your retrieval layer, who owns the held-out test?</p>
+    <div class="story-meta"><span class="tag">discuss</span>
+      <a class="src" href="https://huggingface.co/papers/2612.16984" target="_blank" rel="noreferrer">huggingface.co <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+</section>
+
+<section class="section hands_on">
+  <div class="section-head measure">
+    <div class="row"><h2>Hands-On</h2><span class="kicker">5 stories</span></div>
+    <p class="synthesis">All five items are releases you can pull, call or upgrade this week, and only Cohere&#39;s and Nvidia&#39;s come with scores, both cited by the vendors themselves. The rest are capability or plumbing changes, so the first test is whether they fit your workload.</p>
+  </div>
+  <article class="measure stack">
+    <h3>Nvidia&#39;s 72 published training datasets behind its Nemotron models</h3>
+    <p class="takeaway">Open-model fine-tuning no longer starts from scraped guesses; Nemotron&#39;s documented, model-labelled datasets now supply the recipe&#39;s raw material.</p>
+    <p class="dek">Nvidia&#39;s Hugging Face post lists 72 public datasets behind seven Nemotron 3 and 3.5 models, spanning web text, code, math and reinforcement-learning prompts. Much of it is synthetic, generated by open models and filtered by compilers and numerical checks. Dataset cards name the generating model. Pull the Nemotron-Post-Training collection and fine-tune a small model on its agentic tool-use data.</p>
+    <div class="story-meta"><span class="tag">try</span>
+      <a class="src" href="https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models" target="_blank" rel="noreferrer">huggingface.co <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>Ollama now saves idle chats to disk so long local conversations resume without reprocessing</h3>
+    <p class="takeaway">Long local chats no longer restart from scratch after a model swap; Ollama resumes from disk checkpoints.</p>
+    <p class="dek">Ollama&#39;s MLX runtime, in v0.40.22, pages inactive conversations to disk and restores them from the last checkpoint instead of reprocessing the prompt. Unused chats expire after 24 hours, use up to 10% of the filesystem, and leave 5% of the disk free. Already running long local agent chats on a Mac? Upgrade, then reopen one after restarting Ollama and time the resume.</p>
+    <div class="story-meta"><span class="tag">try</span>
+      <a class="src" href="https://github.com/ollama/ollama/releases/tag/v0.40.22" target="_blank" rel="noreferrer">github.com <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>Alibaba&#39;s video model now makes 45-second clips with synchronised sound through one Vercel call</h3>
+    <p class="takeaway">Short-drama and advert prototypes no longer need clips stitched together; one request now returns a full scene.</p>
+    <p class="dek">Alibaba&#39;s HappyWan and faster HappyWan Prime are now callable through Vercel&#39;s AI Gateway. One generation yields up to 45 seconds of video with synchronised audio, guided by up to 70 reference files. Reference videos are billed by the second. Price a reference-heavy test clip before committing a campaign budget.</p>
+    <div class="story-meta"><span class="tag">try</span>
+      <a class="src" href="https://vercel.com/changelog/happywan-and-happywan-prime-now-available-on-ai-gateway" target="_blank" rel="noreferrer">vercel.com <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>Cohere&#39;s open speech-to-text models, which it says beat Whisper on English benchmarks</h3>
+    <p class="takeaway">Call-recording transcription no longer needs a hosted API; Apache-licensed weights now match or beat closed services on benchmarks.</p>
+    <p class="dek">Cohere&#39;s Transcribe 2 and a quarter-size Nano variant are Apache 2.0 open weights. On seven English datasets, Transcribe 2 posts a 4.39% word error rate against 7.84% for OpenAI&#39;s Whisper large-v3, and it also leads on noisy, far-field audio. Run it on a sample of your own call recordings this week; leaderboard audio won&#39;t match your accents or line noise.</p>
+    <div class="story-meta"><span class="tag">try</span>
+      <a class="src" href="https://cohere.com/blog/transcribe-2" target="_blank" rel="noreferrer">cohere.com <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>OpenAI&#39;s Python SDK adds a flagship model, audio and video inputs, and persistent reasoning</h3>
+    <p class="takeaway">Multimodal agent prototypes no longer need separate speech or video plumbing; the Responses endpoint now accepts both directly.</p>
+    <p class="dek">OpenAI&#39;s Python SDK 3.67.0 adds GPT-6.3 Astra to Responses and Chat Completions, plus persistent reasoning and clock tools, audio inputs with WebSocket buffering, hosted and client-side video reads, and three Healthcare models. Upgrade a staging environment this week and rerun one multimodal Responses workflow; the audio and video paths are the changes worth testing.</p>
+    <div class="story-meta"><span class="tag">try</span>
+      <a class="src" href="https://github.com/openai/openai-python/releases/tag/v3.67.0" target="_blank" rel="noreferrer">github.com <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+</section>
+
+<section class="section currents">
+  <div class="section-head measure">
+    <div class="row"><h2>Currents</h2><span class="kicker">6 items</span></div>
+    <p class="synthesis">Most of these items rest on a vendor&#39;s or lab&#39;s own test, and each tries to replace a general-purpose step with something narrower: a search model, a facts-only board, simulated investors, date-gated web archives. They sit here because none has been checked independently yet.</p>
+  </div>
+  <article class="measure stack">
+    <h3>Databricks trains a dedicated search model that beats frontier models at half the latency</h3>
+    <p class="takeaway">Enterprise agent search is now a separate model line item, where a frontier model once handled every step.</p>
+    <p class="dek">Databricks says Instructed-Retriever-2, one model that writes queries and reranks results across tables, documents and apps like Slack, is more accurate than Claude Sonnet 5 and GPT-6 Luna at about half their latency. Its Wide &amp; Deep mode runs parallel and iterative searches. It already powers Genie Agents.</p>
+    <div class="story-meta"><span class="tag">watch</span>
+      <a class="src" href="https://www.databricks.com/blog/instructed-retriever-2-frontier-quality-search-across-enterprise-data" target="_blank" rel="noreferrer">databricks.com <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>Hugging Face finds agents that share only facts beat independent voting, matching a lone agent</h3>
+    <p class="takeaway">Multi-agent designs now need a single-agent baseline at equal token budget, where team gains went unmeasured.</p>
+    <p class="dek">If this holds, swarms earn their tokens only when agents pass evidence, not opinions. In Hugging Face&#39;s laptop test, a facts-only message board scored 95.9% on HiddenBench, against 94.2% for one agent seeing every fact; the ordinary board managed 36.9%. Small tasks, but the method is described in full.</p>
+    <div class="story-meta"><span class="tag">watch</span>
+      <a class="src" href="https://huggingface.co/blog/training-swarms-part-2" target="_blank" rel="noreferrer">huggingface.co <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>Anthropic&#39;s Claude Duet can now incorporate your company and pay vendors through Stripe</h3>
+    <p class="takeaway">Founder onboarding now runs through one agent chat, where incorporation, tax IDs and banking were separate vendor sign-ups.</p>
+    <p class="dek">If this holds, an agent handles a founder&#39;s whole launch. Stripe&#39;s new Provisioning lets Claude Duet open accounts at Vercel, Supabase, Neon and Squarespace, then Atlas incorporates the company and Treasury prepares vendor payouts. Purchases need approval, and spending limits apply per provider. It&#39;s in preview for businesses on Stripe.</p>
+    <div class="story-meta"><span class="tag">watch</span>
+      <a class="src" href="https://stripe.com/blog/launch-and-grow-your-business-faster-with-stripe-in-claude-duet" target="_blank" rel="noreferrer">stripe.com <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>Researchers train AI investors to mimic institutions, then derive stock price forecasts from their demand</h3>
+    <p class="takeaway">Quant forecasting pilots now test simulated institutional demand, where direct price prediction once set the baseline.</p>
+    <p class="dek">If this holds, the target changes: not the price, but the people behind it. Researchers at the National University of Singapore and Oxford propose RoleCast, which trains artificial investors to reproduce real institutions&#39; behaviour and derives price forecasts from their collective demand. Even sophisticated financial language models struggle to beat a random walk.</p>
+    <div class="story-meta"><span class="tag">watch</span>
+      <a class="src" href="https://llmquant.substack.com/p/stop-predicting-stock-prices-start" target="_blank" rel="noreferrer">llmquant.substack.com <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>Search firms now sell the web as it was, to train forecasting agents</h3>
+    <p class="takeaway">Forecasting-agent training now runs on date-gated web search, where live search let agents peek at answers.</p>
+    <p class="dek">If this holds, forecasting becomes a post-training discipline. Parallel, Perplexity, Exa and Epochal now let agents search archived pages under a date cutoff, blocking reward hacking, then a grader scores answers against what happened. Lookback costs $1 per 1,000 requests against Perplexity&#39;s $5; Exa and Epochal publish no historical pricing.</p>
+    <div class="story-meta"><span class="tag">watch</span>
+      <a class="src" href="https://latent.space/p/time-travel/" target="_blank" rel="noreferrer">latent.space <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>OpenAI says a typical ChatGPT query uses a sesame seed of water</h3>
+    <p class="takeaway">Sustainability reports now have a measured per-query baseline, where outside estimates once ran from a water bottle to five drops.</p>
+    <p class="dek">OpenAI&#39;s first-party study of July 2026 puts a median ChatGPT or Codex query at 0.33 watt-hours, about 15 seconds of TV. A few long jobs push the average to 2.9. The study is first-party and published, and its figures cover just over a quarter of capacity, with training excluded.</p>
+    <div class="story-meta"><span class="tag">read</span>
+      <a class="src" href="https://openai.com/index/how-much-water-and-electricity-does-ai-use" target="_blank" rel="noreferrer">openai.com <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+</section>
+
+<footer class="colophon measure">
+  <span class="brand-sm">AI<span class="slash" style="color:var(--accent)">/</span>Vector</span><span class="by"><a class="navlink" href="https://armanabrahamyan.com">Arman Abrahamyan</a></span>
+  <span class="ethos">Curated, not aggregated. AI-drafted, human-accountable.</span>
+  <span class="colo-nav"><a class="navlink" href="../how-its-made.html">how it's made &rarr;</a><a class="navlink" href="../index.html">all issues &rarr;</a></span>
+</footer>
+
+</div>
+</main>
+<script data-goatcounter="https://aivector.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
