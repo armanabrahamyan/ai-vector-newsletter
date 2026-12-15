@@ -1,0 +1,104 @@
+{
+  "schema_version": 4,
+  "generated_at": "2026-12-15T21:23:18.800450Z",
+  "computed_verdict": "red",
+  "one_line": "Mostly clean day; one duplicate Skydive story with an unsupported 26x headline.",
+  "findings": [
+    {
+      "schema_version": 2,
+      "finding_id": "f001",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_f6f83b562f3b32f9",
+        "section": "currents",
+        "digest_index": null,
+        "field": "headline"
+      },
+      "criterion": "factual_grounding",
+      "severity": "major",
+      "quote": "OpenAI's Mac agent watches live video while it acts, cutting response time up to 26x",
+      "fix_kind": "text_edit",
+      "instruction": "The 26x figure is a vendor latency claim on the Fastest tier, not task completion. Rewrite the headline to say 'vendor-reported' and name the tier, or drop the multiple and use the 11-minutes-to-2 task result.",
+      "echo_of": null
+    },
+    {
+      "schema_version": 2,
+      "finding_id": "f002",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_f6f83b562f3b32f9",
+        "section": "currents",
+        "digest_index": null,
+        "field": "summary"
+      },
+      "criterion": "factual_grounding",
+      "severity": "minor",
+      "quote": "On OSWorld 2.1, one model fell from 11 minutes per task to about 2.",
+      "fix_kind": "text_edit",
+      "instruction": "Add the source's 'at similar accuracy' and attribute the result to OpenAI as vendor-reported.",
+      "echo_of": "f001"
+    },
+    {
+      "schema_version": 2,
+      "finding_id": "f003",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_f6f83b562f3b32f9",
+        "section": "currents",
+        "digest_index": null,
+        "field": "headline"
+      },
+      "criterion": "drift",
+      "severity": "major",
+      "quote": "OpenAI's Mac agent watches live video while it acts",
+      "fix_kind": "structural",
+      "instruction": "This duplicates the Skydive story above it in Currents. Merge the two, or cut the weaker-sourced one (this one cites a Latent Space newsletter).",
+      "echo_of": null
+    },
+    {
+      "schema_version": 2,
+      "finding_id": "f004",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_b9a6b0793e6cf2d1",
+        "section": "currents",
+        "digest_index": null,
+        "field": "take"
+      },
+      "criterion": "take_shape",
+      "severity": "major",
+      "quote": "Removing refusal from open-weight models leaves harmful answers flawed in 53-96% of cases when the defence is applied.",
+      "fix_kind": "text_edit",
+      "instruction": "The take restates a body figure and is muddled. Rewrite it as a position about agent-driven weight edits, e.g. 'Open-weight refusals can now be stripped by an AI agent editing under 0.4% of weights.'",
+      "echo_of": null
+    },
+    {
+      "schema_version": 2,
+      "finding_id": "f005",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_c164066f1310a722",
+        "section": "hands_on",
+        "digest_index": null,
+        "field": "headline"
+      },
+      "criterion": "voice_adherence",
+      "severity": "minor",
+      "quote": "Nvidia's new open model makes agent yes-or-no calls in 18 milliseconds",
+      "fix_kind": "text_edit",
+      "instruction": "Put the model name, Nemotron 3.5 Decision, in the headline. The 18 ms figure is not in the summary, which gives 0.48 s per message, so reconcile the two.",
+      "echo_of": null
+    }
+  ],
+  "dropped_findings": [],
+  "prompt_version": "v1.3.0",
+  "thresholds_version": "v1.0-2026-08-02",
+  "llm_model": "claude-sonnet-5-5",
+  "issue_sha256": "da0940524099aa4886615c86445f4a3adf90928560558e6fec93e79537dabd9f",
+  "note": "verdict rule: major >= 3 (Three substantive editorial defects is not three fixes, it is a draft that did not come out right. Re-summarise beats patching.) | 1 echo(es) not counted: the same defect filed again in another field or under another criterion"
+}

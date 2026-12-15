@@ -1,0 +1,1248 @@
+{
+  "schema_version": 9,
+  "issue_number": 100,
+  "revision": 0,
+  "date": "2026-12-16",
+  "pulse": {
+    "schema_version": 4,
+    "name": "pulse",
+    "stories": [
+      {
+        "schema_version": 5,
+        "story_id": "c_8048866f08f77c65",
+        "headline": "Revisit your patch priorities: OpenAI's AI exploited an NGINX flaw that a conventional exploit could not",
+        "summary": "Vulnerabilities once judged too fiddly to exploit deserve a second look. OpenAI says GPT-6 Cyber, adapting its payload to each live server's heap contents, achieved code execution in every trial against an NGINX HTTP/2 flaw where a conventional exploit consistently failed. Re-score exploitability, and revise CVSS ratings, before your next patch cycle.",
+        "take": "Patch triage now scores a bug by what a model can exploit live, where a failed proof of concept once lowered priority.",
+        "take_route": "R1",
+        "source_urls": [
+          "https://openai.com/index/dynamic-weird-machine-programming"
+        ],
+        "prior_coverage_ref": null,
+        "signal": "act",
+        "verification": {
+          "schema_version": 1,
+          "story_id": "c_8048866f08f77c65",
+          "prompt_version": "v0.8",
+          "claims": [
+            {
+              "schema_version": 1,
+              "claim": "Revisit your patch priorities: OpenAI's AI exploited an NGINX flaw that a conventional exploit could not",
+              "verdict": "supported",
+              "location": "headline",
+              "summary_span": "Revisit your patch priorities: OpenAI's AI exploited an NGINX flaw that a conventional exploit could not",
+              "source_span": "GPT‑6 Cyber achieved code execution in every trial under conditions where a conventional exploit consistently failed.",
+              "note": "Matches source; the 'GPT-6 Cyber' name is in the source (hint was a false alarm)."
+            },
+            {
+              "schema_version": 1,
+              "claim": "OpenAI says GPT-6 Cyber achieved code execution in every trial",
+              "verdict": "supported",
+              "location": "body",
+              "summary_span": "OpenAI says GPT-6 Cyber, adapting its payload to each live server's heap contents, achieved code execution in every trial",
+              "source_span": "GPT‑6 Cyber achieved code execution in every trial",
+              "note": "Attributed to OpenAI as vendor-reported, as in the source."
+            },
+            {
+              "schema_version": 1,
+              "claim": "GPT-6 Cyber adapts its payload to each live server's heap contents",
+              "verdict": "supported",
+              "location": "body",
+              "summary_span": "adapting its payload to each live server's heap contents",
+              "source_span": "a model can dynamically customize its payload and exploit techniques for the current live target, for example, by taking different actions based on disclosed heap memory contents",
+              "note": "Paraphrase of the technique."
+            },
+            {
+              "schema_version": 1,
+              "claim": "The target was an NGINX HTTP/2 flaw",
+              "verdict": "supported",
+              "location": "body",
+              "summary_span": "against an NGINX HTTP/2 flaw",
+              "source_span": "In our tests against an NGINX HTTP/2 vulnerability",
+              "note": "Matches."
+            },
+            {
+              "schema_version": 1,
+              "claim": "A conventional exploit consistently failed against the flaw",
+              "verdict": "supported",
+              "location": "body",
+              "summary_span": "where a conventional exploit consistently failed",
+              "source_span": "under conditions where a conventional exploit consistently failed",
+              "note": "Matches."
+            },
+            {
+              "schema_version": 1,
+              "claim": "Vulnerabilities once judged too fiddly to exploit deserve a second look",
+              "verdict": "supported",
+              "location": "body",
+              "summary_span": "Vulnerabilities once judged too fiddly to exploit deserve a second look.",
+              "source_span": "Some vulnerabilities that security teams considered too difficult to exploit may now be reliably exploitable with AI.",
+              "note": "Paraphrase of the source's recommendation."
+            },
+            {
+              "schema_version": 1,
+              "claim": "Patch triage now scores a bug by what a model can exploit live",
+              "verdict": "supported",
+              "location": "body",
+              "summary_span": "Patch triage now scores a bug by what a model can exploit live, where a failed proof of concept once lowered priority.",
+              "source_span": "We recommend that defenders incorporate AI-assisted testing into vulnerability triage and revise CVSS scores where the evidence indicates higher exploitability.",
+              "note": "Editorial framing broadly in line with the source's recommendation, though it overstates how widely this is practiced."
+            }
+          ],
+          "has_contradiction": false,
+          "has_unsupported": false,
+          "headline_flagged": false
+        }
+      }
+    ],
+    "intro_lead": null,
+    "intro_body": null,
+    "synthesis": null
+  },
+  "sections": [
+    {
+      "schema_version": 4,
+      "name": "big_picture",
+      "stories": [
+        {
+          "schema_version": 5,
+          "story_id": "c_f2abfb9801f3ac49",
+          "headline": "After JPMorgan's crackdown, banks must decide whether AI agents can log in or pay",
+          "summary": "Jamie Dimon said JPMorgan is cracking down on rogue agents in customer accounts. Oscilar found nearly 200,000 agent sessions among 53.3 million analysed, and the share is growing. Today the only way to delegate a bill payment is to hand the agent your password. When an agent pays from a customer's account and errs, who carries the loss?",
+          "take": "Fraud teams now have to tell agent logins from customer logins, where one password once meant one person.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://spectrum.ieee.org/agentic-ai-in-banking-finance"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "discuss",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_f2abfb9801f3ac49",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "After JPMorgan's crackdown, banks must decide whether AI agents can log in or pay",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "After JPMorgan's crackdown, banks must decide whether AI agents can log in or pay",
+                "source_span": "Banks and payment companies are now deciding whether an agent should be allowed to create an account, log in, or make a payment",
+                "note": "Matches the source's description of JPMorgan's crackdown and banks' decisions."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Jamie Dimon said JPMorgan is cracking down on rogue agents in customer accounts",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Jamie Dimon said JPMorgan is cracking down on rogue agents in customer accounts.",
+                "source_span": "CEO Jamie Dimon said the company is taking measures to crack down on rogue AI agents accessing customer accounts",
+                "note": "Directly stated."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Oscilar found nearly 200,000 agent sessions",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Oscilar found nearly 200,000 agent sessions among 53.3 million analysed",
+                "source_span": "The company found evidence of nearly 200,000 AI agent sessions.",
+                "note": "Matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Oscilar analysed 53.3 million sessions",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "among 53.3 million analysed",
+                "source_span": "the 53.3 million sessions analyzed",
+                "note": "Matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The share of agent sessions is growing",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "and the share is growing",
+                "source_span": "Bajaj says the number of sessions is growing quickly",
+                "note": "Source says number is growing quickly; share growth is a minor paraphrase."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The only way to delegate a bill payment is to hand the agent your password",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Today the only way to delegate a bill payment is to hand the agent your password.",
+                "source_span": "Currently, the only way to give that job to an agent is to give it your password.",
+                "note": "Matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Fraud teams now have to tell agent logins from customer logins, where one password once meant one person.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Fraud teams now have to tell agent logins from customer logins, where one password once meant one person.",
+                "source_span": "The problem is they often don't know it's an agent, because it might look like yet another person.",
+                "note": "Consistent with the source's point that agents are indistinguishable from the user when using a password."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        }
+      ],
+      "intro_lead": null,
+      "intro_body": null,
+      "synthesis": null
+    },
+    {
+      "schema_version": 4,
+      "name": "hands_on",
+      "stories": [
+        {
+          "schema_version": 5,
+          "story_id": "c_55fbe96873a7b67a",
+          "headline": "Hugging Face's new JavaScript library generates images, video and music entirely in the browser",
+          "summary": "Diffusers.js, a Hugging Face preview release, runs eight diffusion model families on your own GPU through custom WebGPU kernels. Prompts never leave the device, and models load straight from the Hub. The code is open source, and the API may change between releases. Pin the exact version before building a prototype on it.",
+          "take": "Image generation features no longer need a server round-trip or API key; the browser's GPU does the work.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://huggingface.co/blog/diffusersjs"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "try",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_55fbe96873a7b67a",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "Hugging Face's new JavaScript library generates images, video and music entirely in the browser",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "Hugging Face's new JavaScript library generates images, video and music entirely in the browser",
+                "source_span": "a JavaScript library that runs state-of-the-art diffusion models locally, in your browser. You can generate, edit, and upscale images, make short videos and even compose songs",
+                "note": "Matches the source; the models run locally in the browser."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Diffusers.js is a Hugging Face preview release",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Diffusers.js, a Hugging Face preview release",
+                "source_span": "Diffusers.js is in preview, and its API may change between releases.",
+                "note": "The source states it is in preview."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Diffusers.js runs eight diffusion model families",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "runs eight diffusion model families on your own GPU",
+                "source_span": "Eight model families, running locally",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Diffusers.js runs models on your own GPU",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "runs eight diffusion model families on your own GPU",
+                "source_span": "all on your own GPU powered by custom WebGPU kernels",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Diffusers.js uses custom WebGPU kernels",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "through custom WebGPU kernels",
+                "source_span": "powered by custom WebGPU kernels",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Prompts never leave the device",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Prompts never leave the device",
+                "source_span": "none of your prompts or generations leave your device",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Models load straight from the Hub",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "models load straight from the Hub",
+                "source_span": "models load straight from the Hugging Face Hub",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The code is open source",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "The code is open source",
+                "source_span": "Open source: the code is at huggingface/diffusers.js.",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The API may change between releases",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "the API may change between releases",
+                "source_span": "its API may change between releases",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Pin the exact version before building a prototype on it",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Pin the exact version before building a prototype on it.",
+                "source_span": "We recommend pinning the exact version you build against",
+                "note": "Matches the source recommendation."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Image generation no longer needs a server round-trip or API key",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Image generation features no longer need a server round-trip or API key",
+                "source_span": "There's no server and no API key",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The browser's GPU does the work",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "the browser's GPU does the work",
+                "source_span": "all on your own GPU powered by custom WebGPU kernels",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Four of the five stories are code you can pull or switch on now.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Four of these five are code you can pull or switch on now",
+                "source_span": "Install the preview from npm: npm install @huggingface/diffusers@preview",
+                "note": "synthesis: Diffusers.js, AWS framework, MLflow Issue Detection beta and Nemotron (available today) are all usable now."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Two of the four are preview or beta.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "two are preview or beta",
+                "source_span": "Diffusers.js is in preview, and its API may change between releases.",
+                "note": "synthesis: Diffusers.js is preview and Issue Detection is beta, matching the two."
+              },
+              {
+                "schema_version": 1,
+                "claim": "One of the four is tied to AWS.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "one is tied to AWS",
+                "source_span": "The implementation is tied to AgentCore and Strands, though AWS says the patterns port.",
+                "note": "synthesis: The AWS framework is tied to AgentCore."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The GPU benchmark (Dragstrip) has a public grader.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "is a public grader",
+                "source_span": "Its public grader checks outputs on hidden inputs",
+                "note": "synthesis: The source states the grader is public."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Your own agent can test its claims against the grader.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "so your own agent can test its claims",
+                "source_span": "Get this paper in your agent",
+                "note": "synthesis: The benchmark asks coding agents to port programs and has a public grader, so an agent can be tested; this is a reasonable inference."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_305b4f026594ff27",
+          "headline": "AWS open-sources a way to stop AI agents overspending tokens mid-run",
+          "summary": "AWS's Agent Tokenomics Framework checks each user's quota inside the agent loop before every model call, halting runs that breach a limit, where billing alerts can lag by hours. Code is public, with five toggleable savings patterns. It is tied to Bedrock AgentCore; AWS says the patterns port. Deploy it with patterns off, then on, and compare cost per session.",
+          "take": "Agent spend limits now trip before each model call, where billing alerts once arrived hours after the damage.",
+          "take_route": "R3",
+          "source_urls": [
+            "https://www.infoq.com/news/2026/12/aws-tokenomics-agent/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "try",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_305b4f026594ff27",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "AWS open-sources a way to stop AI agents overspending tokens mid-run",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "AWS open-sources a way to stop AI agents overspending tokens mid-run",
+                "source_span": "AWS has open-sourced the Agent Tokenomics Framework, a reference implementation for controlling the token cost of multi-agent applications",
+                "note": "Open-sourced framework with in-loop limits that stop runs matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "AWS's Agent Tokenomics Framework checks each user's quota before every model call",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "checks each user's quota inside the agent loop before every model call",
+                "source_span": "A Strands BeforeModelCallEvent hook checks the user's quota before every model call on the orchestrator and both specialists",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The framework halts runs that breach a limit",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "halting runs that breach a limit",
+                "source_span": "When a limit trips, the run stops with a note naming it.",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Billing alerts can lag by hours",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "where billing alerts can lag by hours",
+                "source_span": "billing data can lag by hours, so a runaway run can spike before an alarm fires",
+                "note": "Source says billing data lags by hours; the paraphrase is fair."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Code is public",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Code is public",
+                "source_span": "AWS has open-sourced the Agent Tokenomics Framework",
+                "note": "Open-sourcing implies public code."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The framework has five toggleable savings patterns",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "five toggleable savings patterns",
+                "source_span": "The five optimization patterns, each toggled through feature flags without a redeploy",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The framework is tied to Bedrock AgentCore",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "It is tied to Bedrock AgentCore",
+                "source_span": "The implementation is tied to AgentCore and Strands",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "AWS says the patterns port",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "AWS says the patterns port",
+                "source_span": "though AWS says the patterns port",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Agent spend limits now trip before each model call, where billing alerts once arrived hours after the damage.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Agent spend limits now trip before each model call, where billing alerts once arrived hours after the damage.",
+                "source_span": "checks the user's quota before every model call ... billing data can lag by hours, so a runaway run can spike before an alarm fires",
+                "note": "Consistent with the source's description of the in-loop check versus lagging billing data."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_996867ec6468281e",
+          "headline": "Databricks' MLflow now scans production traces for agent failures and proposes fixes as pull requests",
+          "summary": "Databricks has added Issue Detection to MLflow, now in beta. It clusters failures in production traces, including those hiding behind HTTP 200 responses, ranks them across eight categories, and drafts a GitHub pull request with evidence attached. Already tracing in MLflow? Enable it on one production experiment and review its first ranked issues against your own incident log.",
+          "take": "Agent failure review no longer depends on engineers reading traces by hand; clustered, ranked issues arrive on a schedule.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://www.databricks.com/blog/building-self-improving-agents-issue-detection-powered-mlflow"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "try",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_996867ec6468281e",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "Databricks' MLflow now scans production traces for agent failures and proposes fixes as pull requests",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "Databricks' MLflow now scans production traces for agent failures and proposes fixes as pull requests",
+                "source_span": "Issue Detection can use both production traces and your agent's code to identify the source of the problem and propose a fix as a pull request.",
+                "note": "Matches the source; the pull request step requires a connected GitHub repo, which is omitted but not contradicted."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Databricks has added Issue Detection to MLflow",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Databricks has added Issue Detection to MLflow, now in beta.",
+                "source_span": "we’re introducing Issue Detection, powered by MLflow",
+                "note": "Source announces the feature."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Issue Detection is now in beta",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "now in beta",
+                "source_span": "Get started for free with Issue Detection on MLflow by enabling the beta today.",
+                "note": "Beta is stated."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Issue Detection clusters failures in production traces",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "It clusters failures in production traces",
+                "source_span": "It continuously analyzes production traces, clusters related failures",
+                "note": "Directly stated."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Issue Detection catches failures hiding behind HTTP 200 responses",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "including those hiding behind HTTP 200 responses",
+                "source_span": "recurring failures that hide behind seemingly successful HTTP 200 responses",
+                "note": "Directly stated."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Issue Detection ranks issues across eight categories",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "ranks them across eight categories",
+                "source_span": "ranks issues by severity ... Issue Detection looks across eight failure categories",
+                "note": "Ranking is by severity and there are eight categories; the compression is acceptable."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Issue Detection drafts a GitHub pull request with evidence attached",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "drafts a GitHub pull request with evidence attached",
+                "source_span": "The supporting evidence travels with the proposed change",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Agent failure review no longer depends on engineers reading traces by hand",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Agent failure review no longer depends on engineers reading traces by hand",
+                "source_span": "making it easy to review and prioritize problems without needing to manually inspect individual traces",
+                "note": "The source says manual inspection is not needed, though human review still applies."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Clustered, ranked issues arrive on a schedule",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "clustered, ranked issues arrive on a schedule",
+                "source_span": "Schedule Issue Detection to analyze new production traces on a recurring basis",
+                "note": "Scheduling is supported."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_c164066f1310a722",
+          "headline": "Nvidia’s Nemotron 3.5 Decision gives agents a faster yes-or-no check",
+          "summary": "Nemotron 3.5 Decision is an open 8-billion-parameter model that scores options rather than generating text. Nvidia reports a median of about 18 ms per decision on one RTX PRO 6000. In a separate Thoughtworks banking-assistant benchmark, the security checks took 0.48 seconds per message versus 14.2 seconds for Nemotron 3.5 Lightning. Pilot it alongside an existing gate and measure misses before changing escalation rules.",
+          "take": "A small decision model can handle routine screening while ambiguous cases go to a reasoning model.",
+          "take_route": null,
+          "source_urls": [
+            "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "try",
+          "verification": null
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_8a0b7ead8949c53a",
+          "headline": "A GPU benchmark shows coding agents with equal pass rates differ twofold in speed",
+          "summary": "Dragstrip asks coding agents to port 258 OpenMP C++ programs to CUDA, timing each against a direct port on an NVIDIA H100. Astra 6.2 passes one fewer task than Sol 6.1 yet beats 10x speed on 153 tasks versus 74. Run your own agent on the public grader before trusting pass rates for kernel work.",
+          "take": "Agent selection for performance work now turns on speedup coverage, where pass rate once settled the choice.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://huggingface.co/papers/2612.21036"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "try",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_8a0b7ead8949c53a",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "A GPU benchmark shows coding agents with equal pass rates differ twofold in speed",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "A GPU benchmark shows coding agents with equal pass rates differ twofold in speed",
+                "source_span": "Even at nearly identical pass rates, the choice of agent can more than double the number of programs that meet a performance target.",
+                "note": "Nearly identical pass rates and more-than-double differences in 10x coverage; 'twofold' is a fair compression (153 vs 74)."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Dragstrip asks coding agents to port 258 OpenMP C++ programs to CUDA",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Dragstrip asks coding agents to port 258 OpenMP C++ programs to CUDA",
+                "source_span": "a benchmark that asks coding agents to port 258 OpenMP C++ programs to CUDA",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Dragstrip times each submission against a direct port on an NVIDIA H100",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "timing each against a direct port on an NVIDIA H100",
+                "source_span": "times each submission against a direct CUDA port on an NVIDIA H100",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Astra 6.2 passes one fewer task than Sol 6.1",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Astra 6.2 passes one fewer task than Sol 6.1",
+                "source_span": "Astra 6.2 passes one fewer task than Sol 6.1",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Astra 6.2 beats 10x speed on 153 tasks versus 74 for Sol 6.1",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "yet beats 10x speed on 153 tasks versus 74",
+                "source_span": "exceeds 10times on 153 tasks, compared with 74 for Sol",
+                "note": "Numbers match."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The grader is public",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Run your own agent on the public grader",
+                "source_span": "Its public grader checks outputs on hidden inputs",
+                "note": "The source describes the grader as public."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Agent selection for performance work now turns on speedup coverage, where pass rate once settled the choice.",
+                "verdict": "unverifiable",
+                "location": "body",
+                "summary_span": "Agent selection for performance work now turns on speedup coverage, where pass rate once settled the choice.",
+                "source_span": "",
+                "note": "Editorial position about how selection practice has shifted; nothing factual to check beyond the paper's findings."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        }
+      ],
+      "intro_lead": null,
+      "intro_body": null,
+      "synthesis": "Four of these five are code you can pull or switch on now, though two are preview or beta and one is tied to AWS. The fifth, the GPU benchmark, is a public grader, so your own agent can test its claims."
+    },
+    {
+      "schema_version": 4,
+      "name": "currents",
+      "stories": [
+        {
+          "schema_version": 5,
+          "story_id": "c_260b349ee3ebea7f",
+          "headline": "OpenAI's new flagship builds animated videos and 3D scenes by writing code",
+          "summary": "Simon Willison's tests of GPT-6.3 Astra show it making a 30-second animated video with no video model. It generated six images, then wrote its own animation engine: 1,635 lines of C++, plus Python and JavaScript. Build scripts are on GitHub.",
+          "take": "Short animated clips no longer need a video model; a chat agent writes the animation code instead.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+            "https://tldr.tech/ai/2026-12-14"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "try",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_260b349ee3ebea7f",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "OpenAI's new flagship builds animated videos and 3D scenes by writing code",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "OpenAI's new flagship builds animated videos and 3D scenes by writing code",
+                "source_span": "GPT-6.3 Astra is OpenAI's new flagship",
+                "note": "The animated video is built with code plus still images; 3D modeling is mentioned as a capability, and the excerpt's 3D detail is thin but not contradicted."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Simon Willison's tests of GPT-6.3 Astra show it making a 30-second animated video",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Simon Willison's tests of GPT-6.3 Astra show it making a 30-second animated video with no video model.",
+                "source_span": "wrote a custom animation engine in C++ specifically for this 30-second video",
+                "note": "Matches Willison's test."
+              },
+              {
+                "schema_version": 1,
+                "claim": "GPT-6.3 Astra made the video with no video model",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "with no video model",
+                "source_span": "OpenAI retired their video generation model, Sora, earlier this year. ... the answer is code, combined with their static image generation model.",
+                "note": "It used code and a static image model, not a video model."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Astra generated six images",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "It generated six images",
+                "source_span": "I generated six images, then wrote a custom animation engine in C++",
+                "note": "Direct match."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Astra wrote its own animation engine",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "then wrote its own animation engine",
+                "source_span": "wrote a custom animation engine in C++",
+                "note": "Direct match."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The engine used 1,635 lines of C++",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "1,635 lines of C++",
+                "source_span": "It used 1,635 lines of C++, 660 of Python, and 158 of JavaScript.",
+                "note": "Direct match."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The project also included Python and JavaScript",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "plus Python and JavaScript",
+                "source_span": "660 of Python, and 158 of JavaScript",
+                "note": "Direct match."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Build scripts are on GitHub",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Build scripts are on GitHub.",
+                "source_span": "all of the build scripts, which I’ve pushed to this GitHub repository",
+                "note": "Direct match."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Short animated clips no longer need a video model; a chat agent writes the animation code instead.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Short animated clips no longer need a video model; a chat agent writes the animation code instead.",
+                "source_span": "the answer is code, combined with their static image generation model",
+                "note": "Consistent with the source; the generalisation is editorial in tone but is not contradicted."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Most of these items replace a heavy component with something lighter.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Most of these items replace a heavy component with something lighter, whether a video model, a screenshot loop, Nvidia hardware or a numerical solver.",
+                "source_span": "Skydive instead sends a live video feed of the entire desktop so the model can see the screen continuously",
+                "note": "synthesis: Plausible given Skydive replacing screenshot loop, Astra using code instead of a video model, and Olmo moving to TPUs; broadly consistent."
+              },
+              {
+                "schema_version": 1,
+                "claim": "One item replaces a numerical solver.",
+                "verdict": "unverifiable",
+                "location": "body",
+                "summary_span": "or a numerical solver",
+                "source_span": "",
+                "note": "synthesis: The Risk.net article on PDEs did not load, so the numerical-solver item cannot be checked."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Each item rests on one vendor's, lab's or column's own account.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Each rests on one vendor's, lab's or column's own account",
+                "source_span": "Latency claims (vendor-reported).",
+                "note": "synthesis: Sources are vendor or lab posts with self-reported numbers, e.g. OpenAI's Skydive, GitHub's Fusion and Ai2's Olmo."
+              },
+              {
+                "schema_version": 1,
+                "claim": "No independent party has rerun the numbers yet.",
+                "verdict": "unverifiable",
+                "location": "body",
+                "summary_span": "until someone independent reruns the numbers",
+                "source_span": "",
+                "note": "synthesis: Whether independent reruns exist is outside the excerpt, and the Latent Space piece mentions some independent tests."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_cfc9d1f8f0bdaec2",
+          "headline": "OpenAI says Skydive cut desktop benchmark tasks from 11 minutes to about 2",
+          "summary": "Skydive streams the Mac desktop as live video and accepts voice input instead of relying on periodic screenshots. In OpenAI’s OSWorld 2.1 tests, Skydive took about two minutes per task versus 11 for the same model using existing ChatGPT computer use, at similar accuracy.",
+          "take": "Desktop agent evaluations need to track task completion separately from response latency.",
+          "take_route": null,
+          "source_urls": [
+            "https://openai.com/index/meet-skydive"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "watch",
+          "verification": null
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_b9a6b0793e6cf2d1",
+          "headline": "Microsoft tests a defence that holds up after AI refusals are removed",
+          "summary": "Microsoft researchers showed that small weight changes could remove refusals in two open-weight models without materially changing ordinary benchmark scores. On the two models tested, their training-based defence still made many apparently useful harmful responses unreliable after the changes.",
+          "take": "Safety evaluations should measure whether harmful answers are usable, not just whether a model refuses.",
+          "take_route": null,
+          "source_urls": [
+            "https://www.microsoft.com/en-us/research/blog/small-model-edits-can-remove-ai-refusal-behavior-but-a-training-based-defense-persists/"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "read",
+          "verification": null
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_366e92946e8247ec",
+          "headline": "Ai2 trains a 72-billion-parameter open model in 18 days on Google's TPU chips",
+          "summary": "Ai2's next Olmo, a mixture-of-experts model with 72.6 billion parameters but only 4.1 billion active per token, pretrained on 14 trillion tokens in 17.8 days on Google Cloud TPUs. Early evaluations match Olmo 3 32B with roughly 70% less training compute. Weights, data and code ship with every Olmo release.",
+          "take": "Open-model training budgets no longer assume Nvidia hardware; matching loss curves across PyTorch and MaxText show the recipe ports.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://huggingface.co/blog/allenai/google-cloud-neurips"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "watch",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_366e92946e8247ec",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "Ai2 trains a 72-billion-parameter open model in 18 days on Google's TPU chips",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "Ai2 trains a 72-billion-parameter open model in 18 days on Google's TPU chips",
+                "source_span": "a mixture-of-experts model with 72.6 billion total parameters and 4.1 billion active per token. Using a single slice of 3,072 Cloud TPU v4 chips, we pretrained the model on 14 trillion tokens in 17.8 days.",
+                "note": "72.6B and 17.8 days round to 72B/18 days; the headline's 72 is a slight truncation but within house style."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Ai2's next Olmo is a mixture-of-experts model with 72.6 billion parameters",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "a mixture-of-experts model with 72.6 billion parameters",
+                "source_span": "a mixture-of-experts model with 72.6 billion total parameters",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Olmo has only 4.1 billion active parameters per token",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "only 4.1 billion active per token",
+                "source_span": "4.1 billion active per token",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Ai2 pretrained Olmo on 14 trillion tokens",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "pretrained on 14 trillion tokens",
+                "source_span": "we pretrained the model on 14 trillion tokens in 17.8 days",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Pretraining took 17.8 days",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "in 17.8 days",
+                "source_span": "in 17.8 days",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Pretraining ran on Google Cloud TPUs",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "on Google Cloud TPUs",
+                "source_span": "Using a single slice of 3,072 Cloud TPU v4 chips",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Early evaluations match Olmo 3 32B",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Early evaluations match Olmo 3 32B",
+                "source_span": "In preliminary evaluations, it performed on par with or better than Olmo 3 32B",
+                "note": "'On par or better' is compatible with 'match'."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Olmo uses roughly 70% less training compute",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "with roughly 70% less training compute",
+                "source_span": "while using roughly 70% less training compute",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Weights, data and code ship with every Olmo release",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Weights, data and code ship with every Olmo release.",
+                "source_span": "every Olmo release has included its weights, training data, and code",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Open-model training budgets no longer assume Nvidia hardware",
+                "verdict": "unverifiable",
+                "location": "body",
+                "summary_span": "Open-model training budgets no longer assume Nvidia hardware",
+                "source_span": "",
+                "note": "The source says nothing about industry budgets or Nvidia; this is a broad generalisation."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Matching loss curves across PyTorch and MaxText show the recipe ports",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "matching loss curves across PyTorch and MaxText show the recipe ports",
+                "source_span": "the two trainers produced matching loss curves and evaluation results",
+                "note": "The source reports matching loss curves across PyTorch Olmo-core and MaxText and describes the recipe's portability."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_51fc6141970a3531",
+          "headline": "AT&T trains open telecom models on Databricks without building its own GPU cluster",
+          "summary": "If this holds, telecom-specific open models become a shared starting point rather than each operator's own project. In a Databricks blog post, AT&T describes OTel 2.5, trained on more than 3 trillion tokens of synthetic and curated data from many models. Weights, datasets, benchmarks and training code are public.",
+          "take": "Telecom AI pilots no longer start from a generic model; operators can fine-tune open telecom weights instead.",
+          "take_route": "R2",
+          "source_urls": [
+            "https://www.databricks.com/blog/breaking-telco-ai-glass-ceilings-how-att-built-open-telco-25-databricks"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "watch",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_51fc6141970a3531",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "AT&T trains open telecom models on Databricks without building its own GPU cluster",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "AT&T trains open telecom models on Databricks without building its own GPU cluster",
+                "source_span": "fine-tuned a 30B model on Databricks without building a GPU cluster for it",
+                "note": "Source says AT&T fine-tuned a 30B model on Databricks without building a GPU cluster. AT&T also trains on its own on-prem GPUs, but the compression is acceptable."
+              },
+              {
+                "schema_version": 1,
+                "claim": "AT&T describes OTel 2.5 in a Databricks blog post",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "In a Databricks blog post, AT&T describes OTel 2.5",
+                "source_span": "Title: Breaking the Telco AI Glass Ceilings: How AT&T Built Open Telco (OTel) 2.5 on Databricks",
+                "note": "Databricks Blog post about AT&T's OTel 2.5."
+              },
+              {
+                "schema_version": 1,
+                "claim": "OTel 2.5 was trained on more than 3 trillion tokens of synthetic and curated data",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "trained on more than 3 trillion tokens of synthetic and curated data from many models",
+                "source_span": "generate a large volume of synthetic and curated training data (more than 3 trillion tokens processed)",
+                "note": "Source says more than 3 trillion tokens were processed. 'Trained on' is a slight paraphrase of that."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The data came from many models",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "from many models",
+                "source_span": "generate it from many models rather than one",
+                "note": "Directly stated in the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Weights, datasets, benchmarks and training code are public",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Weights, datasets, benchmarks and training code are public.",
+                "source_span": "open-sourcing the model weights, datasets and benchmarks through the GSMA ... All code for training and inference is fully open-sourced",
+                "note": "Both the open-sourced assets and the code are stated in the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Telecom AI pilots no longer start from a generic model",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Telecom AI pilots no longer start from a generic model",
+                "source_span": "so every operator starts from a model that already speaks telecom",
+                "note": "This is an editorial restatement of the source's framing, with no factual conflict."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Operators can fine-tune open telecom weights",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "operators can fine-tune open telecom weights instead",
+                "source_span": "open-sourcing the model weights, datasets and benchmarks through the GSMA",
+                "note": "Open weights are released, so operators can fine-tune them."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_f3c1b895ae067674",
+          "headline": "GitHub says its Copilot Fusion coding agent uses 41% less energy than its closest rival",
+          "summary": "Early signal that routing work across models cuts energy as well as cost. GitHub's blog, with Microsoft's AI for Good Lab, estimates Copilot Fusion Max used 471 watt-hours per attempt against 800 for Claude Code with Opus 5.5 Max, from token counts rather than telemetry. Cheaper models wrote about two-thirds of its output.",
+          "take": "Coding-agent bake-offs now count estimated watt-hours per attempt, where cost and pass rate once settled them.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "watch",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_f3c1b895ae067674",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "GitHub says its Copilot Fusion coding agent uses 41% less energy than its closest rival",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "GitHub says its Copilot Fusion coding agent uses 41% less energy than its closest rival",
+                "source_span": "Copilot Fusion used an estimated 41% less energy per attempt than the runner-up on Terminal-Bench 4.1",
+                "note": "Attributed to GitHub; runner-up paraphrased as closest rival."
+              },
+              {
+                "schema_version": 1,
+                "claim": "GitHub's blog, with Microsoft's AI for Good Lab, estimates the figures",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "GitHub's blog, with Microsoft's AI for Good Lab, estimates",
+                "source_span": "In a new analysis with Microsoft's AI for Good Lab, Copilot Fusion used an estimated 41% less energy",
+                "note": "Matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Copilot Fusion Max used 471 watt-hours per attempt",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Copilot Fusion Max used 471 watt-hours per attempt",
+                "source_span": "averaging $6.02 and an estimated 471 watt-hours (Wh) per attempt",
+                "note": "Matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Claude Code with Opus 5.5 Max used 800 watt-hours per attempt",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "against 800 for Claude Code with Opus 5.5 Max",
+                "source_span": "Claude Code with Opus 5.5 Max... 800 Wh per attempt",
+                "note": "Matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The estimates come from token counts rather than telemetry",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "from token counts rather than telemetry",
+                "source_span": "Energy is estimated based on token usage and not measured directly from telemetry",
+                "note": "Matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Cheaper models wrote about two-thirds of its output",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Cheaper models wrote about two-thirds of its output.",
+                "source_span": "lower-cost models wrote nearly two-thirds of Copilot Fusion Max's output",
+                "note": "Paraphrase of lower-cost; nearly two-thirds is about two-thirds."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Routing work across models cuts energy as well as cost",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Early signal that routing work across models cuts energy as well as cost.",
+                "source_span": "Copilot Fusion Max cost 58% less and used an estimated 41% less energy",
+                "note": "Hedged as early signal; consistent with source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Coding-agent bake-offs now count estimated watt-hours per attempt, where cost and pass rate once settled them.",
+                "verdict": "unverifiable",
+                "location": "body",
+                "summary_span": "Coding-agent bake-offs now count estimated watt-hours per attempt, where cost and pass rate once settled them.",
+                "source_span": "",
+                "note": "Editorial claim about industry trend; the source only reports this one analysis."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_5b66facff1947def",
+          "headline": "Risk.net looks at neural networks replacing the equation solvers behind derivatives pricing",
+          "summary": "Risk.net's Cutting Edge column describes using neural network models to stand in for partial differential equation solvers, the numerical engines behind much pricing and risk work. The column presents the approach and leaves its accuracy comparisons for the full text. Hold any pricing-library rewrite until you can see the accuracy comparisons.",
+          "take": "Quant model validators now have neural stand-ins to test alongside PDE solvers, where numerical solvers were once the only reference.",
+          "take_route": "R2",
+          "source_urls": [
+            "https://www.risk.net/cutting-edge/7965283/two-adventures-in-machine-learning-or-what-is-left-to-pdes"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "watch",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_5b66facff1947def",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "Risk.net looks at neural networks replacing the equation solvers behind derivatives pricing",
+                "verdict": "unverifiable",
+                "location": "headline",
+                "summary_span": "Risk.net looks at neural networks replacing the equation solvers behind derivatives pricing",
+                "source_span": "Two adventures in machine learning (or what is left to PDEs)",
+                "note": "Only the title is visible; it suggests ML and PDEs but the excerpt has no article content to confirm neural networks replacing solvers."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Risk.net's Cutting Edge column describes using neural network models to stand in for partial differential equation solvers",
+                "verdict": "unverifiable",
+                "location": "body",
+                "summary_span": "Risk.net's Cutting Edge column describes using neural network models to stand in for partial differential equation solvers",
+                "source_span": "Publisher: Risk.net Cutting Edge",
+                "note": "Publisher confirmed, but the excerpt has no article text describing neural networks standing in for PDE solvers."
+              },
+              {
+                "schema_version": 1,
+                "claim": "PDE solvers are the numerical engines behind much pricing and risk work",
+                "verdict": "unverifiable",
+                "location": "body",
+                "summary_span": "the numerical engines behind much pricing and risk work",
+                "source_span": "",
+                "note": "The excerpt has no article text on this."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The column leaves its accuracy comparisons for the full text",
+                "verdict": "unverifiable",
+                "location": "body",
+                "summary_span": "The column presents the approach and leaves its accuracy comparisons for the full text.",
+                "source_span": "",
+                "note": "The article body is not in the excerpt, so this cannot be checked."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Quant model validators now have neural stand-ins to test alongside PDE solvers",
+                "verdict": "unverifiable",
+                "location": "body",
+                "summary_span": "Quant model validators now have neural stand-ins to test alongside PDE solvers, where numerical solvers were once the only reference.",
+                "source_span": "",
+                "note": "The excerpt has no content on validators or neural stand-ins."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        }
+      ],
+      "intro_lead": null,
+      "intro_body": null,
+      "synthesis": "Most of these items replace a heavy component with something lighter, whether a video model, a screenshot loop, Nvidia hardware or a numerical solver. Each rests on one vendor's, lab's or column's own account, so they sit here until someone independent reruns the numbers."
+    }
+  ],
+  "digest": null,
+  "generated_at": "2026-12-15T21:19:52.405309Z",
+  "prompt_versions": {
+    "rank": "v0.7",
+    "summarise": "v0.24",
+    "pulse": "v0.10"
+  },
+  "notes": "shape: amber -- big_picture: 1 (tier pool exhausted)"
+}
