@@ -188,9 +188,9 @@ footer.colophon .colo-nav{margin-left:auto;display:flex;align-items:baseline;gap
     </div>
   </article>
   <article class="measure stack">
-    <h3>Nvidia&#39;s new open model makes agent yes-or-no calls in 18 milliseconds</h3>
-    <p class="takeaway">Agent safety gates no longer wait on a reasoning model&#39;s paragraph; a probability decides whether to escalate.</p>
-    <p class="dek">Nemotron 3.5 Decision, an open 8-billion-parameter model, returns a probability for each option instead of writing text. In Thoughtworks&#39; banking test it ran security checks in 0.48 seconds per message against 14.2 for a reasoning model. Pull the weights and replace one prompt-injection check in your agent loop, escalating low-confidence calls to a larger model.</p>
+    <h3>Nvidia’s Nemotron 3.5 Decision gives agents a faster yes-or-no check</h3>
+    <p class="takeaway">A small decision model can handle routine screening while ambiguous cases go to a reasoning model.</p>
+    <p class="dek">Nemotron 3.5 Decision is an open 8-billion-parameter model that scores options rather than generating text. Nvidia reports a median of about 18 ms per decision on one RTX PRO 6000. In a separate Thoughtworks banking-assistant benchmark, the security checks took 0.48 seconds per message versus 14.2 seconds for Nemotron 3.5 Lightning. Pilot it alongside an existing gate and measure misses before changing escalation rules.</p>
     <div class="story-meta"><span class="tag">try</span>
       <a class="src" href="https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/" target="_blank" rel="noreferrer">developer.nvidia.com <span class="arw">&rarr;</span></a>
     </div>
@@ -207,7 +207,7 @@ footer.colophon .colo-nav{margin-left:auto;display:flex;align-items:baseline;gap
 
 <section class="section currents">
   <div class="section-head measure">
-    <div class="row"><h2>Currents</h2><span class="kicker">8 items</span></div>
+    <div class="row"><h2>Currents</h2><span class="kicker">7 items</span></div>
     <p class="synthesis">Most of these items replace a heavy component with something lighter, whether a video model, a screenshot loop, Nvidia hardware or a numerical solver. Each rests on one vendor&#39;s, lab&#39;s or column&#39;s own account, so they sit here until someone independent reruns the numbers.</p>
   </div>
   <article class="measure stack">
@@ -220,25 +220,17 @@ footer.colophon .colo-nav{margin-left:auto;display:flex;align-items:baseline;gap
     </div>
   </article>
   <article class="measure stack">
-    <h3>OpenAI&#39;s new Mac agent watches your screen live and finishes computer tasks five times faster</h3>
-    <p class="takeaway">Desktop-agent pilots now budget in weekly Skydive hours, where usage was once priced per screenshot loop.</p>
-    <p class="dek">If this holds, computer-use agents stop working in screenshot loops. OpenAI&#39;s Skydive streams live video and voice to GPT-6.1 Terra, cutting OSWorld 2.1 tasks from 11 minutes to about 2 with similar accuracy. It is on Mac for Pro users outside the EEA, UK and Switzerland, and for Business Premium globally.</p>
+    <h3>OpenAI says Skydive cut desktop benchmark tasks from 11 minutes to about 2</h3>
+    <p class="takeaway">Desktop agent evaluations need to track task completion separately from response latency.</p>
+    <p class="dek">Skydive streams the Mac desktop as live video and accepts voice input instead of relying on periodic screenshots. In OpenAI’s OSWorld 2.1 tests, Skydive took about two minutes per task versus 11 for the same model using existing ChatGPT computer use, at similar accuracy.</p>
     <div class="story-meta"><span class="tag">watch</span>
       <a class="src" href="https://openai.com/index/meet-skydive" target="_blank" rel="noreferrer">openai.com <span class="arw">&rarr;</span></a>
     </div>
   </article>
   <article class="measure stack">
-    <h3>OpenAI&#39;s Mac agent watches live video while it acts, cutting response time up to 26x</h3>
-    <p class="takeaway">Desktop-agent evaluations now measure reaction time to a changing screen, where they once counted accuracy per screenshot step.</p>
-    <p class="dek">Early signal that computer use is shedding its screenshot loop. OpenAI&#39;s Skydive streams the desktop as live video and takes voice as audio, so the model keeps watching while it clicks. On OSWorld 2.1, one model fell from 11 minutes per task to about 2. Mac only, for ChatGPT Pro outside the EEA, UK and Switzerland.</p>
-    <div class="story-meta"><span class="tag">watch</span>
-      <a class="src" href="https://latent.space/p/ainews-template-substack-style-6ccd999f58f86e89/" target="_blank" rel="noreferrer">latent.space <span class="arw">&rarr;</span></a>
-    </div>
-  </article>
-  <article class="measure stack">
-    <h3>Microsoft shows an AI agent can strip a model&#39;s refusals by editing under 0.4% of its weights</h3>
-    <p class="takeaway">Removing refusal from open-weight models leaves harmful answers flawed in 53-96% of cases when the defence is applied.</p>
-    <p class="dek">Microsoft researchers had Claude Opus 5.5 edit 0.04-0.39% of the weights in Qwen3-14B and Qwen3.5-27B, removing refusals while benchmark scores held. Their defence, Fool&#39;s Gold, still left a critical flaw in 53-96% of useful-looking harmful answers, against 0-32% without it. The Sparbliterate toolkit is the team&#39;s packaged version of the method.</p>
+    <h3>Microsoft tests a defence that holds up after AI refusals are removed</h3>
+    <p class="takeaway">Safety evaluations should measure whether harmful answers are usable, not just whether a model refuses.</p>
+    <p class="dek">Microsoft researchers showed that small weight changes could remove refusals in two open-weight models without materially changing ordinary benchmark scores. On the two models tested, their training-based defence still made many apparently useful harmful responses unreliable after the changes.</p>
     <div class="story-meta"><span class="tag">read</span>
       <a class="src" href="https://www.microsoft.com/en-us/research/blog/small-model-edits-can-remove-ai-refusal-behavior-but-a-training-based-defense-persists/" target="_blank" rel="noreferrer">microsoft.com <span class="arw">&rarr;</span></a>
     </div>

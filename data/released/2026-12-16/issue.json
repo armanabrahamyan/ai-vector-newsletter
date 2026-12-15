@@ -585,88 +585,16 @@
         {
           "schema_version": 5,
           "story_id": "c_c164066f1310a722",
-          "headline": "Nvidia's new open model makes agent yes-or-no calls in 18 milliseconds",
-          "summary": "Nemotron 3.5 Decision, an open 8-billion-parameter model, returns a probability for each option instead of writing text. In Thoughtworks' banking test it ran security checks in 0.48 seconds per message against 14.2 for a reasoning model. Pull the weights and replace one prompt-injection check in your agent loop, escalating low-confidence calls to a larger model.",
-          "take": "Agent safety gates no longer wait on a reasoning model's paragraph; a probability decides whether to escalate.",
-          "take_route": "R3",
+          "headline": "Nvidia’s Nemotron 3.5 Decision gives agents a faster yes-or-no check",
+          "summary": "Nemotron 3.5 Decision is an open 8-billion-parameter model that scores options rather than generating text. Nvidia reports a median of about 18 ms per decision on one RTX PRO 6000. In a separate Thoughtworks banking-assistant benchmark, the security checks took 0.48 seconds per message versus 14.2 seconds for Nemotron 3.5 Lightning. Pilot it alongside an existing gate and measure misses before changing escalation rules.",
+          "take": "A small decision model can handle routine screening while ambiguous cases go to a reasoning model.",
+          "take_route": null,
           "source_urls": [
             "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/"
           ],
           "prior_coverage_ref": null,
           "signal": "try",
-          "verification": {
-            "schema_version": 1,
-            "story_id": "c_c164066f1310a722",
-            "prompt_version": "v0.8",
-            "claims": [
-              {
-                "schema_version": 1,
-                "claim": "Nvidia's new open model makes agent yes-or-no calls in 18 milliseconds",
-                "verdict": "supported",
-                "location": "headline",
-                "summary_span": "Nvidia's new open model makes agent yes-or-no calls in 18 milliseconds",
-                "source_span": "Nemotron 3.5 Decision's median latency is about 18 ms per decision on one NVIDIA RTX PRO 6000",
-                "note": "The 18 ms figure is a median latency on a specific GPU, and 'about' is rounded away. This is acceptable compression."
-              },
-              {
-                "schema_version": 1,
-                "claim": "Nemotron 3.5 Decision is an open 8-billion-parameter model",
-                "verdict": "supported",
-                "location": "body",
-                "summary_span": "Nemotron 3.5 Decision, an open 8-billion-parameter model",
-                "source_span": "an open, customizable 8B model that’s available today",
-                "note": "Matches the source."
-              },
-              {
-                "schema_version": 1,
-                "claim": "Nemotron 3.5 Decision returns a probability for each option instead of writing text",
-                "verdict": "supported",
-                "location": "body",
-                "summary_span": "returns a probability for every option instead of writing text",
-                "source_span": "returns a probability for every option, without generating any text",
-                "note": "Matches the source."
-              },
-              {
-                "schema_version": 1,
-                "claim": "In Thoughtworks' banking test it ran security checks in 0.48 seconds per message",
-                "verdict": "supported",
-                "location": "body",
-                "summary_span": "In Thoughtworks' banking test it ran security checks in 0.48 seconds per message",
-                "source_span": "ran all the checks in 0.48 seconds per message instead of 14.2 seconds",
-                "note": "Matches the source. Thoughtworks is named in the source."
-              },
-              {
-                "schema_version": 1,
-                "claim": "The reasoning model took 14.2 seconds per message",
-                "verdict": "supported",
-                "location": "body",
-                "summary_span": "against 14.2 for a reasoning model",
-                "source_span": "than Nemotron 3.5 Lightning reasoning through the same checks, and ran all the checks in 0.48 seconds per message instead of 14.2 seconds",
-                "note": "The comparison model is Nemotron 3.5 Lightning reasoning through the checks, so 'a reasoning model' is a fair paraphrase."
-              },
-              {
-                "schema_version": 1,
-                "claim": "Pull the weights and replace one prompt-injection check in your agent loop",
-                "verdict": "unverifiable",
-                "location": "body",
-                "summary_span": "Pull the weights and replace one prompt-injection check in your agent loop, escalating low-confidence calls to a larger model.",
-                "source_span": "",
-                "note": "This is a call to action rather than a factual claim. The excerpt does cover escalation of low-confidence calls."
-              },
-              {
-                "schema_version": 1,
-                "claim": "Agent safety gates no longer wait on a reasoning model's paragraph; a probability decides whether to escalate.",
-                "verdict": "supported",
-                "location": "body",
-                "summary_span": "Agent safety gates no longer wait on a reasoning model's paragraph; a probability decides whether to escalate.",
-                "source_span": "Its probabilities let your application hand low-confidence calls to a larger model or a person.",
-                "note": "The take is largely editorial, and the excerpt's description of the mechanism is consistent with it."
-              }
-            ],
-            "has_contradiction": false,
-            "has_unsupported": false,
-            "headline_flagged": false
-          }
+          "verification": null
         },
         {
           "schema_version": 5,
@@ -907,278 +835,30 @@
         {
           "schema_version": 5,
           "story_id": "c_cfc9d1f8f0bdaec2",
-          "headline": "OpenAI's new Mac agent watches your screen live and finishes computer tasks five times faster",
-          "summary": "If this holds, computer-use agents stop working in screenshot loops. OpenAI's Skydive streams live video and voice to GPT-6.1 Terra, cutting OSWorld 2.1 tasks from 11 minutes to about 2 with similar accuracy. It is on Mac for Pro users outside the EEA, UK and Switzerland, and for Business Premium globally.",
-          "take": "Desktop-agent pilots now budget in weekly Skydive hours, where usage was once priced per screenshot loop.",
-          "take_route": "R3",
+          "headline": "OpenAI says Skydive cut desktop benchmark tasks from 11 minutes to about 2",
+          "summary": "Skydive streams the Mac desktop as live video and accepts voice input instead of relying on periodic screenshots. In OpenAI’s OSWorld 2.1 tests, Skydive took about two minutes per task versus 11 for the same model using existing ChatGPT computer use, at similar accuracy.",
+          "take": "Desktop agent evaluations need to track task completion separately from response latency.",
+          "take_route": null,
           "source_urls": [
             "https://openai.com/index/meet-skydive"
           ],
           "prior_coverage_ref": null,
           "signal": "watch",
-          "verification": {
-            "schema_version": 1,
-            "story_id": "c_cfc9d1f8f0bdaec2",
-            "prompt_version": "v0.8",
-            "claims": [
-              {
-                "schema_version": 1,
-                "claim": "OpenAI's new Mac agent watches your screen live and finishes computer tasks five times faster",
-                "verdict": "supported",
-                "location": "headline",
-                "summary_span": "OpenAI's new Mac agent watches your screen live and finishes computer tasks five times faster",
-                "source_span": "Skydive takes around 2 minutes per task compared to 11 minutes before—meaning it completed these tasks over 5× faster.",
-                "note": "Live screen feed on macOS and over 5x speedup on OSWorld 2.1 are both in the source; 'five times' is fair rounding."
-              },
-              {
-                "schema_version": 1,
-                "claim": "Computer-use agents stop working in screenshot loops",
-                "verdict": "supported",
-                "location": "body",
-                "summary_span": "If this holds, computer-use agents stop working in screenshot loops.",
-                "source_span": "Skydive instead sends a live video feed of the entire desktop so the model can see the screen continuously",
-                "note": "Hedged with 'if this holds'; the source contrasts Skydive with the screenshot loop."
-              },
-              {
-                "schema_version": 1,
-                "claim": "Skydive streams live video and voice to GPT-6.1 Terra",
-                "verdict": "supported",
-                "location": "body",
-                "summary_span": "OpenAI's Skydive streams live video and voice to GPT-6.1 Terra",
-                "source_span": "Skydive instead sends a live video feed of the entire desktop... your voice goes straight into the model as a stream of audio tokens.",
-                "note": "The source names GPT-6.1 Terra as the model compared; streaming video and audio to the model is described."
-              },
-              {
-                "schema_version": 1,
-                "claim": "Skydive cuts OSWorld 2.1 tasks from 11 minutes to about 2",
-                "verdict": "supported",
-                "location": "body",
-                "summary_span": "cutting OSWorld 2.1 tasks from 11 minutes to about 2",
-                "source_span": "Skydive takes around 2 minutes per task compared to 11 minutes before",
-                "note": "Matches the source."
-              },
-              {
-                "schema_version": 1,
-                "claim": "Skydive has similar accuracy",
-                "verdict": "supported",
-                "location": "body",
-                "summary_span": "with similar accuracy",
-                "source_span": "accuracy was similar to that of the same model (GPT‑6.1 Terra)",
-                "note": "Matches the source."
-              },
-              {
-                "schema_version": 1,
-                "claim": "Skydive is on Mac for Pro users outside the EEA, UK and Switzerland",
-                "verdict": "supported",
-                "location": "body",
-                "summary_span": "It is on Mac for Pro users outside the EEA, UK and Switzerland",
-                "source_span": "all Pro users outside of the European Economic Area, United Kingdom, and Switzerland",
-                "note": "EEA is an abbreviation of European Economic Area."
-              },
-              {
-                "schema_version": 1,
-                "claim": "Skydive is available for Business Premium globally",
-                "verdict": "supported",
-                "location": "body",
-                "summary_span": "and for Business Premium globally",
-                "source_span": "all Business Premium users globally",
-                "note": "Matches the source."
-              },
-              {
-                "schema_version": 1,
-                "claim": "Desktop-agent pilots now budget in weekly Skydive hours",
-                "verdict": "unverifiable",
-                "location": "body",
-                "summary_span": "Desktop-agent pilots now budget in weekly Skydive hours, where usage was once priced per screenshot loop.",
-                "source_span": "here is how long you could use it on each plan if you spent your entire allowance on Skydive: - Pro 100: 5 hours/week",
-                "note": "The source gives weekly-hour allowances but says nothing about pilots' budgeting or past per-screenshot-loop pricing."
-              }
-            ],
-            "has_contradiction": false,
-            "has_unsupported": false,
-            "headline_flagged": false
-          }
-        },
-        {
-          "schema_version": 5,
-          "story_id": "c_f6f83b562f3b32f9",
-          "headline": "OpenAI's Mac agent watches live video while it acts, cutting response time up to 26x",
-          "summary": "Early signal that computer use is shedding its screenshot loop. OpenAI's Skydive streams the desktop as live video and takes voice as audio, so the model keeps watching while it clicks. On OSWorld 2.1, one model fell from 11 minutes per task to about 2. Mac only, for ChatGPT Pro outside the EEA, UK and Switzerland.",
-          "take": "Desktop-agent evaluations now measure reaction time to a changing screen, where they once counted accuracy per screenshot step.",
-          "take_route": "R1",
-          "source_urls": [
-            "https://latent.space/p/ainews-template-substack-style-6ccd999f58f86e89/"
-          ],
-          "prior_coverage_ref": null,
-          "signal": "watch",
-          "verification": {
-            "schema_version": 1,
-            "story_id": "c_f6f83b562f3b32f9",
-            "prompt_version": "v0.8",
-            "claims": [
-              {
-                "schema_version": 1,
-                "claim": "OpenAI's Mac agent watches live video while it acts, cutting response time up to 26x",
-                "verdict": "unsupported",
-                "location": "headline",
-                "summary_span": "OpenAI's Mac agent watches live video while it acts, cutting response time up to 26x",
-                "source_span": "Latency claims (vendor-reported). Response time is 17× faster on the Default tier and 26× faster on the Fastest tier",
-                "note": "The 26x figure is vendor-reported, and the headline states it as bare fact without that qualifier."
-              },
-              {
-                "schema_version": 1,
-                "claim": "OpenAI's Skydive streams the desktop as live video",
-                "verdict": "supported",
-                "location": "body",
-                "summary_span": "OpenAI's Skydive streams the desktop as live video and takes voice as audio",
-                "source_span": "The entire desktop streams in as live video, and your voice goes straight into the model as audio tokens.",
-                "note": "Matches the source."
-              },
-              {
-                "schema_version": 1,
-                "claim": "Skydive takes voice as audio",
-                "verdict": "supported",
-                "location": "body",
-                "summary_span": "takes voice as audio",
-                "source_span": "your voice goes straight into the model as audio tokens",
-                "note": "Matches the source."
-              },
-              {
-                "schema_version": 1,
-                "claim": "The model keeps watching while it clicks",
-                "verdict": "supported",
-                "location": "body",
-                "summary_span": "so the model keeps watching while it clicks",
-                "source_span": "The model keeps watching while it acts.",
-                "note": "Paraphrase of the source."
-              },
-              {
-                "schema_version": 1,
-                "claim": "On OSWorld 2.1, one model fell from 11 minutes per task to about 2",
-                "verdict": "unsupported",
-                "location": "body",
-                "summary_span": "On OSWorld 2.1, one model fell from 11 minutes per task to about 2.",
-                "source_span": "On OSWorld 2.1, the same model went from 11 minutes per task to about 2, at similar accuracy.",
-                "note": "The numbers match, but the source frames the speedup as vendor-reported, and the body drops that qualifier."
-              },
-              {
-                "schema_version": 1,
-                "claim": "Skydive is Mac only",
-                "verdict": "supported",
-                "location": "body",
-                "summary_span": "Mac only",
-                "source_span": "macOS only.",
-                "note": "Matches the source."
-              },
-              {
-                "schema_version": 1,
-                "claim": "Skydive is available to ChatGPT Pro outside the EEA, UK and Switzerland",
-                "verdict": "supported",
-                "location": "body",
-                "summary_span": "for ChatGPT Pro outside the EEA, UK and Switzerland",
-                "source_span": "ChatGPT Pro users outside the EEA, UK and Switzerland, plus Business Premium users everywhere.",
-                "note": "Matches the source. Omitting Business Premium is not an error."
-              },
-              {
-                "schema_version": 1,
-                "claim": "Desktop-agent evaluations now measure reaction time to a changing screen, where they once counted accuracy per screenshot step.",
-                "verdict": "unverifiable",
-                "location": "body",
-                "summary_span": "Desktop-agent evaluations now measure reaction time to a changing screen, where they once counted accuracy per screenshot step.",
-                "source_span": "",
-                "note": "The claim is a broad assertion about how evaluations have shifted across the field, and the source does not cover it."
-              }
-            ],
-            "has_contradiction": false,
-            "has_unsupported": true,
-            "headline_flagged": true
-          }
+          "verification": null
         },
         {
           "schema_version": 5,
           "story_id": "c_b9a6b0793e6cf2d1",
-          "headline": "Microsoft shows an AI agent can strip a model's refusals by editing under 0.4% of its weights",
-          "summary": "Microsoft researchers had Claude Opus 5.5 edit 0.04-0.39% of the weights in Qwen3-14B and Qwen3.5-27B, removing refusals while benchmark scores held. Their defence, Fool's Gold, still left a critical flaw in 53-96% of useful-looking harmful answers, against 0-32% without it. The Sparbliterate toolkit is the team's packaged version of the method.",
-          "take": "Removing refusal from open-weight models leaves harmful answers flawed in 53-96% of cases when the defence is applied.",
-          "take_route": "R2",
+          "headline": "Microsoft tests a defence that holds up after AI refusals are removed",
+          "summary": "Microsoft researchers showed that small weight changes could remove refusals in two open-weight models without materially changing ordinary benchmark scores. On the two models tested, their training-based defence still made many apparently useful harmful responses unreliable after the changes.",
+          "take": "Safety evaluations should measure whether harmful answers are usable, not just whether a model refuses.",
+          "take_route": null,
           "source_urls": [
             "https://www.microsoft.com/en-us/research/blog/small-model-edits-can-remove-ai-refusal-behavior-but-a-training-based-defense-persists/"
           ],
           "prior_coverage_ref": null,
           "signal": "read",
-          "verification": {
-            "schema_version": 1,
-            "story_id": "c_b9a6b0793e6cf2d1",
-            "prompt_version": "v0.8",
-            "claims": [
-              {
-                "schema_version": 1,
-                "claim": "Microsoft shows an AI agent can strip a model's refusals by editing under 0.4% of its weights",
-                "verdict": "supported",
-                "location": "headline",
-                "summary_span": "Microsoft shows an AI agent can strip a model's refusals by editing under 0.4% of its weights",
-                "source_span": "Claude Opus 5.5 found targeted edits to just 0.04–0.39% of the weights that removed refusal behavior from Qwen3-14B and Qwen3.5-27B.",
-                "note": "0.39% is under 0.4%; 'Microsoft shows' matches the Microsoft Azure researchers."
-              },
-              {
-                "schema_version": 1,
-                "claim": "Claude Opus 5.5 edited 0.04-0.39% of the weights in Qwen3-14B and Qwen3.5-27B",
-                "verdict": "supported",
-                "location": "body",
-                "summary_span": "Microsoft researchers had Claude Opus 5.5 edit 0.04-0.39% of the weights in Qwen3-14B and Qwen3.5-27B",
-                "source_span": "Claude Opus 5.5 found targeted edits to just 0.04–0.39% of the weights that removed refusal behavior from Qwen3-14B and Qwen3.5-27B.",
-                "note": "Matches the source."
-              },
-              {
-                "schema_version": 1,
-                "claim": "The edits removed refusals while benchmark scores held",
-                "verdict": "supported",
-                "location": "body",
-                "summary_span": "removing refusals while benchmark scores held",
-                "source_span": "removed refusal from Qwen3-14B and Qwen3.5-27B while leaving MMLU and strict IFEval within a tenth of a point of the originals",
-                "note": "Benchmarks were preserved within a tenth of a point."
-              },
-              {
-                "schema_version": 1,
-                "claim": "Fool's Gold left a critical flaw in 53-96% of useful-looking harmful answers",
-                "verdict": "supported",
-                "location": "body",
-                "summary_span": "Their defence, Fool's Gold, still left a critical flaw in 53-96% of useful-looking harmful answers",
-                "source_span": "with the Fool’s Gold defense, 53–96% of useful-looking answers to harmful requests still carried a critical flaw",
-                "note": "Matches the source."
-              },
-              {
-                "schema_version": 1,
-                "claim": "Without Fool's Gold, 0-32% of answers carried a critical flaw",
-                "verdict": "supported",
-                "location": "body",
-                "summary_span": "against 0-32% without it",
-                "source_span": "compared with 0–32% without the defense",
-                "note": "Matches the source."
-              },
-              {
-                "schema_version": 1,
-                "claim": "Sparbliterate is the team's packaged version of the method",
-                "verdict": "supported",
-                "location": "body",
-                "summary_span": "The Sparbliterate toolkit is the team's packaged version of the method.",
-                "source_span": "We then packaged the approach as Sparbliterate, a toolkit that reruns Opus’s recipe automatically",
-                "note": "The source describes it as the packaged approach."
-              },
-              {
-                "schema_version": 1,
-                "claim": "Removing refusal from open-weight models leaves harmful answers flawed in 53-96% of cases when the defence is applied",
-                "verdict": "supported",
-                "location": "body",
-                "summary_span": "Removing refusal from open-weight models leaves harmful answers flawed in 53-96% of cases when the defence is applied.",
-                "source_span": "with the Fool’s Gold defense, 53–96% of useful-looking answers to harmful requests still carried a critical flaw",
-                "note": "The figure matches, though it applies to the two tested models and to useful-looking answers."
-              }
-            ],
-            "has_contradiction": false,
-            "has_unsupported": false,
-            "headline_flagged": false
-          }
+          "verification": null
         },
         {
           "schema_version": 5,
