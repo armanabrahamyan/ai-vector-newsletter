@@ -1,0 +1,86 @@
+{
+  "schema_version": 4,
+  "generated_at": "2026-12-16T21:25:22.580868Z",
+  "computed_verdict": "amber",
+  "one_line": "Mostly clean; two big-picture claims overstate attribution beyond what sources assert.",
+  "findings": [
+    {
+      "schema_version": 2,
+      "finding_id": "f001",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_3b3f94e1f7c14689",
+        "section": "big_picture",
+        "digest_index": null,
+        "field": "take"
+      },
+      "criterion": "factual_grounding",
+      "severity": "major",
+      "quote": "Defenders can no longer plan around human-paced attackers when scripts revise themselves at machine speed.",
+      "fix_kind": "text_edit",
+      "instruction": "Rewrite the take to hedge the attribution, since the source says iterative scripts alone do not prove an agentic framework directed the operation. For example: 'If Microsoft's assessment holds, defenders can no longer plan around human-paced attackers.'",
+      "echo_of": null
+    },
+    {
+      "schema_version": 2,
+      "finding_id": "f002",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_e6b9ea57995ec139",
+        "section": "big_picture",
+        "digest_index": null,
+        "field": "summary"
+      },
+      "criterion": "factual_grounding",
+      "severity": "major",
+      "quote": "A rushed Microsoft flaw exploit drove it; a single actor did days of work in hours.",
+      "fix_kind": "text_edit",
+      "instruction": "State only what the source says: the operation began after Microsoft disclosed a vulnerability, per Infrawatch. Drop 'rushed' and the claim that the exploit drove it, and attribute the single-actor claim to Infrawatch.",
+      "echo_of": null
+    },
+    {
+      "schema_version": 2,
+      "finding_id": "f003",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_a27ca8c36629a3eb",
+        "section": "pulse",
+        "digest_index": null,
+        "field": "summary"
+      },
+      "criterion": "closing_shape",
+      "severity": "minor",
+      "quote": "Scoring, routing and reranking work is heading away from generative calls and custom classifiers toward single-pass probability scoring.",
+      "fix_kind": "text_edit",
+      "instruction": "Keep the direction statement but make it less of a restatement of the take; tie it to the named actors or to Google's pricing move.",
+      "echo_of": null
+    },
+    {
+      "schema_version": 2,
+      "finding_id": "f004",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_e6b9ea57995ec139",
+        "section": "big_picture",
+        "digest_index": null,
+        "field": "take"
+      },
+      "criterion": "take_shape",
+      "severity": "minor",
+      "quote": "If Infrawatch is right, defenders' patching windows shrink from weeks to hours.",
+      "fix_kind": "text_edit",
+      "instruction": "Make the take declarative, and note that 'weeks to hours' is not in the source's claims; reduce it to 'patching windows shrink' or ground the weeks figure.",
+      "echo_of": null
+    }
+  ],
+  "dropped_findings": [],
+  "prompt_version": "v1.3.0",
+  "thresholds_version": "v1.0-2026-08-02",
+  "llm_model": "claude-sonnet-5-5",
+  "issue_sha256": "d72c08d68e54ec515fbdc473d7cb43937b114d7e4d7333907cbb2e96f22cd030",
+  "note": "verdict rule: major >= 1 (A reader would notice this. Ratifiable with notes, and worth a look before it ships.)"
+}
