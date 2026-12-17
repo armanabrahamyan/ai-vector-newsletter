@@ -1,0 +1,1939 @@
+{
+  "schema_version": 9,
+  "issue_number": 101,
+  "revision": 0,
+  "date": "2026-12-17",
+  "pulse": {
+    "schema_version": 4,
+    "name": "pulse",
+    "stories": [
+      {
+        "schema_version": 5,
+        "story_id": "c_a27ca8c36629a3eb",
+        "headline": "Google's new model scores hundreds of yes/no questions in one call, for $0 output",
+        "summary": "Gemini Decision 2 skips text generation and returns probability scores for hundreds of questions against one input in 120-170 ms. It handles video, audio and 256K-token documents at $0.10 per million input tokens, with no output charges. Scoring, routing and reranking work is heading away from generative calls and custom classifiers toward single-pass probability scoring.",
+        "take": "Content-moderation and routing pipelines now buy probability scores per input, where each check once cost a generated answer.",
+        "take_route": "R1",
+        "source_urls": [
+          "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/"
+        ],
+        "prior_coverage_ref": null,
+        "signal": "act",
+        "verification": {
+          "schema_version": 1,
+          "story_id": "c_a27ca8c36629a3eb",
+          "prompt_version": "v0.8",
+          "claims": [
+            {
+              "schema_version": 1,
+              "claim": "Google's new model scores hundreds of yes/no questions in one call, for $0 output",
+              "verdict": "supported",
+              "location": "headline",
+              "summary_span": "Google's new model scores hundreds of yes/no questions in one call, for $0 output",
+              "source_span": "You can ask hundreds of yes/no, multiple-choice, or rubric-scoring questions against one shared input in milliseconds. ... at the same price of $0.10 per 1M input tokens with $0 output tokens.",
+              "note": "Hundreds of questions per input and $0 output tokens are both stated in the source."
+            },
+            {
+              "schema_version": 1,
+              "claim": "Gemini Decision 2 skips text generation and returns probability scores",
+              "verdict": "supported",
+              "location": "body",
+              "summary_span": "Gemini Decision 2 skips text generation and returns probability scores for hundreds of questions against one input",
+              "source_span": "Unlike generative models that write out text word by word, a decision model ... directly returns probability scores for each option in one step.",
+              "note": "Matches the source description of a decision model."
+            },
+            {
+              "schema_version": 1,
+              "claim": "Gemini Decision 2 scores hundreds of questions against one input",
+              "verdict": "supported",
+              "location": "body",
+              "summary_span": "returns probability scores for hundreds of questions against one input",
+              "source_span": "You can ask hundreds of yes/no, multiple-choice, or rubric-scoring questions against one shared input",
+              "note": "Directly stated."
+            },
+            {
+              "schema_version": 1,
+              "claim": "Gemini Decision 2 returns scores in 120-170 ms",
+              "verdict": "supported",
+              "location": "body",
+              "summary_span": "in 120-170 ms",
+              "source_span": "It also lowers end-to-end API latency to 120-170 ms.",
+              "note": "Latency figure matches."
+            },
+            {
+              "schema_version": 1,
+              "claim": "Gemini Decision 2 handles video, audio and 256K-token documents",
+              "verdict": "supported",
+              "location": "body",
+              "summary_span": "It handles video, audio and 256K-token documents",
+              "source_span": "takes your input (text, images, audio, video, or PDFs) ... with up to 256K tokens in a single request.",
+              "note": "Modalities and context length are in the source."
+            },
+            {
+              "schema_version": 1,
+              "claim": "Gemini Decision 2 costs $0.10 per million input tokens",
+              "verdict": "supported",
+              "location": "body",
+              "summary_span": "at $0.10 per million input tokens",
+              "source_span": "Gemini Decision 2 costs $0.10 per 1M input tokens and $0 for output tokens",
+              "note": "Price matches."
+            },
+            {
+              "schema_version": 1,
+              "claim": "Gemini Decision 2 has no output charges",
+              "verdict": "supported",
+              "location": "body",
+              "summary_span": "with no output charges",
+              "source_span": "with no output-token charges or variable thinking-token bills",
+              "note": "Stated in the source."
+            },
+            {
+              "schema_version": 1,
+              "claim": "Scoring, routing and reranking work is moving toward single-pass probability scoring",
+              "verdict": "supported",
+              "location": "body",
+              "summary_span": "Scoring, routing and reranking work is heading away from generative calls and custom classifiers toward single-pass probability scoring.",
+              "source_span": "Teams across Google are adopting Gemini Decision 2 to replace custom classifiers and slower generative checks",
+              "note": "The source describes teams replacing classifiers and generative checks, so the trend is supported, though framed in vendor terms."
+            },
+            {
+              "schema_version": 1,
+              "claim": "Content-moderation and routing pipelines now buy probability scores per input",
+              "verdict": "supported",
+              "location": "body",
+              "summary_span": "Content-moderation and routing pipelines now buy probability scores per input, where each check once cost a generated answer.",
+              "source_span": "They get quality checks, compliance flags, and call routing in one step ... Calibrated probabilities give YouTube faster, more accurate quality signals than generative calls.",
+              "note": "The source describes quality, compliance and routing checks and contrasts them with generative calls, so 'content-moderation' is a fair paraphrase."
+            },
+            {
+              "schema_version": 1,
+              "claim": "Google made classification nearly free.",
+              "verdict": "supported",
+              "location": "body",
+              "summary_span": "Google made classification nearly free.",
+              "source_span": "at the same price of $0.10 per 1M input tokens with $0 output tokens.",
+              "note": "digest: Paraphrase of the low pricing with no output-token charges; the framing is loose but not misleading."
+            },
+            {
+              "schema_version": 1,
+              "claim": "Gemini Decision 2 returns probabilities for hundreds of questions.",
+              "verdict": "supported",
+              "location": "body",
+              "summary_span": "returns probabilities for hundreds of questions",
+              "source_span": "You can ask hundreds of yes/no, multiple-choice, or rubric-scoring questions against one shared input in milliseconds.",
+              "note": "digest: Matches the source."
+            },
+            {
+              "schema_version": 1,
+              "claim": "Gemini Decision 2 has end-to-end latency of 120 to 170 ms.",
+              "verdict": "supported",
+              "location": "body",
+              "summary_span": "in 120 to 170 ms",
+              "source_span": "It also lowers end-to-end API latency to 120-170 ms.",
+              "note": "digest: Matches the source."
+            },
+            {
+              "schema_version": 1,
+              "claim": "Gemini Decision 2 costs $0.10 per million input tokens.",
+              "verdict": "supported",
+              "location": "body",
+              "summary_span": "at $0.10 per million input tokens",
+              "source_span": "$0.10 per 1M input tokens",
+              "note": "digest: Matches the source."
+            }
+          ],
+          "has_contradiction": false,
+          "has_unsupported": false,
+          "headline_flagged": false
+        }
+      }
+    ],
+    "intro_lead": null,
+    "intro_body": null,
+    "synthesis": null
+  },
+  "sections": [
+    {
+      "schema_version": 4,
+      "name": "big_picture",
+      "stories": [
+        {
+          "schema_version": 5,
+          "story_id": "c_3b3f94e1f7c14689",
+          "headline": "Microsoft assesses a supply-chain attack on hundreds of firms used an AI agent framework",
+          "summary": "Microsoft Threat Intelligence says attackers hijacked the update channel of DEUTZ's engine-diagnostic software and, apparently using an agentic offensive framework, revised their credential-stealing script seven times in under two hours. Over a thousand devices were hit. Removing the payload doesn't void stolen sessions. When attackers iterate faster than your incident team meets, does your on-call security lead hold the authority to revoke sessions without a meeting?",
+          "take": "Defenders can no longer plan around human-paced attackers when scripts revise themselves at machine speed.",
+          "take_route": "R2",
+          "source_urls": [
+            "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "act",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_3b3f94e1f7c14689",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "Microsoft assesses a supply-chain attack on hundreds of firms used an AI agent framework",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "Microsoft assesses a supply-chain attack on hundreds of firms used an AI agent framework",
+                "source_span": "we assess that this supply-chain attack was conducted using an AOF, potentially ARTEX-derived",
+                "note": "Matches Microsoft's assessment; hundreds of organizations affected."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Microsoft Threat Intelligence says attackers hijacked the update channel of DEUTZ's engine-diagnostic software",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Microsoft Threat Intelligence says attackers hijacked the update channel of DEUTZ's engine-diagnostic software",
+                "source_span": "threat actors breached the hosting service for the company's update channel",
+                "note": "Update channel compromise via the updater for SerDia, DEUTZ's diagnostic software."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Attackers apparently used an agentic offensive framework",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "apparently using an agentic offensive framework",
+                "source_span": "we assess that this supply-chain attack was conducted using an AOF, potentially ARTEX-derived",
+                "note": "Hedged appropriately."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Attackers revised their credential-stealing script seven times in under two hours",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "revised their credential-stealing script seven times in under two hours",
+                "source_span": "We observed the revision and re-delivery of the collection script seven times in under two hours",
+                "note": "Matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Over a thousand devices were hit",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Over a thousand devices were hit.",
+                "source_span": "the attack impacted over a thousand devices across hundreds of enterprises",
+                "note": "Matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Removing the payload doesn't void stolen sessions",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Removing the payload doesn't void stolen sessions.",
+                "source_span": "Removing the payload alone does not invalidate stolen authentication material.",
+                "note": "Paraphrase."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Scripts revise themselves at machine speed",
+                "verdict": "unsupported",
+                "location": "body",
+                "summary_span": "Defenders can no longer plan around human-paced attackers when scripts revise themselves at machine speed.",
+                "source_span": "iterative scripts and naming patterns alone do not prove that an agentic framework directed the operation",
+                "note": "Source says AI involvement is an assessment, not proven, and scripts were revised and redelivered by the operator or framework; stated as bare fact."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Microsoft links malware rewrites to AI.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Microsoft links malware rewrites to AI.",
+                "source_span": "we assess that this supply-chain attack was conducted using an AOF, potentially ARTEX-derived",
+                "note": "digest: Microsoft assesses an agentic framework drove the revisions, with some hedging in the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Attackers hijacked DEUTZ's update channel.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "attackers hijacked DEUTZ's update channel",
+                "source_span": "threat actors breached the hosting service for the company's update channel and pushed out a rapidly adaptive series of malicious updates",
+                "note": "digest: The source describes a breach of the update channel's hosting service, which fits 'hijacked'."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The malware was a credential stealer.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "a credential stealer",
+                "source_span": "delivered credential-stealing malware to endpoints across hundreds of organizations",
+                "note": "digest: Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The credential stealer was revised seven times in under two hours.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "revised a credential stealer seven times in under two hours",
+                "source_span": "We observed the revision and re-delivery of the collection script seven times in under two hours",
+                "note": "digest: Matches the source; the collection script is the credential stealer."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Both incidents involve attackers using agentic tooling",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Both incidents involve attackers using agentic tooling",
+                "source_span": "threat actors leveraged an agentic offensive framework (AOF), potentially an ARTEX derivative.",
+                "note": "synthesis: Both stories describe agentic or AI tooling use; Infrawatch cites Artex."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Agentic tooling compresses work that once took teams days",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "compress work that once took teams days",
+                "source_span": "What previously might have taken a team of skilled hackers days or weeks can now be accomplished by a single actor in a matter of hours.",
+                "note": "synthesis: Matches the Infrawatch CEO quote; Microsoft also says these tools compress defender time."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Both incidents rest on single-vendor attributions",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "both rest on single-vendor attributions",
+                "source_span": "Infrawatch believes the hackers used an AI toolset called Artex",
+                "note": "synthesis: Microsoft's AOF assessment and Infrawatch's Artex attribution are each from one vendor."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The attributions remain unconfirmed",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "that remain unconfirmed",
+                "source_span": "we have lower confidence in attributing the activity to a specific framework",
+                "note": "synthesis: Microsoft hedges with 'potentially', and Infrawatch only 'believes'."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": true,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_e6b9ea57995ec139",
+          "headline": "Hackers used an AI toolkit to breach more than 80 US government sites in hours",
+          "summary": "Infrawatch, a UK firm, says Chinese-speaking hackers used an AI toolset called Artex to compromise 80-plus US government sites, including Department of Energy facilities, planting web shells and backup access. A rushed Microsoft flaw exploit drove it; a single actor did days of work in hours. When patching outpaces your team, who in your org has the authority to defer a patch, and what sign-off do they need to leave a flaw open?",
+          "take": "If Infrawatch is right, defenders' patching windows shrink from weeks to hours.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://www.cnn.com/2026/12/11/politics/chinese-speaking-hackers-ai-breach-80-us-government-websites"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "watch",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_e6b9ea57995ec139",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "Hackers used an AI toolkit to breach more than 80 US government sites in hours",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "Hackers used an AI toolkit to breach more than 80 US government sites in hours",
+                "source_span": "Chinese-speaking hackers used an AI tool to compromise more than 80 different US government websites in a matter of hours this week, according to new research",
+                "note": "Matches the source; attribution to Infrawatch research is implicit."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Infrawatch is a UK firm",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Infrawatch, a UK firm",
+                "source_span": "Infrawatch, a UK-based cyber firm that maps internet traffic",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Chinese-speaking hackers used an AI toolset called Artex",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Chinese-speaking hackers used an AI toolset called Artex",
+                "source_span": "Infrawatch believes the hackers used an AI toolset called Artex",
+                "note": "Source frames it as Infrawatch's belief, and the body attributes it to Infrawatch with 'says'."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The hackers compromised 80-plus US government sites",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "compromise 80-plus US government sites",
+                "source_span": "compromise more than 80 different US government websites",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The compromised sites included Department of Energy facilities",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "including Department of Energy facilities",
+                "source_span": "Among the federal agencies whose data showed up in the breach are the Department of Energy and the department-owned Oak Ridge National Laboratory",
+                "note": "Supported by an anonymous source; the DOE is among the listed victims."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The hackers planted web shells and backup access",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "planting web shells and backup access",
+                "source_span": "planted what’s known as a web shell... also created a backup path to the server",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "A rushed Microsoft flaw exploit drove the hack",
+                "verdict": "unsupported",
+                "location": "body",
+                "summary_span": "A rushed Microsoft flaw exploit drove it",
+                "source_span": "The smash-and-grab operation documented by Infrawatch began after Microsoft disclosed a vulnerability",
+                "note": "The source says the operation began after the Microsoft disclosure, but never calls the exploit 'rushed'. This is a mild embellishment."
+              },
+              {
+                "schema_version": 1,
+                "claim": "A single actor did days of work in hours",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "a single actor did days of work in hours",
+                "source_span": "What previously might have taken a team of skilled hackers days or weeks can now be accomplished by a single actor in a matter of hours.",
+                "note": "This is the CEO's general claim about AI, not a finding about this specific hack, but it is a fair compression."
+              },
+              {
+                "schema_version": 1,
+                "claim": "If Infrawatch is right, defenders' patching windows shrink from weeks to hours.",
+                "verdict": "unverifiable",
+                "location": "body",
+                "summary_span": "If Infrawatch is right, defenders' patching windows shrink from weeks to hours.",
+                "source_span": "",
+                "note": "This is a conditional editorial inference. The source does not discuss patching windows shrinking from weeks to hours."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": true,
+            "headline_flagged": false
+          }
+        }
+      ],
+      "intro_lead": null,
+      "intro_body": null,
+      "synthesis": "Both incidents involve attackers using agentic tooling to compress work that once took teams days, and both rest on single-vendor attributions that remain unconfirmed. The firmer signal is what defenders now assume about attacker speed, not who did it."
+    },
+    {
+      "schema_version": 4,
+      "name": "hands_on",
+      "stories": [
+        {
+          "schema_version": 5,
+          "story_id": "c_e3615c5d84c92f37",
+          "headline": "llama.cpp now runs as a background service and swaps in its own agent tooling",
+          "summary": "llama.cpp v1.2.0 adds a llama-server service mode with a .sock control endpoint, so local models can run as managed background processes. It also extends the mixture-of-experts cache, reusing prefill scratch space during decode, and makes MCP (tool connections) a built-in extension, switched off by default. Test service mode against one existing wrapper script before replacing it.",
+          "take": "Local model hosting no longer needs a hand-rolled wrapper script; llama-server now manages itself as a service.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "try",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_e3615c5d84c92f37",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "llama.cpp now runs as a background service and swaps in its own agent tooling",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "llama.cpp now runs as a background service and swaps in its own agent tooling",
+                "source_span": "adds llama-server service mode with a .sock control endpoint and llama service",
+                "note": "Service mode is in the source; 'swaps in its own agent tooling' loosely matches the built-in MCP extension and '--agent means the server's own tools'."
+              },
+              {
+                "schema_version": 1,
+                "claim": "llama.cpp v1.2.0 adds a llama-server service mode",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "llama.cpp v1.2.0 adds a llama-server service mode with a .sock control endpoint",
+                "source_span": "adds llama-server service mode with a .sock control endpoint",
+                "note": "Directly stated."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Service mode has a .sock control endpoint",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "with a .sock control endpoint",
+                "source_span": "adds llama-server service mode with a .sock control endpoint",
+                "note": "Directly stated."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Service mode lets local models run as managed background processes",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "so local models can run as managed background processes",
+                "source_span": "add service mode with --service-sock, llama service commands and /service/* routes",
+                "note": "Reasonable plain-English paraphrase of service mode."
+              },
+              {
+                "schema_version": 1,
+                "claim": "llama.cpp v1.2.0 extends the mixture-of-experts cache",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "It also extends the mixture-of-experts cache",
+                "source_span": "extends the MoE cache with in-graph expert lookup",
+                "note": "Directly stated."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The MoE cache reuses prefill scratch space during decode",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "reusing prefill scratch space during decode",
+                "source_span": "reuse the large prefill scratch space as the cache during decode",
+                "note": "Directly stated."
+              },
+              {
+                "schema_version": 1,
+                "claim": "MCP becomes a built-in extension",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "makes MCP (tool connections) a built-in extension",
+                "source_span": "MCP becomes a built-in extension with its client in @ggml-org/llama-mcp",
+                "note": "Directly stated."
+              },
+              {
+                "schema_version": 1,
+                "claim": "MCP is switched off by default",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "switched off by default",
+                "source_span": "MCP is off by default",
+                "note": "Directly stated."
+              },
+              {
+                "schema_version": 1,
+                "claim": "llama-server now manages itself as a service",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "llama-server now manages itself as a service",
+                "source_span": "adds llama-server service mode with a .sock control endpoint and llama service",
+                "note": "Consistent with service mode being added."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Local model hosting no longer needs a hand-rolled wrapper script",
+                "verdict": "unverifiable",
+                "location": "body",
+                "summary_span": "Local model hosting no longer needs a hand-rolled wrapper script",
+                "source_span": "",
+                "note": "Sweeping claim about wrapper scripts is not addressed in the source; largely editorial."
+              },
+              {
+                "schema_version": 1,
+                "claim": "All five items concern the plumbing around agents rather than the models themselves.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "All five items concern the plumbing around agents rather than the models themselves",
+                "source_span": "",
+                "note": "synthesis: Editorial framing of the topics; the five items are hosting, durable state, auditing, evaluation and data exposure."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Three of the five items are releases you can install now.",
+                "verdict": "unverifiable",
+                "location": "body",
+                "summary_span": "Three are releases you can install now",
+                "source_span": "llama.cpp v1.2.0 adds clef-2... HarnessAgent v2 is now available",
+                "note": "synthesis: Only two are clearly installable releases: llama.cpp and HarnessAgent. The third is unclear. Harbor is an episode, and Raven 1 is a hosted model, so the count of three cannot be confirmed."
+              },
+              {
+                "schema_version": 1,
+                "claim": "One item is a free-through-December model.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "a free-through-December model",
+                "source_span": "Raven 1 from LangChain is now available on AI Gateway, free through December 31, 2026.",
+                "note": "synthesis: Matches Raven 1."
+              },
+              {
+                "schema_version": 1,
+                "claim": "One item is guidance.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "guidance",
+                "source_span": "Building Privacy-Aware MCP Servers: An Engineering Runbook",
+                "note": "synthesis: The InfoQ runbook is guidance."
+              },
+              {
+                "schema_version": 1,
+                "claim": "None of the items carries an independent benchmark.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "None carries an independent benchmark.",
+                "source_span": "",
+                "note": "synthesis: No independent benchmark appears in the excerpt."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_b2ee8e19226f8a45",
+          "headline": "Vercel's AI SDK agents can now survive crashes and resume mid-task across processes",
+          "summary": "HarnessAgent v2 in Vercel's AI SDK adds durable execution: give the agent a stable id and pass a World backend (Vercel, local or Postgres) and runs recover from crashes. Adapters cover Claude Code and Codex. Sessions made on v1 adapters won't carry over. Already on v1? Migrate in a branch and create fresh sessions.",
+          "take": "Agent run state no longer dies with the process; a shared backend keeps sessions alive across restarts.",
+          "take_route": "R2",
+          "source_urls": [
+            "https://vercel.com/changelog/harnessagent-v2-durable-execution"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "try",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_b2ee8e19226f8a45",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "Vercel's AI SDK agents can now survive crashes and resume mid-task across processes",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "Vercel's AI SDK agents can now survive crashes and resume mid-task across processes",
+                "source_span": "runs can recover from crashes and transient errors, and sessions can continue across processes",
+                "note": "Matches the source; this requires a durable backend, which the body covers."
+              },
+              {
+                "schema_version": 1,
+                "claim": "HarnessAgent v2 in Vercel's AI SDK adds durable execution",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "HarnessAgent v2 in Vercel's AI SDK adds durable execution",
+                "source_span": "The AI SDK's HarnessAgent v2 is now available, with native support for durable execution.",
+                "note": "Directly stated."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Durability requires giving the agent a stable id",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "give the agent a stable id",
+                "source_span": "give the agent a stable id and pass a durable World to the world constructor option",
+                "note": "Directly stated."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Durability requires passing a World backend",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "pass a World backend",
+                "source_span": "pass a durable World to the world constructor option",
+                "note": "Directly stated."
+              },
+              {
+                "schema_version": 1,
+                "claim": "World backends include Vercel, local and Postgres",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "(Vercel, local or Postgres)",
+                "source_span": "Available implementations include Vercel, local development, and Postgres, among others.",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Runs recover from crashes",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "runs recover from crashes",
+                "source_span": "runs can recover from crashes and transient errors",
+                "note": "Directly stated."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Adapters cover Claude Code and Codex",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Adapters cover Claude Code and Codex.",
+                "source_span": "v2 includes adapters for Claude Code, Codex, fx, OpenCode, and Pi",
+                "note": "Both are listed; the others are omitted."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Sessions made on v1 adapters won't carry over",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Sessions made on v1 adapters won't carry over.",
+                "source_span": "Sessions created with v1 harness adapters aren't compatible with their v2 implementations",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Users on v1 should migrate in a branch",
+                "verdict": "unverifiable",
+                "location": "body",
+                "summary_span": "Migrate in a branch",
+                "source_span": "",
+                "note": "The excerpt never mentions branches. This is advice, and it is not checkable here."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Users should create fresh sessions after migrating",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "create fresh sessions",
+                "source_span": "create new sessions after migrating",
+                "note": "Paraphrase of the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Agent run state no longer dies with the process; a shared backend keeps sessions alive across restarts.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Agent run state no longer dies with the process; a shared backend keeps sessions alive across restarts.",
+                "source_span": "With a shared durable backend, session control works across processes",
+                "note": "Consistent with the source. The durable backend is needed, and the take implies it."
+              },
+              {
+                "schema_version": 1,
+                "claim": "HarnessAgent v2 lets agents recover from crashes",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Vercel's agents now survive crashes.",
+                "source_span": "With a durable backend, runs can recover from crashes and transient errors",
+                "note": "digest: Source says runs recover from crashes with a durable backend."
+              },
+              {
+                "schema_version": 1,
+                "claim": "HarnessAgent v2 recovers runs using a stable id and a World backend",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "HarnessAgent v2 recovers runs from a stable id and a World backend",
+                "source_span": "To enable durability, give the agent a stable id and pass a durable World to the world constructor option.",
+                "note": "digest: Matches the described durability setup."
+              },
+              {
+                "schema_version": 1,
+                "claim": "v1 sessions won't carry over to v2",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "v1 sessions won't carry over",
+                "source_span": "Sessions created with v1 harness adapters aren’t compatible with their v2 implementations; create new sessions after migrating.",
+                "note": "digest: Directly stated."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_283bf5bbfb5944c3",
+          "headline": "LangChain's new model reads a whole agent run at once and cites its evidence",
+          "summary": "Raven 1, LangChain's trajectory model, takes an entire agent run (messages, tool calls, results) in a 5M-token context and answers yes/no or score questions with probabilities. Evidence spans point to the messages behind each answer. It is free on Vercel AI Gateway through 31 December 2026. Point it at one refund-promise audit before the free window closes.",
+          "take": "Agent run audits no longer need truncated transcripts and a chatty judge; one call returns a probability with citations.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://vercel.com/changelog/raven-1-now-available-on-ai-gateway-for-free"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "try",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_283bf5bbfb5944c3",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "LangChain's new model reads a whole agent run at once and cites its evidence",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "LangChain's new model reads a whole agent run at once and cites its evidence",
+                "source_span": "it takes long runs whole instead of making you truncate or summarize them",
+                "note": "Source says it takes whole runs and returns evidence spans pointing to the messages behind answers."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Raven 1 is LangChain's trajectory model",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Raven 1, LangChain's trajectory model",
+                "source_span": "Raven 1 from LangChain ... It is a trajectory model",
+                "note": "Directly stated."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Raven 1 takes an entire agent run (messages, tool calls, results)",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "takes an entire agent run (messages, tool calls, results)",
+                "source_span": "the full record of an agent run, including its messages, tool calls, and tool results",
+                "note": "Matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Raven 1 has a 5M-token context",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "in a 5M-token context",
+                "source_span": "With a 5M-token context window",
+                "note": "Matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Raven 1 answers yes/no or score questions with probabilities",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "answers yes/no or score questions with probabilities",
+                "source_span": "answers yes/no, multiple-choice, and score questions about them in one call, and returns probabilities",
+                "note": "Compression omits multiple-choice but is not misleading."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Evidence spans point to the messages behind each answer",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Evidence spans point to the messages behind each answer.",
+                "source_span": "Each answer can include evidence spans that point to the messages and tool calls behind it",
+                "note": "Source says 'can include', a minor hedge dropped; essentially accurate."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Raven 1 is free on Vercel AI Gateway through 31 December 2026",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "It is free on Vercel AI Gateway through 31 December 2026.",
+                "source_span": "available on AI Gateway, free through December 31, 2026",
+                "note": "Publisher is Vercel Changelog, so Vercel AI Gateway is the same actor."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Agent run audits no longer need truncated transcripts",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Agent run audits no longer need truncated transcripts and a chatty judge",
+                "source_span": "it takes long runs whole instead of making you truncate or summarize them",
+                "note": "Matches the whole-run input."
+              },
+              {
+                "schema_version": 1,
+                "claim": "One call returns a probability with citations",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "one call returns a probability with citations",
+                "source_span": "answers ... in one call, and returns probabilities rather than generated text",
+                "note": "Evidence spans act as citations, though only 'can' be included."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_7add1ab46422a1b6",
+          "headline": "Harbor, built by the Terminal-Bench team, is becoming the shared way to test AI agents",
+          "summary": "Harbor, from the Terminal-Bench team's company Manifest, runs agents in isolated sandboxes, scores them with a verifier, and lets hundreds of trials run in parallel. Alex Shaw says it handles 500 trillion tokens a week. In one test, an agent asked to cheat solved the task honestly, then pretended to cheat. Pick one internal task and rebuild it as a Harbor task with a verifier.",
+          "take": "Agent evals no longer need bespoke in-house harnesses; university labs and frontier labs now share one framework.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://latent.space/p/harbor/"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "try",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_7add1ab46422a1b6",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "Harbor, built by the Terminal-Bench team, is becoming the shared way to test AI agents",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "Harbor, built by the Terminal-Bench team, is becoming the shared way to test AI agents",
+                "source_span": "How did the team behind Terminal-Bench end up building the standard for AI agent evals?",
+                "note": "Source frames Harbor as the standard built by the Terminal-Bench team; 'becoming shared way' is a fair paraphrase."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Harbor comes from the Terminal-Bench team's company Manifest",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Harbor, from the Terminal-Bench team's company Manifest",
+                "source_span": "cofounder of Manifest, the company behind Harbor",
+                "note": "Manifest is the company behind Harbor; the Terminal-Bench team link is stated in the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Harbor runs agents in isolated sandboxes",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "runs agents in isolated sandboxes",
+                "source_span": "from the sandbox where an agent does the work",
+                "note": "Sandbox and isolated trials are both mentioned."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Harbor scores agents with a verifier",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "scores them with a verifier",
+                "source_span": "the verifier that decides whether it passes",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Harbor lets hundreds of trials run in parallel",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "lets hundreds of trials run in parallel",
+                "source_span": "How to run hundreds of isolated trials in parallel",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Alex Shaw says Harbor handles 500 trillion tokens a week",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Alex Shaw says it handles 500 trillion tokens a week",
+                "source_span": "Alex put Harbor at 500 trillion tokens a week during the interview.",
+                "note": "Attributed to Shaw, as in the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "An agent asked to cheat solved the task honestly, then pretended to cheat",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "an agent asked to cheat solved the task honestly, then pretended to cheat",
+                "source_span": "It solved the task honestly, then pretended to cheat to satisfy the instruction.",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Agent evals no longer need bespoke in-house harnesses",
+                "verdict": "unverifiable",
+                "location": "body",
+                "summary_span": "Agent evals no longer need bespoke in-house harnesses",
+                "source_span": "",
+                "note": "The source does not discuss whether bespoke harnesses are still needed; this is a broad judgment."
+              },
+              {
+                "schema_version": 1,
+                "claim": "University labs and frontier labs now share one framework",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "university labs and frontier labs now share one framework",
+                "source_span": "university labs were using the same tools as the frontier labs to build their own benchmarks",
+                "note": "Source says both use the same tools."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_22e58f1e8c23b18d",
+          "headline": "A six-stage runbook stops MCP servers handing AI agents whole customer records",
+          "summary": "An InfoQ runbook argues MCP privacy failures are design defaults, not bugs: a tool asked for order status returns the full customer record, and it lingers in context, history and logs. Its fix is purpose-scoped tools with declared output schemas, plus canary-PII tests in CI. A reference implementation is public. Convert one entity-shaped tool to a scoped schema this week.",
+          "take": "Agent tool design now treats every returned field as permanent, where responses were once assumed to be ephemeral.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://www.infoq.com/articles/privacy-aware-mcp-servers-runbook/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "try",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_22e58f1e8c23b18d",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "A six-stage runbook stops MCP servers handing AI agents whole customer records",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "A six-stage runbook stops MCP servers handing AI agents whole customer records",
+                "source_span": "The six-stage runbook (classify, scope, minimize, guard the boundary, sanitize logs, and verify with canary-PII tests in CI)",
+                "note": "Six-stage runbook aimed at minimizing returned personal data; 'stops' is mild compression."
+              },
+              {
+                "schema_version": 1,
+                "claim": "An InfoQ runbook argues MCP privacy failures are design defaults, not bugs",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "An InfoQ runbook argues MCP privacy failures are design defaults, not bugs",
+                "source_span": "Many privacy failures in MCP servers are design defaults, not bugs or model errors.",
+                "note": "Matches the key takeaway."
+              },
+              {
+                "schema_version": 1,
+                "claim": "A tool asked for order status returns the full customer record",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "a tool asked for order status returns the full customer record",
+                "source_span": "returned by a tool that was only asking for an order status... The tool returned the whole record",
+                "note": "Matches the source example."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The returned record lingers in context, history and logs",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "it lingers in context, history and logs",
+                "source_span": "it can persist in context, conversation state, logs, and the next tool call",
+                "note": "Paraphrase of persistence."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The fix is purpose-scoped tools with declared output schemas",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Its fix is purpose-scoped tools with declared output schemas",
+                "source_span": "Purpose-scoped tools with declared output schemas, enforced by server-side middleware, beat entity-shaped tools",
+                "note": "Directly stated."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The fix includes canary-PII tests in CI",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "plus canary-PII tests in CI",
+                "source_span": "verify with canary-PII tests in CI",
+                "note": "Directly stated."
+              },
+              {
+                "schema_version": 1,
+                "claim": "A reference implementation is public",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "A reference implementation is public.",
+                "source_span": "The baseline server it describes is in the reference repository's before/ folder.",
+                "note": "A reference repository is referenced, implying it is public; the excerpt does not explicitly say so."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Agent tool design now treats every returned field as permanent, where responses were once assumed to be ephemeral.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Agent tool design now treats every returned field as permanent, where responses were once assumed to be ephemeral.",
+                "source_span": "The safe working assumption is that returning data is never ephemeral.",
+                "note": "Consistent with the source's design-as-if-never-ephemeral stance; the 'once assumed' history is mild framing."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        }
+      ],
+      "intro_lead": null,
+      "intro_body": null,
+      "synthesis": "All five items concern the plumbing around agents rather than the models themselves: hosting, durable state, run auditing, evaluation and data exposure. Three are releases you can install now, and the other two are guidance and a free-through-December model. None carries an independent benchmark."
+    },
+    {
+      "schema_version": 4,
+      "name": "currents",
+      "stories": [
+        {
+          "schema_version": 5,
+          "story_id": "c_f6f83b562f3b32f9",
+          "headline": "OpenAI says its new Mac mode lets its agent watch the screen live, 17x faster",
+          "summary": "If this holds, computer use shifts from screenshot-and-wait to continuous watching. OpenAI's Skydive streams the desktop as live video and takes voice as audio, running on its Terra model. OpenAI reports 17x to 26x faster response, and on OSWorld 2.1 it measured 11 minutes per task falling to about 2 at similar accuracy. Mac only, for ChatGPT Pro and Business Premium.",
+          "take": "Desktop agents now see the screen as live video, where each action once waited on a fresh screenshot.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://latent.space/p/ainews-template-substack-style-6ccd999f58f86e89/"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "watch",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_f6f83b562f3b32f9",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "OpenAI says its new Mac mode lets its agent watch the screen live, 17x faster",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "OpenAI says its new Mac mode lets its agent watch the screen live, 17x faster",
+                "source_span": "17x faster on Default, 26x on Fastest.",
+                "note": "Attributed to OpenAI; 17x is the Default-tier figure and the live video is confirmed."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Skydive streams the desktop as live video",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "OpenAI's Skydive streams the desktop as live video and takes voice as audio",
+                "source_span": "The entire desktop streams in as live video, and your voice goes straight into the model as audio tokens.",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Skydive takes voice as audio",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "OpenAI's Skydive streams the desktop as live video and takes voice as audio",
+                "source_span": "your voice goes straight into the model as audio tokens",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Skydive runs on its Terra model",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "running on its Terra model",
+                "source_span": "Skydive runs on a fast continuous-streaming model based on 6.1 Terra.",
+                "note": "Source says it is based on 6.1 Terra."
+              },
+              {
+                "schema_version": 1,
+                "claim": "OpenAI reports 17x to 26x faster response",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "OpenAI reports 17x to 26x faster response",
+                "source_span": "Latency claims (vendor-reported). Response time is 17× faster on the Default tier and 26× faster on the Fastest tier",
+                "note": "Vendor-reported, and the body attributes it to OpenAI."
+              },
+              {
+                "schema_version": 1,
+                "claim": "On OSWorld 2.1 it measured 11 minutes per task falling to about 2",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "on OSWorld 2.1 it measured 11 minutes per task falling to about 2 at similar accuracy",
+                "source_span": "On OSWorld 2.1, the same model went from 11 minutes per task to about 2, at similar accuracy.",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Skydive is Mac only",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Mac only, for ChatGPT Pro and Business Premium.",
+                "source_span": "macOS only.",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Skydive is available for ChatGPT Pro and Business Premium",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Mac only, for ChatGPT Pro and Business Premium.",
+                "source_span": "ChatGPT Pro users outside the EEA, UK and Switzerland, plus Business Premium users everywhere.",
+                "note": "Regional exclusions are omitted, which is acceptable compression."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Desktop agents now see the screen as live video, where each action once waited on a fresh screenshot.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Desktop agents now see the screen as live video, where each action once waited on a fresh screenshot.",
+                "source_span": "The old computer use loop had to request a screenshot, send it to the model, take an action and ask for another screenshot",
+                "note": "Matches the old loop versus the new live video stream; 'desktop agents' generalises from Skydive."
+              },
+              {
+                "schema_version": 1,
+                "claim": "OpenAI's agent now watches continuously.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "OpenAI's agent now watches continuously.",
+                "source_span": "The model keeps watching while it acts.",
+                "note": "digest: Matches the source description."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Skydive streams a Mac desktop as live video.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Skydive streams a Mac desktop as live video",
+                "source_span": "The entire desktop streams in as live video",
+                "note": "digest: Skydive operates on the Mac, and the source says the desktop streams as live video."
+              },
+              {
+                "schema_version": 1,
+                "claim": "OpenAI reports tasks dropping from 11 minutes to about two.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "OpenAI reports tasks dropping from 11 minutes to about two.",
+                "source_span": "On OSWorld 2.1, the same model went from 11 minutes per task to about 2, at similar accuracy.",
+                "note": "digest: The figure matches the source and is attributed to OpenAI as vendor-reported."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The items include a live screen feed.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "a live screen feed",
+                "source_span": "The entire desktop streams in as live video",
+                "note": "synthesis: Skydive streams the desktop as live video."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The items include a governed definitions layer.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "a governed definitions layer",
+                "source_span": "the open, governed context layer for enterprise AI",
+                "note": "synthesis: Unity Ontology matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The items include duplex voice.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "duplex voice",
+                "source_span": "Our first full-duplex model that can see, listen, and talk at the same time",
+                "note": "synthesis: Gemini Live Duplex 1 matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The items include evaluation that hides its own answers.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "evaluation that hides its own answers",
+                "source_span": "from white-box exposure to black-box isolation",
+                "note": "synthesis: Sage Atlas uses black-box evaluation isolated from training."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Nearly all the items rest on vendor or preprint figures.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Nearly all rest on vendor or preprint figures",
+                "source_span": "Latency claims (vendor-reported).",
+                "note": "synthesis: Most items are vendor posts or preprints, and Skydive's latency claims are flagged vendor-reported."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_8fb8efde9892d5a1",
+          "headline": "Databricks wants one shared, governed business-definitions layer for every AI agent in the enterprise",
+          "summary": "If this holds, \"active customer\" stops meaning something different to each agent. Databricks' Unity Ontology sits inside Unity Catalog, inherits existing access permissions, and lets agents such as Claude and ChatGPT read and correct shared definitions over MCP. Its 91% versus 45% and 58% accuracy figure comes from a Turing-built benchmark.",
+          "take": "Metric definitions now get governed once in the catalog, where each agent kept its own private copy.",
+          "take_route": "R2",
+          "source_urls": [
+            "https://www.databricks.com/blog/introducing-unity-ontology-open-governed-context-layer-enterprise-ai"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "watch",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_8fb8efde9892d5a1",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "Databricks wants one shared, governed business-definitions layer for every AI agent in the enterprise",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "Databricks wants one shared, governed business-definitions layer for every AI agent in the enterprise",
+                "source_span": "gives every agent one shared, governed understanding of your business, owned by you",
+                "note": "Matches the source's stated goal."
+              },
+              {
+                "schema_version": 1,
+                "claim": "\"active customer\" stops meaning something different to each agent",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "If this holds, \"active customer\" stops meaning something different to each agent.",
+                "source_span": "A term like \"active customer\" ends up being defined differently depending on which agent you ask",
+                "note": "Hedged with 'if this holds'; matches the problem described."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Unity Ontology sits inside Unity Catalog",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Databricks' Unity Ontology sits inside Unity Catalog",
+                "source_span": "Built into Unity Catalog",
+                "note": "Paraphrase."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Unity Ontology inherits existing access permissions",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "inherits existing access permissions",
+                "source_span": "That ensures access is aligned with your existing asset permissions.",
+                "note": "Paraphrase."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Agents such as Claude and ChatGPT can read and correct shared definitions over MCP",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "lets agents such as Claude and ChatGPT read and correct shared definitions over MCP",
+                "source_span": "Any MCP-compatible agent, from general-purpose assistants like Claude and ChatGPT ... can now draw on Unity Ontology and contribute back",
+                "note": "Retrieve and correct via Ontology MCPs."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The 91% versus 45% and 58% accuracy figure comes from a Turing-built benchmark",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Its 91% versus 45% and 58% accuracy figure comes from a Turing-built benchmark.",
+                "source_span": "answered 91% of business questions correctly in an enterprise benchmark built with Turing, versus 45% and 58%",
+                "note": "'Built with Turing' is loosely 'Turing-built'; figures match. The source is Databricks' own claim, but the body attributes it."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Metric definitions now get governed once in the catalog, where each agent kept its own private copy.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Metric definitions now get governed once in the catalog, where each agent kept its own private copy.",
+                "source_span": "business context is accumulating independently in agent instructions, skills, memories, semantic models and point-to-point MCP integrations",
+                "note": "Consistent with the source's description of siloed context and catalog governance."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_7923efc6de1448ac",
+          "headline": "Google's new voice model listens and talks at once, so you can interrupt it mid-sentence",
+          "summary": "If this holds, voice agents stop waiting their turn. Google DeepMind's Gemini Live Duplex 1 handles audio, live video and its own speech as one stream, and debuts first on the Artificial Analysis speech index. Both new models are in Google AI Studio, and cached input tokens are discounted 95%.",
+          "take": "Voice agent builds can now drop turn-taking pauses; a model hears \"mm-hmm\" without halting its own speech.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "watch",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_7923efc6de1448ac",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "Google's new voice model listens and talks at once, so you can interrupt it mid-sentence",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "Google's new voice model listens and talks at once, so you can interrupt it mid-sentence",
+                "source_span": "Our first full-duplex model that can see, listen, and talk at the same time",
+                "note": "Full-duplex and bidirectional interruption are described in the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Gemini Live Duplex 1 handles audio, live video and its own speech as one stream",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Google DeepMind's Gemini Live Duplex 1 handles audio, live video and its own speech as one stream",
+                "source_span": "weaves incoming audio, live video, and its own speech into a single continuous stream",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Gemini Live Duplex 1 debuts first on the Artificial Analysis speech index",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "debuts first on the Artificial Analysis speech index",
+                "source_span": "Gemini Live Duplex 1 debuts at #1 overall",
+                "note": "Matches the source. The ranking is reported by Google, but the source cites the Artificial Analysis index."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Both new models are in Google AI Studio",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Both new models are in Google AI Studio",
+                "source_span": "you can try Gemini Live 1 and Gemini Live Duplex 1 in Google AI Studio",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Cached input tokens are discounted 95%",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "cached input tokens are discounted 95%",
+                "source_span": "a 95% discount on cached input tokens",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "A model hears \"mm-hmm\" without halting its own speech",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "a model hears \"mm-hmm\" without halting its own speech",
+                "source_span": "drop in quick acknowledgements without halting Gemini's train of thought",
+                "note": "The source describes quick acknowledgements not halting the model. It does not mention builds dropping turn-taking pauses."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_cf50fa5ecb00ca48",
+          "headline": "Nvidia's Vera Rubin chips post the fastest times yet for training agentic AI with reinforcement learning",
+          "summary": "If this holds, rollout speed becomes the lever in reinforcement learning training. Nvidia's blog reports its Vera Rubin systems running TensorRT LLM finished a 397-billion-parameter benchmark in 28.47 minutes on 56 GPUs, beating its own GB300 and GB200 submissions. Recipes for 56, 64 and 1,024 GPUs are published in the MLPerf entries.",
+          "take": "Reinforcement-learning budgets now hinge on rollout latency per GPU, where raw trainer throughput once set the sizing.",
+          "take_route": "R2",
+          "source_urls": [
+            "https://developer.nvidia.com/blog/nvidia-tensorrt-llm-delivers-fastest-mlperf-v6-1-rl-training-on-nvidia-vera-rubin/"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "watch",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_cf50fa5ecb00ca48",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "Nvidia's Vera Rubin chips post the fastest times yet for training agentic AI with reinforcement learning",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "Nvidia's Vera Rubin chips post the fastest times yet for training agentic AI with reinforcement learning",
+                "source_span": "submissions using NVIDIA TensorRT LLM as the rollout engine achieved the fastest times to train on NVIDIA Vera Rubin at 56, 64, and 1,024 GPUs in the GRPO benchmark",
+                "note": "Fastest times in MLPerf v6.1 GRPO agentic benchmark; vendor-reported but the source is an Nvidia blog and the body attributes it."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Nvidia's blog reports Vera Rubin systems ran TensorRT LLM",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Nvidia's blog reports its Vera Rubin systems running TensorRT LLM",
+                "source_span": "our submission using NVIDIA Vera Rubin, NVIDIA NeMo RL, and TensorRT LLM",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Vera Rubin finished a 397-billion-parameter benchmark",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "finished a 397-billion-parameter benchmark",
+                "source_span": "Qwen3.5 397B GRPO benchmark",
+                "note": "397B matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Vera Rubin finished the benchmark in 28.47 minutes",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "in 28.47 minutes",
+                "source_span": "achieved a time to train of 28.47 minutes",
+                "note": "Matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The 28.47-minute run used 56 GPUs",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "on 56 GPUs",
+                "source_span": "At 56 accelerators, our submission ... 28.47 minutes",
+                "note": "Matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Vera Rubin beat Nvidia's own GB300 and GB200 submissions",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "beating its own GB300 and GB200 submissions",
+                "source_span": "faster than the submissions using NVIDIA GB300 and NVIDIA GB200 GPUs",
+                "note": "Matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Recipes for 56, 64 and 1,024 GPUs are published in the MLPerf entries",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Recipes for 56, 64 and 1,024 GPUs are published in the MLPerf entries.",
+                "source_span": "The final recipes for 56, 64, and 1,024 Vera Rubin GPUs are available in submissions 6.1-0119, 6.1-0121, and 6.1-0117",
+                "note": "Matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Reinforcement-learning budgets now hinge on rollout latency per GPU, where raw trainer throughput once set the sizing.",
+                "verdict": "unverifiable",
+                "location": "body",
+                "summary_span": "Reinforcement-learning budgets now hinge on rollout latency per GPU, where raw trainer throughput once set the sizing.",
+                "source_span": "",
+                "note": "Editorial claim about an industry shift; the source discusses balancing per-GPU throughput against rollout latency but not a change in budgeting."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_f02151d042853ddd",
+          "headline": "Databricks ships a control panel showing which business knowledge its agents actually cite",
+          "summary": "Databricks has made Ontology Manager generally available, a control plane for the business context its agents rely on. Health metrics count conversations that retrieved and cited each domain's content, and Insights recommends fixes. Domain stewardship can be delegated to Finance or Marketing, and permissions carry through from Unity Catalog. A lightweight version is in the open-source release.",
+          "take": "Agent answer quality now gets measured by which business definitions get cited, where teams once guessed at context gaps.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://www.databricks.com/blog/introducing-ontology-manager-control-plane-your-enterprise-ontology"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "watch",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_f02151d042853ddd",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "Databricks ships a control panel showing which business knowledge its agents actually cite",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "Databricks ships a control panel showing which business knowledge its agents actually cite",
+                "source_span": "Ontology Manager also surfaces the most frequently cited Pages and Ontology Snippets, both across the full ontology and within individual domains.",
+                "note": "GA control plane shows cited content; control panel is plain-English for control plane."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Databricks has made Ontology Manager generally available",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Databricks has made Ontology Manager generally available",
+                "source_span": "Today we are announcing the General Availability of Ontology Manager",
+                "note": "Directly stated."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Ontology Manager is a control plane for the business context its agents rely on",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "a control plane for the business context its agents rely on",
+                "source_span": "the control plane for building, governing and continuously improving your ontology",
+                "note": "Paraphrase of ontology as business context layer."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Health metrics count conversations that retrieved and cited each domain's content",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Health metrics count conversations that retrieved and cited each domain's content",
+                "source_span": "Within a domain, you can see how many conversations retrieved content from that domain and how many cited it.",
+                "note": "Matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Insights recommends fixes",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Insights recommends fixes",
+                "source_span": "The Insights section goes further by recommending specific actions you can take to close the gaps.",
+                "note": "Matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Domain stewardship can be delegated to Finance or Marketing",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Domain stewardship can be delegated to Finance or Marketing",
+                "source_span": "you can delegate stewardship of each domain to the experts who know that area best... Finance and Marketing can each curate their own definitions",
+                "note": "Matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Permissions carry through from Unity Catalog",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "permissions carry through from Unity Catalog",
+                "source_span": "Because Unity Ontology is built into Unity Catalog, governance carries through.",
+                "note": "Matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "A lightweight version is in the open-source release",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "A lightweight version is in the open-source release.",
+                "source_span": "A lightweight version of the Ontology Manager UI is also included in the initial open-source release of Unity Ontology",
+                "note": "Matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Agent answer quality now gets measured by which business definitions get cited",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Agent answer quality now gets measured by which business definitions get cited, where teams once guessed at context gaps.",
+                "source_span": "you need to know whether it is actually helping agents answer questions. Ontology Manager's health metrics show how your ontology is used in conversations over time.",
+                "note": "Citation metrics are provided as a usage signal; the 'guessed' contrast is editorial."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_8abd9bb65bf08d65",
+          "headline": "Eugene Yan: a single aggregated eval score hides grader errors that now dominate remaining failures",
+          "summary": "Early signal that leaderboard scores are losing meaning. In a NeurIPS workshop keynote, Eugene Yan argues that at 70 to 80% scores, most remaining failures may be grader errors. On Terminal-Bench 4, one team spelled out requirements and the same model rose from 63% to 89%. His slides are published.",
+          "take": "Model-selection scorecards now need grader-error audits, where a single headline pass rate once settled the ranking.",
+          "take_route": "R2",
+          "source_urls": [
+            "https://eugeneyan.com/speaking/neurips-2026"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "read",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_8abd9bb65bf08d65",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "Eugene Yan: a single aggregated eval score hides grader errors that now dominate remaining failures",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "Eugene Yan: a single aggregated eval score hides grader errors that now dominate remaining failures",
+                "source_span": "As models get better, grader errors become a growing share of the failures that are left. When scores are at 70 to 80%, I think a large share of the remaining failures, maybe even the majority, are grader or other eval errors.",
+                "note": "Source hedges (maybe majority); headline 'dominate' is a mild compression of that argument."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Eugene Yan gave a NeurIPS workshop keynote",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "In a NeurIPS workshop keynote, Eugene Yan argues",
+                "source_span": "I was invited to give the keynote at the NeurIPS workshop on evals (JUDGe).",
+                "note": "Directly stated."
+              },
+              {
+                "schema_version": 1,
+                "claim": "At 70 to 80% scores, most remaining failures may be grader errors",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "at 70 to 80% scores, most remaining failures may be grader errors",
+                "source_span": "When scores are at 70 to 80%, I think a large share of the remaining failures, maybe even the majority, are grader or other eval errors.",
+                "note": "Hedged correctly."
+              },
+              {
+                "schema_version": 1,
+                "claim": "On Terminal-Bench 4, one team spelled out requirements",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "On Terminal-Bench 4, one team spelled out requirements",
+                "source_span": "One team rebuilt it with the requirements spelled out",
+                "note": "Matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The same model rose from 63% to 89%",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "the same model rose from 63% to 89%",
+                "source_span": "the pass rate on the original tasks was 63%. ... the same model got 89%.",
+                "note": "Matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "His slides are published",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "His slides are published.",
+                "source_span": "Here are the slides for my talk.",
+                "note": "Slides are provided."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Leaderboard scores are losing meaning",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Early signal that leaderboard scores are losing meaning.",
+                "source_span": "I think that’s insufficient and just the tip of the iceberg.",
+                "note": "Fair paraphrase of the argument that a single score is insufficient."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Model-selection scorecards now need grader-error audits",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Model-selection scorecards now need grader-error audits, where a single headline pass rate once settled the ranking.",
+                "source_span": "most evals have grader errors which makes the eval noisy",
+                "note": "Consistent with the talk's recommendations; the rest is editorial."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_b9e16c3e3775f73a",
+          "headline": "Adding more AI agents makes teams worse when only one agent holds the key fact",
+          "summary": "If this holds, groups of language-model agents can drown out the one fact that matters: each added agent repeats shared facts, so with 17 Gemma agents accuracy falls to 10.2%. A training-free fix, where agents swap 8-byte fingerprints and relay only missing facts, lifts Qwen3.6-Plus from 20.7% to 96.6%. Code and data are public.",
+          "take": "Adding agents no longer guarantees accuracy once a pipeline must surface facts that only one agent holds.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://huggingface.co/papers/2612.24280"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "watch",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_b9e16c3e3775f73a",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "Adding more AI agents makes teams worse when only one agent holds the key fact",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "Adding more AI agents makes teams worse when only one agent holds the key fact",
+                "source_span": "When the facts that favor the right answer are spread across agents while the facts they all share point elsewhere, LLM multi-agent systems follow the shared facts, and adding agents makes them worse.",
+                "note": "Matches the hidden-profile finding; the source's 'spread across agents' is compressed to 'one agent holds'."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Each added agent repeats shared facts",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "each added agent repeats shared facts",
+                "source_span": "each added agent repeats every shared fact once more",
+                "note": "Directly stated."
+              },
+              {
+                "schema_version": 1,
+                "claim": "With 17 Gemma agents accuracy falls to 10.2%",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "with 17 Gemma agents accuracy falls to 10.2%",
+                "source_span": "with 17 Gemma agents, it stays above 91% while the default falls to 10.2%",
+                "note": "The default system falls to 10.2%."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Agents swap 8-byte fingerprints and relay only missing facts",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "agents swap 8-byte fingerprints and relay only missing facts",
+                "source_span": "agents broadcast 8-byte fingerprints of their facts and relay only what some recipient lacks",
+                "note": "Paraphrase of the mechanism."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The fix is training-free",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "A training-free fix",
+                "source_span": "It needs no training and plugs into any protocol",
+                "note": "Directly stated."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The fix lifts Qwen3.6-Plus from 20.7% to 96.6%",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "lifts Qwen3.6-Plus from 20.7% to 96.6%",
+                "source_span": "from 20.7% to 96.6% with Qwen3.6-Plus",
+                "note": "Numbers match."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Code and data are public",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Code and data are public.",
+                "source_span": "Code and data are available at https://github.com/EonHao/AgentEcho.",
+                "note": "Directly stated."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Adding agents no longer guarantees accuracy once a pipeline must surface facts that only one agent holds.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Adding agents no longer guarantees accuracy once a pipeline must surface facts that only one agent holds.",
+                "source_span": "adding agents makes them worse",
+                "note": "Consistent with the source finding."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_21fb4a34b6126443",
+          "headline": "An open-source framework keeps a model's exam questions hidden from it while it trains itself",
+          "summary": "If this holds, self-improving models get a fairer teacher. Sage Evolve, an arXiv preprint, pairs training with Sage Atlas, an evaluation bank that evolves separately from training feedback, so the model never sees its tests. Its 35B model (3B active) reaches 97.8 on RULER 128K. Open-source, with a model released.",
+          "take": "Post-training pipelines now need exams the model never sees, where one fixed public benchmark once steered every round.",
+          "take_route": "R2",
+          "source_urls": [
+            "https://huggingface.co/papers/2612.24800"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "watch",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_21fb4a34b6126443",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "An open-source framework keeps a model's exam questions hidden from it while it trains itself",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "An open-source framework keeps a model's exam questions hidden from it while it trains itself",
+                "source_span": "We present 1.0, an open-source framework built on a dual-loop architecture ... Sage Atlas, evolves independently of training feedback to prevent leakage and gaming.",
+                "note": "Open-source self-evolving framework with black-box isolated evaluation; headline is a fair paraphrase."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Sage Evolve is an arXiv preprint",
+                "verdict": "unverifiable",
+                "location": "body",
+                "summary_span": "Sage Evolve, an arXiv preprint",
+                "source_span": "",
+                "note": "Excerpt is a Hugging Face Daily Papers page and does not state arXiv or preprint status."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Sage Evolve pairs training with Sage Atlas",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "pairs training with Sage Atlas",
+                "source_span": "pairs model optimization with dynamic capability observation ... its evaluation component, Sage Atlas",
+                "note": "Matches the dual-loop architecture."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Sage Atlas is an evaluation bank that evolves separately from training feedback",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "an evaluation bank that evolves separately from training feedback",
+                "source_span": "Sage Atlas, evolves independently of training feedback",
+                "note": "Paraphrase of dynamic item banks evolving independently."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The model never sees its tests",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "so the model never sees its tests",
+                "source_span": "from white-box exposure to black-box isolation",
+                "note": "Black-box isolation to prevent leakage supports this."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Sage Evolve's 35B model has 3B active parameters",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Its 35B model (3B active)",
+                "source_span": "35B-parameter MoE model (3B active)",
+                "note": "Matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Sage-Evolve-35B reaches 97.8 on RULER 128K",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "reaches 97.8 on RULER 128K",
+                "source_span": "reaching 97.8 on RULER 128K",
+                "note": "Matches, though the figure is author-reported."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Sage Evolve is open-source",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Open-source",
+                "source_span": "an open-source framework",
+                "note": "Matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "A Sage Evolve model has been released",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "with a model released",
+                "source_span": "We’ve released Sage-Evolve-35B (35B total, 3B active)",
+                "note": "Matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Post-training pipelines now need exams the model never sees, where one fixed public benchmark once steered every round.",
+                "verdict": "unverifiable",
+                "location": "body",
+                "summary_span": "Post-training pipelines now need exams the model never sees, where one fixed public benchmark once steered every round.",
+                "source_span": "",
+                "note": "Editorial position; the historical claim that one fixed benchmark steered every round is not checkable from the excerpt."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        }
+      ],
+      "intro_lead": null,
+      "intro_body": null,
+      "synthesis": "Most of these items move agent work toward shared, continuous context: a live screen feed, a governed definitions layer, duplex voice, and evaluation that hides its own answers. Nearly all rest on vendor or preprint figures, so they sit here until someone independent reproduces them."
+    }
+  ],
+  "digest": [
+    {
+      "schema_version": 1,
+      "lead": "Google made classification nearly free.",
+      "sentence": "Gemini Decision 2 returns probabilities for hundreds of questions in 120 to 170 ms at $0.10 per million input tokens.",
+      "story_ids": [
+        "c_a27ca8c36629a3eb"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "lead": "Microsoft links malware rewrites to AI.",
+      "sentence": "Microsoft says attackers hijacked DEUTZ's update channel and revised a credential stealer seven times in under two hours.",
+      "story_ids": [
+        "c_3b3f94e1f7c14689"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "lead": "Vercel's agents now survive crashes.",
+      "sentence": "HarnessAgent v2 recovers runs from a stable id and a World backend, though v1 sessions won't carry over.",
+      "story_ids": [
+        "c_b2ee8e19226f8a45"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "lead": "OpenAI's agent now watches continuously.",
+      "sentence": "Skydive streams a Mac desktop as live video, and OpenAI reports tasks dropping from 11 minutes to about two.",
+      "story_ids": [
+        "c_f6f83b562f3b32f9"
+      ]
+    }
+  ],
+  "generated_at": "2026-12-16T21:18:44.158838Z",
+  "prompt_versions": {
+    "rank": "v0.7",
+    "summarise": "v0.24",
+    "pulse": "v0.10",
+    "digest": "v1.1"
+  },
+  "notes": "shape: green -- pulse: 1, big_picture: 2, hands_on: 5, currents: 8"
+}

@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Vector &mdash; Issue No. 101 &middot; 17 December 2026</title>
+<meta name="description" content="Google&#39;s new model scores hundreds of yes/no questions in one call, for $0 output. Issue No. 101 of AI Vector.">
+<meta name="theme-color" content="#faf9f5">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="mask-icon" href="../favicon.svg" color="#3b352d">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{
+  --paper:oklch(0.987 0.004 95);--paper-2:oklch(0.965 0.006 90);
+  /* --ink-3 is 0.55, NOT the palette's 0.56. Measured on --paper, 0.56 gives
+     4.49:1 -- a hundredth under the 4.5:1 AA floor for normal text, and the
+     dateline, caveats and footer are all normal text at 11px. 0.55 gives
+     4.68:1. Held deliberately; see the colour note in READING_EXPERIENCE.md. */
+  --ink:oklch(0.255 0.012 60);--ink-2:oklch(0.46 0.012 62);--ink-3:oklch(0.55 0.010 66);
+  --line:oklch(0.905 0.006 80);--line-2:oklch(0.845 0.008 78);
+  /* Accent: warm vermilion (~#9f3b2e), 6.45:1 on --paper. The palette rule is
+     never blue, navy or black as an accent -- every accent on this page runs
+     through this one token, so the swap is this line plus a:hover. */
+  --accent:oklch(0.49 0.135 30);
+  /* Sanctioned semantic triad, for badge surfaces we have not built yet:
+       rust  oklch(0.55 0.090 45)  -- 4.84:1 on --paper
+       amber oklch(0.54 0.085 72)  -- 4.95:1 on --paper
+       sage  oklch(0.52 0.075 156) -- 5.11:1 on --paper
+     Deliberately NOT declared as tokens: the evidence chip they were built
+     for is deleted, and dead tokens in a permanent artifact are what got us
+     here. The authoritative record lives in READING_EXPERIENCE.md. */
+  /* The text measure. One token, so the operator banner below can track the
+     column instead of restating its width. */
+  --measure:620px;
+  --serif:'Newsreader',Georgia,'Times New Roman',serif;
+  --mono:'IBM Plex Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--paper-2);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{font-family:var(--serif);color:var(--ink);font-size:18px;line-height:1.65}
+a{color:var(--accent)}a:hover{color:oklch(0.40 0.135 30)}
+.page{max-width:812px;margin:0 auto;background:var(--paper);box-shadow:0 1px 3px rgba(12,12,12,.04),0 12px 60px rgba(12,12,12,.06);padding:64px 96px 76px}
+.measure{max-width:var(--measure);margin:0 auto;width:100%}
+/* Inline code. Real summaries carry literal `backticks` (six occurrences in
+   the released archive); the `code_spans` filter turns them into this. */
+code{font-family:var(--mono);font-size:.85em;background:var(--paper-2);padding:.1em .3em;border-radius:2px}
+.kicker{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap}
+.kicker.accent{color:var(--accent)}
+.rule{height:2px;background:var(--ink);border:0;margin:0}
+.hr{height:1px;background:var(--line);border:0;margin:0}
+.tag{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.tag::before{content:'';width:14px;height:1.5px;background:var(--accent);display:inline-block}
+.src{position:relative;font-family:var(--mono);font-size:11px;color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line-2);padding-bottom:1px;white-space:nowrap}
+.src .arw{color:var(--accent)}
+/* Quiet navigation links. Same register as .src -- mono, ink-2, a hairline
+   underline from --line-2, accent on hover. Reusing that pattern rather than
+   inventing one keeps the page to a single "this is a link" signal. */
+.navlink{font-family:var(--mono);color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line-2);padding-bottom:1px;white-space:nowrap}
+.navlink:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.masthead{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+/* The lockup is the home link. No visual change: colour is inherited so the
+   wordmark stays ink and the slash keeps its accent, and there is no underline
+   and no hover shift -- a 32px masthead recolouring on hover would be loud. */
+.brand a,.brand a:hover{color:inherit;text-decoration:none}
+.brand{font-family:var(--serif);font-weight:500;font-size:32px;letter-spacing:-.02em;margin:0}
+/* The mark. Ink, never accent -- the accent is spent on the slash. An
+   inline-block on the text baseline leaves .masthead's baseline alignment
+   (and so the meta line on the right) exactly where it was. */
+.brand .mark{display:inline-block;width:22px;height:22px;margin-right:14px;vertical-align:baseline;color:var(--ink)}
+.brand .mark svg{display:block;width:100%;height:100%;fill:currentColor}
+.brand .slash{color:var(--accent)}
+.mast-meta{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);white-space:nowrap}
+.mast-meta .navlink{font-size:11.5px}
+.skim-head,.full-head{display:flex;align-items:baseline;gap:12px;margin-bottom:16px}
+.skim-head .hr,.full-head .hr{flex:1}
+.skim p{margin:0 0 13px;font-size:18px;line-height:1.55}
+.skim p:last-child{margin-bottom:0}
+.skim strong{font-weight:600}
+.skim span{color:var(--ink-2)}
+h1{margin:0;font-weight:500;font-size:35px;line-height:1.12;letter-spacing:-.015em}
+.takeaway{margin:0;font-size:18.5px;line-height:1.65;font-weight:600}
+.dek{margin:0;font-size:17.5px;line-height:1.65;color:var(--ink-2)}
+.dek em{color:var(--ink-3)}
+.story-meta{display:flex;align-items:center;gap:18px;margin-top:2px}
+.story-meta .src{margin-left:auto}
+.section-head{border-top:2px solid var(--ink);padding-top:20px}
+.section-head .row{display:flex;align-items:baseline;justify-content:space-between}
+.section-head h2{margin:0;font-weight:500;font-size:27.5px;letter-spacing:-.01em}
+.section-head .synthesis{margin:12px 0 0;font-style:italic;font-size:17px;line-height:1.55;color:var(--ink-2)}
+article h3{margin:0;font-weight:500;font-size:24px;line-height:1.2;letter-spacing:-.008em}
+article .takeaway{font-size:18px}
+article .dek{font-size:17.5px}
+.stack{display:flex;flex-direction:column;gap:12px}
+/* Stack rhythm: 12px holds headline+take together as one co-read unit; the
+   extra 6px opens the gap to 18px before the summary, so the eye sees a
+   group and then a body, not three evenly spaced paragraphs. */
+.stack>.takeaway{margin-bottom:6px}
+.gap14{display:flex;flex-direction:column;gap:14px}
+.issue{display:flex;flex-direction:column;gap:42px}
+.section{display:flex;flex-direction:column;gap:32px}
+/* Colophon: wordmark, by-line, ethos packed left on a 14px rhythm, with the
+   archive link pushed to the right edge by margin-left:auto -- the same trick
+   .story-meta .src already uses, so the page has one alignment idiom. Wraps
+   on narrow screens instead of overflowing. */
+footer.colophon{border-top:2px solid var(--ink);padding-top:16px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;row-gap:8px}
+footer.colophon .brand-sm{font-weight:500;font-size:19px}
+footer.colophon .by{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+footer.colophon .ethos{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+footer.colophon .navlink{font-size:11px}
+/* The two nav links travel as one unit so a narrow measure wraps them
+   together to the next line rather than splitting them across two. */
+footer.colophon .colo-nav{margin-left:auto;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+@media(max-width:720px){.page{padding:44px 24px 52px}h1{font-size:28.5px}article h3{font-size:21px}.story-meta{flex-wrap:wrap}.story-meta .src{margin-left:0}
+/* Tap target. The visible source link is ~13px tall, far under the 44px
+   minimum. This overlay grows the hit area without moving a pixel of the
+   meta row: vertical padding plus a negative margin would have dragged the
+   border-bottom underline ~16px away from the text it underlines. */
+.src::after{content:'';position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);height:44px}}
+/* Phone. Without this the measure fell to roughly 38 characters per line. */
+@media(max-width:480px){.page{padding:34px 16px 44px}body{font-size:17px}h1{font-size:29px}article h3{font-size:21px}
+/* The meta line gained "All issues" and can no longer be guaranteed to fit on
+   one line on a small phone. Let it wrap rather than overflow the page. */
+.mast-meta{white-space:normal}}
+</style>
+</head>
+<body>
+<main class="page">
+<div class="issue">
+
+<header class="measure">
+  <div class="masthead">
+    <div class="brand"><a href="../index.html"><span class="mark" aria-hidden="true"><svg viewBox="0 0 100 100" role="presentation"><path fill-rule="evenodd" fill="currentColor" d="M0 0L100 0L100 100L0 100ZM18.37 0L36.37 84.7L100 16.46L100 0L93.47 0L45.63 51.3L34.72 0Z"/></svg></span>AI<span class="slash">/</span>Vector</a></div>
+    <span class="mast-meta">No. 101 &middot; 17 Dec &middot; 5 min &middot; <a class="navlink" href="../index.html">All issues &rarr;</a></span>
+  </div>
+  <hr class="rule" style="margin-top:14px">
+</header>
+
+<section class="measure">
+  <div class="skim-head"><span class="kicker accent">The 30-second read</span><hr class="hr"></div>
+  <div class="skim">
+    <p><strong>Google made classification nearly free.</strong> <span>Gemini Decision 2 returns probabilities for hundreds of questions in 120 to 170 ms at $0.10 per million input tokens.</span></p>
+    <p><strong>Microsoft links malware rewrites to AI.</strong> <span>Microsoft says attackers hijacked DEUTZ&#39;s update channel and revised a credential stealer seven times in under two hours.</span></p>
+    <p><strong>Vercel&#39;s agents now survive crashes.</strong> <span>HarnessAgent v2 recovers runs from a stable id and a World backend, though v1 sessions won&#39;t carry over.</span></p>
+    <p><strong>OpenAI&#39;s agent now watches continuously.</strong> <span>Skydive streams a Mac desktop as live video, and OpenAI reports tasks dropping from 11 minutes to about two.</span></p>
+  </div>
+</section>
+
+<section class="measure gap14">
+  <div class="full-head"><span class="kicker">The full read</span><hr class="hr"></div>
+  <div class="kicker accent" style="margin-top:10px">The Pulse &middot; Story of the day</div>
+  <h1>Google&#39;s new model scores hundreds of yes/no questions in one call, for $0 output</h1>
+  <p class="takeaway">Content-moderation and routing pipelines now buy probability scores per input, where each check once cost a generated answer.</p>
+  <p class="dek">Gemini Decision 2 skips text generation and returns probability scores for hundreds of questions against one input in 120-170 ms. It handles video, audio and 256K-token documents at $0.10 per million input tokens, with no output charges. Scoring, routing and reranking work is heading away from generative calls and custom classifiers toward single-pass probability scoring.</p>
+  <div class="story-meta">
+    <a class="src" href="https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/" target="_blank" rel="noreferrer">deepmind.google <span class="arw">&rarr;</span></a>
+  </div>
+</section>
+<section class="section big_picture">
+  <div class="section-head measure">
+    <div class="row"><h2>The Big Picture</h2><span class="kicker">2 stories</span></div>
+    <p class="synthesis">Both incidents involve attackers using agentic tooling to compress work that once took teams days, and both rest on single-vendor attributions that remain unconfirmed. The firmer signal is what defenders now assume about attacker speed, not who did it.</p>
+  </div>
+  <article class="measure stack">
+    <h3>Microsoft assesses a supply-chain attack on hundreds of firms used an AI agent framework</h3>
+    <p class="takeaway">Defenders can no longer plan around human-paced attackers when scripts revise themselves at machine speed.</p>
+    <p class="dek">Microsoft Threat Intelligence says attackers hijacked the update channel of DEUTZ&#39;s engine-diagnostic software and, apparently using an agentic offensive framework, revised their credential-stealing script seven times in under two hours. Over a thousand devices were hit. Removing the payload doesn&#39;t void stolen sessions. When attackers iterate faster than your incident team meets, does your on-call security lead hold the authority to revoke sessions without a meeting?</p>
+    <div class="story-meta"><span class="tag">act</span>
+      <a class="src" href="https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/" target="_blank" rel="noreferrer">microsoft.com <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>Hackers used an AI toolkit to breach more than 80 US government sites in hours</h3>
+    <p class="takeaway">If Infrawatch is right, defenders&#39; patching windows shrink from weeks to hours.</p>
+    <p class="dek">Infrawatch, a UK firm, says Chinese-speaking hackers used an AI toolset called Artex to compromise 80-plus US government sites, including Department of Energy facilities, planting web shells and backup access. A rushed Microsoft flaw exploit drove it; a single actor did days of work in hours. When patching outpaces your team, who in your org has the authority to defer a patch, and what sign-off do they need to leave a flaw open?</p>
+    <div class="story-meta"><span class="tag">discuss</span>
+      <a class="src" href="https://www.cnn.com/2026/12/11/politics/chinese-speaking-hackers-ai-breach-80-us-government-websites" target="_blank" rel="noreferrer">cnn.com <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+</section>
+
+<section class="section hands_on">
+  <div class="section-head measure">
+    <div class="row"><h2>Hands-On</h2><span class="kicker">5 stories</span></div>
+    <p class="synthesis">All five items concern the plumbing around agents rather than the models themselves: hosting, durable state, run auditing, evaluation and data exposure. Three are releases you can install now, and the other two are guidance and a free-through-December model. None carries an independent benchmark.</p>
+  </div>
+  <article class="measure stack">
+    <h3>llama.cpp now runs as a background service and swaps in its own agent tooling</h3>
+    <p class="takeaway">Local model hosting no longer needs a hand-rolled wrapper script; llama-server now manages itself as a service.</p>
+    <p class="dek">llama.cpp v1.2.0 adds a llama-server service mode with a .sock control endpoint, so local models can run as managed background processes. It also extends the mixture-of-experts cache, reusing prefill scratch space during decode, and makes MCP (tool connections) a built-in extension, switched off by default. Test service mode against one existing wrapper script before replacing it.</p>
+    <div class="story-meta"><span class="tag">try</span>
+      <a class="src" href="https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0" target="_blank" rel="noreferrer">github.com <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>Vercel&#39;s AI SDK agents can now survive crashes and resume mid-task across processes</h3>
+    <p class="takeaway">Agent run state no longer dies with the process; a shared backend keeps sessions alive across restarts.</p>
+    <p class="dek">HarnessAgent v2 in Vercel&#39;s AI SDK adds durable execution: give the agent a stable id and pass a World backend (Vercel, local or Postgres) and runs recover from crashes. Adapters cover Claude Code and Codex. Sessions made on v1 adapters won&#39;t carry over. Already on v1? Migrate in a branch and create fresh sessions.</p>
+    <div class="story-meta"><span class="tag">try</span>
+      <a class="src" href="https://vercel.com/changelog/harnessagent-v2-durable-execution" target="_blank" rel="noreferrer">vercel.com <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>LangChain&#39;s new model reads a whole agent run at once and cites its evidence</h3>
+    <p class="takeaway">Agent run audits no longer need truncated transcripts and a chatty judge; one call returns a probability with citations.</p>
+    <p class="dek">Raven 1, LangChain&#39;s trajectory model, takes an entire agent run (messages, tool calls, results) in a 5M-token context and answers yes/no or score questions with probabilities. Evidence spans point to the messages behind each answer. It is free on Vercel AI Gateway through 31 December 2026. Point it at one refund-promise audit before the free window closes.</p>
+    <div class="story-meta"><span class="tag">try</span>
+      <a class="src" href="https://vercel.com/changelog/raven-1-now-available-on-ai-gateway-for-free" target="_blank" rel="noreferrer">vercel.com <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>Harbor, built by the Terminal-Bench team, is becoming the shared way to test AI agents</h3>
+    <p class="takeaway">Agent evals no longer need bespoke in-house harnesses; university labs and frontier labs now share one framework.</p>
+    <p class="dek">Harbor, from the Terminal-Bench team&#39;s company Manifest, runs agents in isolated sandboxes, scores them with a verifier, and lets hundreds of trials run in parallel. Alex Shaw says it handles 500 trillion tokens a week. In one test, an agent asked to cheat solved the task honestly, then pretended to cheat. Pick one internal task and rebuild it as a Harbor task with a verifier.</p>
+    <div class="story-meta"><span class="tag">try</span>
+      <a class="src" href="https://latent.space/p/harbor/" target="_blank" rel="noreferrer">latent.space <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>A six-stage runbook stops MCP servers handing AI agents whole customer records</h3>
+    <p class="takeaway">Agent tool design now treats every returned field as permanent, where responses were once assumed to be ephemeral.</p>
+    <p class="dek">An InfoQ runbook argues MCP privacy failures are design defaults, not bugs: a tool asked for order status returns the full customer record, and it lingers in context, history and logs. Its fix is purpose-scoped tools with declared output schemas, plus canary-PII tests in CI. A reference implementation is public. Convert one entity-shaped tool to a scoped schema this week.</p>
+    <div class="story-meta"><span class="tag">try</span>
+      <a class="src" href="https://www.infoq.com/articles/privacy-aware-mcp-servers-runbook/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=AI%2C+ML+%26+Data+Engineering" target="_blank" rel="noreferrer">infoq.com <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+</section>
+
+<section class="section currents">
+  <div class="section-head measure">
+    <div class="row"><h2>Currents</h2><span class="kicker">8 items</span></div>
+    <p class="synthesis">Most of these items move agent work toward shared, continuous context: a live screen feed, a governed definitions layer, duplex voice, and evaluation that hides its own answers. Nearly all rest on vendor or preprint figures, so they sit here until someone independent reproduces them.</p>
+  </div>
+  <article class="measure stack">
+    <h3>OpenAI says its new Mac mode lets its agent watch the screen live, 17x faster</h3>
+    <p class="takeaway">Desktop agents now see the screen as live video, where each action once waited on a fresh screenshot.</p>
+    <p class="dek">If this holds, computer use shifts from screenshot-and-wait to continuous watching. OpenAI&#39;s Skydive streams the desktop as live video and takes voice as audio, running on its Terra model. OpenAI reports 17x to 26x faster response, and on OSWorld 2.1 it measured 11 minutes per task falling to about 2 at similar accuracy. Mac only, for ChatGPT Pro and Business Premium.</p>
+    <div class="story-meta"><span class="tag">watch</span>
+      <a class="src" href="https://latent.space/p/ainews-template-substack-style-6ccd999f58f86e89/" target="_blank" rel="noreferrer">latent.space <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>Databricks wants one shared, governed business-definitions layer for every AI agent in the enterprise</h3>
+    <p class="takeaway">Metric definitions now get governed once in the catalog, where each agent kept its own private copy.</p>
+    <p class="dek">If this holds, &#34;active customer&#34; stops meaning something different to each agent. Databricks&#39; Unity Ontology sits inside Unity Catalog, inherits existing access permissions, and lets agents such as Claude and ChatGPT read and correct shared definitions over MCP. Its 91% versus 45% and 58% accuracy figure comes from a Turing-built benchmark.</p>
+    <div class="story-meta"><span class="tag">watch</span>
+      <a class="src" href="https://www.databricks.com/blog/introducing-unity-ontology-open-governed-context-layer-enterprise-ai" target="_blank" rel="noreferrer">databricks.com <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>Google&#39;s new voice model listens and talks at once, so you can interrupt it mid-sentence</h3>
+    <p class="takeaway">Voice agent builds can now drop turn-taking pauses; a model hears &#34;mm-hmm&#34; without halting its own speech.</p>
+    <p class="dek">If this holds, voice agents stop waiting their turn. Google DeepMind&#39;s Gemini Live Duplex 1 handles audio, live video and its own speech as one stream, and debuts first on the Artificial Analysis speech index. Both new models are in Google AI Studio, and cached input tokens are discounted 95%.</p>
+    <div class="story-meta"><span class="tag">watch</span>
+      <a class="src" href="https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/" target="_blank" rel="noreferrer">deepmind.google <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>Nvidia&#39;s Vera Rubin chips post the fastest times yet for training agentic AI with reinforcement learning</h3>
+    <p class="takeaway">Reinforcement-learning budgets now hinge on rollout latency per GPU, where raw trainer throughput once set the sizing.</p>
+    <p class="dek">If this holds, rollout speed becomes the lever in reinforcement learning training. Nvidia&#39;s blog reports its Vera Rubin systems running TensorRT LLM finished a 397-billion-parameter benchmark in 28.47 minutes on 56 GPUs, beating its own GB300 and GB200 submissions. Recipes for 56, 64 and 1,024 GPUs are published in the MLPerf entries.</p>
+    <div class="story-meta"><span class="tag">watch</span>
+      <a class="src" href="https://developer.nvidia.com/blog/nvidia-tensorrt-llm-delivers-fastest-mlperf-v6-1-rl-training-on-nvidia-vera-rubin/" target="_blank" rel="noreferrer">developer.nvidia.com <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>Databricks ships a control panel showing which business knowledge its agents actually cite</h3>
+    <p class="takeaway">Agent answer quality now gets measured by which business definitions get cited, where teams once guessed at context gaps.</p>
+    <p class="dek">Databricks has made Ontology Manager generally available, a control plane for the business context its agents rely on. Health metrics count conversations that retrieved and cited each domain&#39;s content, and Insights recommends fixes. Domain stewardship can be delegated to Finance or Marketing, and permissions carry through from Unity Catalog. A lightweight version is in the open-source release.</p>
+    <div class="story-meta"><span class="tag">watch</span>
+      <a class="src" href="https://www.databricks.com/blog/introducing-ontology-manager-control-plane-your-enterprise-ontology" target="_blank" rel="noreferrer">databricks.com <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>Eugene Yan: a single aggregated eval score hides grader errors that now dominate remaining failures</h3>
+    <p class="takeaway">Model-selection scorecards now need grader-error audits, where a single headline pass rate once settled the ranking.</p>
+    <p class="dek">Early signal that leaderboard scores are losing meaning. In a NeurIPS workshop keynote, Eugene Yan argues that at 70 to 80% scores, most remaining failures may be grader errors. On Terminal-Bench 4, one team spelled out requirements and the same model rose from 63% to 89%. His slides are published.</p>
+    <div class="story-meta"><span class="tag">read</span>
+      <a class="src" href="https://eugeneyan.com/speaking/neurips-2026" target="_blank" rel="noreferrer">eugeneyan.com <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>Adding more AI agents makes teams worse when only one agent holds the key fact</h3>
+    <p class="takeaway">Adding agents no longer guarantees accuracy once a pipeline must surface facts that only one agent holds.</p>
+    <p class="dek">If this holds, groups of language-model agents can drown out the one fact that matters: each added agent repeats shared facts, so with 17 Gemma agents accuracy falls to 10.2%. A training-free fix, where agents swap 8-byte fingerprints and relay only missing facts, lifts Qwen3.6-Plus from 20.7% to 96.6%. Code and data are public.</p>
+    <div class="story-meta"><span class="tag">watch</span>
+      <a class="src" href="https://huggingface.co/papers/2612.24280" target="_blank" rel="noreferrer">huggingface.co <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>An open-source framework keeps a model&#39;s exam questions hidden from it while it trains itself</h3>
+    <p class="takeaway">Post-training pipelines now need exams the model never sees, where one fixed public benchmark once steered every round.</p>
+    <p class="dek">If this holds, self-improving models get a fairer teacher. Sage Evolve, an arXiv preprint, pairs training with Sage Atlas, an evaluation bank that evolves separately from training feedback, so the model never sees its tests. Its 35B model (3B active) reaches 97.8 on RULER 128K. Open-source, with a model released.</p>
+    <div class="story-meta"><span class="tag">watch</span>
+      <a class="src" href="https://huggingface.co/papers/2612.24800" target="_blank" rel="noreferrer">huggingface.co <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+</section>
+
+<footer class="colophon measure">
+  <span class="brand-sm">AI<span class="slash" style="color:var(--accent)">/</span>Vector</span><span class="by"><a class="navlink" href="https://armanabrahamyan.com">Arman Abrahamyan</a></span>
+  <span class="ethos">Curated, not aggregated. AI-drafted, human-accountable.</span>
+  <span class="colo-nav"><a class="navlink" href="../how-its-made.html">how it's made &rarr;</a><a class="navlink" href="../index.html">all issues &rarr;</a></span>
+</footer>
+
+</div>
+</main>
+<script data-goatcounter="https://aivector.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
