@@ -1,0 +1,86 @@
+{
+  "schema_version": 4,
+  "generated_at": "2026-12-20T21:24:17.538505Z",
+  "computed_verdict": "amber",
+  "one_line": "Solid issue; one duplicated Group-IB story, minor close and routing issues.",
+  "findings": [
+    {
+      "schema_version": 2,
+      "finding_id": "f001",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_f41b3f32e5d08cc7",
+        "section": "big_picture",
+        "digest_index": null,
+        "field": "summary"
+      },
+      "criterion": "closing_shape",
+      "severity": "minor",
+      "quote": "If an agent never tires, does your security team's response time still fit?",
+      "fix_kind": "text_edit",
+      "instruction": "Replace the rhetorical question, whose answer is obvious, with a question anchored to a specific role or decision, such as who owns after-hours escalation when an intrusion runs for days.",
+      "echo_of": null
+    },
+    {
+      "schema_version": 2,
+      "finding_id": "f002",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_f41b3f32e5d08cc7",
+        "section": "big_picture",
+        "digest_index": null,
+        "field": "headline"
+      },
+      "criterion": "drift",
+      "severity": "major",
+      "quote": "An AI agent spent 54 hours inside a South American lender's systems",
+      "fix_kind": "structural",
+      "instruction": "This story and c_7d8b4b0b7d79a261 cover the same Group-IB incident. Merge them into one story, or differentiate the angles clearly, and free the slot.",
+      "echo_of": null
+    },
+    {
+      "schema_version": 2,
+      "finding_id": "f003",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_e21c45f00ac527b5",
+        "section": "currents",
+        "digest_index": null,
+        "field": "summary"
+      },
+      "criterion": "section_routing",
+      "severity": "minor",
+      "quote": "OpenAI's GPT-Live-1.2 adds video to full-duplex audio",
+      "fix_kind": "structural",
+      "instruction": "This duplicates the Pulse story on GPT-Live-1.2. Reframe the story around the Google and Thinking Machines competitors, or drop it.",
+      "echo_of": null
+    },
+    {
+      "schema_version": 2,
+      "finding_id": "f004",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_5abe274ba61f18b1",
+        "section": "pulse",
+        "digest_index": null,
+        "field": "summary"
+      },
+      "criterion": "closing_shape",
+      "severity": "minor",
+      "quote": "Prototype one guided-support flow, such as router setup, before committing to a build.",
+      "fix_kind": "text_edit",
+      "instruction": "The Pulse body should end on the day's direction in plain editorial prose, not on a prescription. Replace the sentence with one that states the direction.",
+      "echo_of": null
+    }
+  ],
+  "dropped_findings": [],
+  "prompt_version": "v1.3.0",
+  "thresholds_version": "v1.0-2026-08-02",
+  "llm_model": "claude-sonnet-5-5",
+  "issue_sha256": "bfc8dfa3880a3c9a9b584962780f042216bbfee51aa48abddc35712ee5e49fc7",
+  "note": "verdict rule: major >= 1 (A reader would notice this. Ratifiable with notes, and worth a look before it ships.)"
+}
