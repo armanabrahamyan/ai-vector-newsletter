@@ -1,0 +1,50 @@
+{
+  "schema_version": 4,
+  "generated_at": "2026-12-21T21:23:01.627758Z",
+  "computed_verdict": "amber",
+  "one_line": "Mostly clean; three unsupported claims need fixing, plus a minor digest lead.",
+  "findings": [
+    {
+      "schema_version": 2,
+      "finding_id": "f003",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_2efd950bb3a0b983",
+        "section": "currents",
+        "digest_index": null,
+        "field": "take"
+      },
+      "criterion": "factual_grounding",
+      "severity": "major",
+      "quote": "where grants once came only from government agencies and charities",
+      "fix_kind": "text_edit",
+      "instruction": "Drop the claim that grants once came only from government and charities, since the source does not say so. Restate the take on what Anthropic is now offering, e.g. corporate-funded testing of model-generated hypotheses.",
+      "echo_of": null
+    },
+    {
+      "schema_version": 2,
+      "finding_id": "f004",
+      "target": {
+        "schema_version": 3,
+        "kind": "digest",
+        "story_id": null,
+        "section": null,
+        "digest_index": 2,
+        "field": "digest_lead"
+      },
+      "criterion": "digest_shape",
+      "severity": "minor",
+      "quote": "Hugging Face's tokenizers upgrade is fast.",
+      "fix_kind": "text_edit",
+      "instruction": "Rewrite the lead so it names what happened, e.g. 'Tokenizers 1.0 ships, 50x faster'. Keep it to 3-6 words.",
+      "echo_of": null
+    }
+  ],
+  "dropped_findings": [],
+  "prompt_version": "v1.3.0",
+  "thresholds_version": "v1.0-2026-08-02",
+  "llm_model": "claude-sonnet-5-5",
+  "issue_sha256": "421420b3ef5df1927e229641c57dff8309768f8bcd9d0ce787e53d3accc16dd9",
+  "note": "verdict rule: major >= 1 (A reader would notice this. Ratifiable with notes, and worth a look before it ships.) | 2 finding(s) dropped: malformed shape"
+}
