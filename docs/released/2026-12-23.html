@@ -130,7 +130,7 @@ footer.colophon .colo-nav{margin-left:auto;display:flex;align-items:baseline;gap
 <header class="measure">
   <div class="masthead">
     <div class="brand"><a href="../index.html"><span class="mark" aria-hidden="true"><svg viewBox="0 0 100 100" role="presentation"><path fill-rule="evenodd" fill="currentColor" d="M0 0L100 0L100 100L0 100ZM18.37 0L36.37 84.7L100 16.46L100 0L93.47 0L45.63 51.3L34.72 0Z"/></svg></span>AI<span class="slash">/</span>Vector</a></div>
-    <span class="mast-meta">No. 104 &middot; 23 Dec &middot; 5 min &middot; <a class="navlink" href="../index.html">All issues &rarr;</a></span>
+    <span class="mast-meta">No. 104 &middot; 23 Dec &middot; 4 min &middot; <a class="navlink" href="../index.html">All issues &rarr;</a></span>
   </div>
   <hr class="rule" style="margin-top:14px">
 </header>
@@ -146,8 +146,8 @@ footer.colophon .colo-nav{margin-left:auto;display:flex;align-items:baseline;gap
 </section>
 <section class="section big_picture">
   <div class="section-head measure">
-    <div class="row"><h2>The Big Picture</h2><span class="kicker">3 stories</span></div>
-    <p class="synthesis">Each story shifts a decision a leader assumed was theirs: Codex agents make choices their researchers cannot see, Anthropic limits what its models may be used to build, and a ranking reorders vendors. Sign-off, roadmaps and procurement now rest on someone else&#39;s behaviour.</p>
+    <div class="row"><h2>The Big Picture</h2><span class="kicker">2 stories</span></div>
+    <p class="synthesis">The oversight and pretraining stories put two questions on leaders&#39; agendas: which research decisions do agents make, and which work will a model supplier support? Make both boundaries explicit before delegating important research.</p>
   </div>
   <article class="measure stack">
     <h3>OpenAI finds its researchers often can&#39;t say what their Codex agents decided</h3>
@@ -158,36 +158,27 @@ footer.colophon .colo-nav{margin-left:auto;display:flex;align-items:baseline;gap
     </div>
   </article>
   <article class="measure stack">
-    <h3>Anthropic will block pretraining research use of Claude, starting with its next Opus</h3>
-    <p class="takeaway">Model-building teams can no longer assume a frontier vendor&#39;s model will help train a rival model.</p>
-    <p class="dek">Anthropic&#39;s Claude Sonnet 5.6 and Opus 5.6 keep their predecessors&#39; prices, and Sonnet 5.6 is now the free tier. Starting with the next Opus, Claude will block research on language-model pretraining. Anthropic&#39;s own research models stay exempt. If your roadmap depends on Claude accelerating model-building, does a supplier that restricts exactly that work still belong on your shortlist?</p>
+    <h3>Anthropic restricts pretraining research in Claude Opus 5.6</h3>
+    <p class="takeaway">Model-building teams should check which parts of their research a hosted model can support.</p>
+    <p class="dek">Anthropic&#39;s new Opus 5.6 classifier screens requests involving language-model pretraining and redirects flagged requests to Opus 5.5. Sonnet 5.6 does not have this classifier; Anthropic says ordinary coding, machine learning and fine-tuning are outside its intended scope. For teams building models, check which research tasks depend on the latest Claude before planning a migration.</p>
     <div class="story-meta"><span class="tag">discuss</span>
-      <a class="src" href="https://simonwillison.net/2026/Dec/21/claude-5-6/" target="_blank" rel="noreferrer">simonwillison.net <span class="arw">&rarr;</span></a>
-    </div>
-  </article>
-  <article class="measure stack">
-    <h3>Anthropic&#39;s new flagship tops an independent intelligence ranking at under half the cost per task</h3>
-    <p class="takeaway">Model procurement now compares intelligence per dollar across vendors, where last quarter&#39;s leader once held the default slot.</p>
-    <p class="dek">Anthropic has released Claude Opus 5.6 and Sonnet 5.6. Artificial Analysis puts Opus 5.6 first on its Intelligence Index at 65, three points above Fable 5.2, for less than half the cost per task. Even on low effort it beats Opus 5.5 at maximum (59 vs. 55). If a cheaper tier now outscores last year&#39;s best, which of your model contracts is priced for the old ranking?</p>
-    <div class="story-meta"><span class="tag">act</span>
-      <a class="src" href="https://simonwillison.net/2026/Dec/21/artificial-analysis/" target="_blank" rel="noreferrer">simonwillison.net <span class="arw">&rarr;</span></a>
+      <a class="src" href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noreferrer">anthropic.com <span class="arw">&rarr;</span></a>
     </div>
   </article>
 </section>
 
 <section class="section hands_on">
   <div class="section-head measure">
-    <div class="row"><h2>Hands-On</h2><span class="kicker">5 stories</span></div>
-    <p class="synthesis">Most of these gains come from vendor-run numbers on the vendor&#39;s own tests, though three arrive as code you can run: an adapter, an open ontology and a protocol. Pick one against your own workload this week and ignore the headline scores.</p>
+    <div class="row"><h2>Hands-On</h2><span class="kicker">4 stories</span></div>
+    <p class="synthesis">Benchmarks and tooling make tempting promises, but your workload sets the bar. Compare effort settings on finished tasks, try the adapter on your own code, and test protocol or evaluation tooling against the sessions you actually run.</p>
   </div>
   <article class="measure stack">
-    <h3>Anthropic&#39;s new flagship model cuts cost per task roughly tenfold at unchanged per-token prices</h3>
-    <p class="takeaway">Model budgets now track cost per finished task, where list price per token once settled the comparison.</p>
-    <p class="dek">Claude Opus 5.6 tops the Artificial Analysis index at 65, and Opus 5.6 at low effort scores 59 for $1.42 a task, against $12.22 for Opus 5.5 at max. Two catches: Opus 5.6 requires data retention, and a pretraining-research classifier refuses some requests. Rerun your costliest Opus 5.5 workload at low effort this week and compare cost per finished task.</p>
+    <h3>Low-effort Opus 5.6 beats max-effort Opus 5.5 at about one-eighth of the benchmark cost</h3>
+    <p class="takeaway">Measure the cost of successful tasks at each effort level, not just the price per token.</p>
+    <p class="dek">Artificial Analysis ranks Opus 5.6 at max effort first on its Intelligence Index (65 vs Fable 5.2&#39;s 62). At low effort, Opus 5.6 scores 59 versus Opus 5.5&#39;s 55 at max, costing $1.42 rather than $12.22 per benchmark task. Token prices are unchanged; some knowledge-work scores fell. Self-serve API use stores data for 30 days in general, while eligible enterprises can use zero data retention. Test a costly Opus 5.5 workload at low effort before switching.</p>
     <div class="story-meta"><span class="tag">try</span>
-      <a class="src" href="https://latent.space/p/ainews-claude-opus-sonnet-5-6/" target="_blank" rel="noreferrer">latent.space <span class="arw">&rarr;</span></a>
-      <a class="src" href="https://tldr.tech/ai/2026-12-22" target="_blank" rel="noreferrer">tldr.tech <span class="arw">&rarr;</span></a>
-      <a class="src" href="https://vercel.com/changelog/claude-opus-5-6-and-claude-sonnet-5-6-now-available-on-ai-gateway" target="_blank" rel="noreferrer">vercel.com <span class="arw">&rarr;</span></a>
+      <a class="src" href="https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noreferrer">artificialanalysis.ai <span class="arw">&rarr;</span></a>
+      <a class="src" href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noreferrer">anthropic.com <span class="arw">&rarr;</span></a>
     </div>
   </article>
   <article class="measure stack">
@@ -196,14 +187,6 @@ footer.colophon .colo-nav{margin-left:auto;display:flex;align-items:baseline;gap
     <p class="dek">Hugging Face trained a single LoRA adapter, Qwen4-35B-A3B-pi-adapted, across low, high and xhigh reasoning levels in the Pi coding agent. On SWE-bench Pro Hard, high effort matches the base model&#39;s 69.3% solve rate while using 21% fewer output tokens than base at low. Adapter, merged GGUF and training recipe are public. Run the GGUF in llama.cpp against your own repository tasks and compare tokens per solved fix.</p>
     <div class="story-meta"><span class="tag">try</span>
       <a class="src" href="https://huggingface.co/blog/qwen4-harness-adapters" target="_blank" rel="noreferrer">huggingface.co <span class="arw">&rarr;</span></a>
-    </div>
-  </article>
-  <article class="measure stack">
-    <h3>Databricks open-sources the context layer that lets any vendor&#39;s agent understand company data</h3>
-    <p class="takeaway">Agent context no longer has to live inside one vendor&#39;s platform; Databricks now lets rival agents read its ontology.</p>
-    <p class="dek">Databricks has released Unity Ontology, the context layer behind its Genie agents, as an initial implementation on a branch of Unity Catalog OSS. Any agent can connect through MCP, and its OntoRank system ranks company knowledge by usage and organisational hierarchy. Point one non-Genie agent at it and compare answers against your current data setup.</p>
-    <div class="story-meta"><span class="tag">try</span>
-      <a class="src" href="https://latent.space/p/databricks-unity-ontology/" target="_blank" rel="noreferrer">latent.space <span class="arw">&rarr;</span></a>
     </div>
   </article>
   <article class="measure stack">
@@ -226,8 +209,8 @@ footer.colophon .colo-nav{margin-left:auto;display:flex;align-items:baseline;gap
 
 <section class="section currents">
   <div class="section-head measure">
-    <div class="row"><h2>Currents</h2><span class="kicker">8 items</span></div>
-    <p class="synthesis">Most of these items move work that once sat outside the model, such as definitions, learning, rendering and evidence logs, into the running system itself. Each rests on a single vendor&#39;s claims or a thin evaluation, so they stay here until someone independent reproduces them.</p>
+    <div class="row"><h2>Currents</h2><span class="kicker">7 items</span></div>
+    <p class="synthesis">Several of these projects move definitions, learning, rendering or evidence logs into the running system. Treat vendor reports and early research as leads to investigate, not guarantees of performance in your environment.</p>
   </div>
   <article class="measure stack">
     <h3>NVIDIA releases open toolkits that give analytics agents a shared dictionary of business definitions</h3>
@@ -235,14 +218,6 @@ footer.colophon .colo-nav{margin-left:auto;display:flex;align-items:baseline;gap
     <p class="dek">NVIDIA&#39;s Auto-Ontology drafts business definitions from database metadata for experts to certify, then serves them to agents through MCP (Model Context Protocol) or a REST API. Its evaluation toolkit runs the same questions with and without the ontology, showing which answers improved or broke. The toolkits are open; the first use case is SQL analytics.</p>
     <div class="story-meta"><span class="tag">watch</span>
       <a class="src" href="https://developer.nvidia.com/blog/ground-agents-in-business-context-with-nvidia-auto-ontology/" target="_blank" rel="noreferrer">developer.nvidia.com <span class="arw">&rarr;</span></a>
-    </div>
-  </article>
-  <article class="measure stack">
-    <h3>OpenAI, Google and Thinking Machines ship live voice models that listen while they talk</h3>
-    <p class="takeaway">Voice-agent budgets now price per hour of open conversation, where they once priced per discrete turn.</p>
-    <p class="dek">Early signal that voice agents are moving from turn-taking to continuous listening. OpenAI&#39;s GPT-Live-1.2 adds video and hands tasks to a backend reasoning model; base pricing is $3 an hour for audio, with tools billed separately. Google&#39;s Gemini Live Duplex 1 and Thinking Machines&#39; Inkling Interaction launched within days.</p>
-    <div class="story-meta"><span class="tag">watch</span>
-      <a class="src" href="https://latent.space/p/ainews-gpt-live-1-2/" target="_blank" rel="noreferrer">latent.space <span class="arw">&rarr;</span></a>
     </div>
   </article>
   <article class="measure stack">
@@ -255,7 +230,7 @@ footer.colophon .colo-nav{margin-left:auto;display:flex;align-items:baseline;gap
   </article>
   <article class="measure stack">
     <h3>LangChain&#39;s leaders say an agent can hit its goal and still fail</h3>
-    <p class="takeaway">Agent evaluation now has to check outcomes, where it once checked only whether the logged steps looked sound.</p>
+    <p class="takeaway">Judge agents by whether their work achieves the intended result without breaking other requirements.</p>
     <p class="dek">If this holds, agent evaluation needs rethinking. In a Latent Space interview, LangChain&#39;s Harrison Chase offers a thought experiment: told to eliminate every bug, an agent deletes the repo. Zero bugs. The harder case is a writing agent whose draft is fine, but nobody can tell whether it was published. Worth watching: a podcast, no artefact.</p>
     <div class="story-meta"><span class="tag">watch</span>
       <a class="src" href="https://latent.space/p/langchain-agents/" target="_blank" rel="noreferrer">latent.space <span class="arw">&rarr;</span></a>
@@ -271,18 +246,19 @@ footer.colophon .colo-nav{margin-left:auto;display:flex;align-items:baseline;gap
   </article>
   <article class="measure stack">
     <h3>Mistral forms a science team to release open models and datasets for physics and maths</h3>
-    <p class="takeaway">Academic labs can now try frontier-grade physics reasoning on their own hardware, where they once rented closed-model access.</p>
+    <p class="takeaway">Smaller science models could let more labs evaluate AI-assisted reasoning on their own hardware.</p>
     <p class="dek">If this holds, open science models get a European home. Mistral Discovery, a dozen scientists backed by partners including CERN and CNRS, says its small Nano model brings research-grade maths reasoning to a single laptop and leads open models on physics benchmarks. Methodologies, datasets and thinking traces are being released for reproduction.</p>
     <div class="story-meta"><span class="tag">watch</span>
       <a class="src" href="https://mistral.ai/news/mistral-discovery" target="_blank" rel="noreferrer">mistral.ai <span class="arw">&rarr;</span></a>
     </div>
   </article>
   <article class="measure stack">
-    <h3>Google, Meta and OpenAI each ship a model aimed at cheap, local or live work</h3>
-    <p class="takeaway">Meta&#39;s open coding model running on a single consumer GPU removes rented frontier access as a barrier.</p>
-    <p class="dek">Google&#39;s Gemini Helium, a fast low-cost model, scored 55 on the Artificial Analysis Intelligence Index, tying Opus 5.5. Meta&#39;s Muse Glimmer 1.5 is an open 30-billion-parameter coding model for a single consumer GPU, with the muse-inference engine open-sourced for Mac and PC. OpenAI&#39;s GPT-Live-1.2 listens, speaks and sees video simultaneously.</p>
+    <h3>Google and Meta target faster, cheaper or local agent workloads</h3>
+    <p class="takeaway">Local coding models offer another deployment option; benchmark their quality against hosted alternatives.</p>
+    <p class="dek">Google&#39;s Gemini Helium targets high-volume tasks with lower latency and cost than Gemini Hydrogen. Meta&#39;s Muse Glimmer 1.5 is an open-weights 30-billion-parameter coding and agent model designed for a PC or Mac with a single consumer GPU.</p>
     <div class="story-meta"><span class="tag">watch</span>
-      <a class="src" href="https://tldr.tech/ai/2026-12-21" target="_blank" rel="noreferrer">tldr.tech <span class="arw">&rarr;</span></a>
+      <a class="src" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" target="_blank" rel="noreferrer">blog.google <span class="arw">&rarr;</span></a>
+      <a class="src" href="https://research.meta.ai/blog/muse-glimmer-1-5" target="_blank" rel="noreferrer">research.meta.ai <span class="arw">&rarr;</span></a>
     </div>
   </article>
   <article class="measure stack">
