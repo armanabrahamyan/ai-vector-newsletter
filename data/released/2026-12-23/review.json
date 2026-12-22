@@ -1,0 +1,104 @@
+{
+  "schema_version": 4,
+  "generated_at": "2026-12-22T21:21:06.523980Z",
+  "computed_verdict": "amber",
+  "one_line": "Clean sourcing; Opus 5.6 is covered three times and one headline overstates the cost cut.",
+  "findings": [
+    {
+      "schema_version": 2,
+      "finding_id": "f001",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_670dabd362ee5aff",
+        "section": "hands_on",
+        "digest_index": null,
+        "field": "headline"
+      },
+      "criterion": "factual_grounding",
+      "severity": "minor",
+      "quote": "cuts cost per task roughly tenfold at unchanged per-token prices",
+      "fix_kind": "text_edit",
+      "instruction": "Align the headline with the summary: $1.42 vs $12.22 is about 8.6x, and it compares low-effort Opus 5.6 with max-effort Opus 5.5. Replace 'roughly tenfold' with 'about 8x' and state the low-effort comparison.",
+      "echo_of": null
+    },
+    {
+      "schema_version": 2,
+      "finding_id": "f002",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_c97e8852305be39a",
+        "section": "big_picture",
+        "digest_index": null,
+        "field": "summary"
+      },
+      "criterion": "voice_adherence",
+      "severity": "minor",
+      "quote": "Anthropic's Claude Sonnet 5.6 and Opus 5.6 keep their predecessors' prices, and Sonnet 5.6 is now the free tier.",
+      "fix_kind": "text_edit",
+      "instruction": "Delete this price and free-tier sentence. It is off-topic for the pretraining-research block and repeats the other Opus 5.6 stories. Lead with Anthropic and the block.",
+      "echo_of": null
+    },
+    {
+      "schema_version": 2,
+      "finding_id": "f003",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_db1337c2c85cc239",
+        "section": "big_picture",
+        "digest_index": null,
+        "field": "summary"
+      },
+      "criterion": "drift",
+      "severity": "minor",
+      "quote": "Anthropic has released Claude Opus 5.6 and Sonnet 5.6.",
+      "fix_kind": "text_edit",
+      "instruction": "The Opus 5.6 release is covered three times in this issue (two Big Picture stories and one Hands-On). Cut this release announcement and keep only the ranking angle, or reference the earlier coverage.",
+      "echo_of": null
+    },
+    {
+      "schema_version": 2,
+      "finding_id": "f004",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_d4449c828b88b41d",
+        "section": "currents",
+        "digest_index": null,
+        "field": "take"
+      },
+      "criterion": "take_shape",
+      "severity": "minor",
+      "quote": "Meta's open coding model running on a single consumer GPU removes rented frontier access as a barrier.",
+      "fix_kind": "text_edit",
+      "instruction": "The take overclaims: the body gives no evidence that the Meta model matches frontier quality. Reword it to cover the three-model pattern, or soften it to what the source states.",
+      "echo_of": null
+    },
+    {
+      "schema_version": 2,
+      "finding_id": "f005",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_d4449c828b88b41d",
+        "section": "currents",
+        "digest_index": null,
+        "field": "summary"
+      },
+      "criterion": "drift",
+      "severity": "minor",
+      "quote": "OpenAI's GPT-Live-1.2 listens, speaks and sees video simultaneously.",
+      "fix_kind": "text_edit",
+      "instruction": "The GPT-Live-1.2 voice model already has its own Currents story, so drop this sentence or fold it into that story.",
+      "echo_of": null
+    }
+  ],
+  "dropped_findings": [],
+  "prompt_version": "v1.3.0",
+  "thresholds_version": "v1.0-2026-08-02",
+  "llm_model": "claude-sonnet-5-5",
+  "issue_sha256": "e2e2fc32509756a80afec3525110d08c78fcce1e21373a1baca35fca4debc373",
+  "note": "verdict rule: minor >= 1 (Real improvements exist. Amber is \"read the notes\", not \"hold\" -- it surfaces them without implying the issue is broken.)"
+}
