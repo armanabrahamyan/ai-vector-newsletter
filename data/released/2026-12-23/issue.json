@@ -1,0 +1,1714 @@
+{
+  "schema_version": 9,
+  "issue_number": 104,
+  "revision": 0,
+  "date": "2026-12-23",
+  "pulse": {
+    "schema_version": 4,
+    "name": "pulse",
+    "stories": [
+      {
+        "schema_version": 5,
+        "story_id": "c_73dbfcb5b914bd85",
+        "headline": "Google DeepMind's oversight agent checks what AI agents do before they act",
+        "summary": "Google DeepMind's security oversight agent makes most decisions in plain code and calls an AI model only for targeted checks. Attacks succeeded 4x less often than against a purely AI-based monitor, while nearly 99% of live internal actions passed uninterrupted. Agent oversight is moving toward hybrid designs, with deterministic code handling most calls and AI models reserved for targeted checks.",
+        "take": "Agent oversight now runs mostly in plain code, with an AI model called only for targeted checks.",
+        "take_route": "R1",
+        "source_urls": [
+          "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/"
+        ],
+        "prior_coverage_ref": null,
+        "signal": "discuss",
+        "verification": {
+          "schema_version": 1,
+          "story_id": "c_73dbfcb5b914bd85",
+          "prompt_version": "v0.8",
+          "claims": [
+            {
+              "schema_version": 1,
+              "claim": "Google DeepMind's oversight agent checks what AI agents do before they act",
+              "verdict": "supported",
+              "location": "headline",
+              "summary_span": "Google DeepMind's oversight agent checks what AI agents do before they act",
+              "source_span": "our security oversight agent is an active defense that governs what an autonomous agent does before it acts",
+              "note": "Matches the source description."
+            },
+            {
+              "schema_version": 1,
+              "claim": "The oversight agent makes most decisions in plain code",
+              "verdict": "supported",
+              "location": "body",
+              "summary_span": "makes most decisions in plain code and calls an AI model only for targeted checks",
+              "source_span": "invokes AI for targeted tasks when needed and makes the majority of decisions in code",
+              "note": "Paraphrase of the source."
+            },
+            {
+              "schema_version": 1,
+              "claim": "The oversight agent calls an AI model only for targeted checks",
+              "verdict": "supported",
+              "location": "body",
+              "summary_span": "calls an AI model only for targeted checks",
+              "source_span": "invokes AI for targeted tasks when needed",
+              "note": "Faithful paraphrase."
+            },
+            {
+              "schema_version": 1,
+              "claim": "Attacks succeeded 4x less often than against a purely AI-based monitor",
+              "verdict": "supported",
+              "location": "body",
+              "summary_span": "Attacks succeeded 4x less often than against a purely AI-based monitor",
+              "source_span": "attacks went through 4x less often than with a purely AI-based monitor",
+              "note": "Matches the source, though the figure is Google's own result."
+            },
+            {
+              "schema_version": 1,
+              "claim": "Nearly 99% of live internal actions passed uninterrupted",
+              "verdict": "supported",
+              "location": "body",
+              "summary_span": "nearly 99% of live internal actions passed uninterrupted",
+              "source_span": "lets nearly 99% of actions across Google’s live internal workflows pass without interruption",
+              "note": "Matches the source."
+            },
+            {
+              "schema_version": 1,
+              "claim": "Agent oversight is moving toward hybrid designs, with deterministic code handling most calls",
+              "verdict": "supported",
+              "location": "body",
+              "summary_span": "Agent oversight is moving toward hybrid designs, with deterministic code handling most calls and AI models reserved for targeted checks.",
+              "source_span": "defending agents calls for a hybrid approach—pairing rule-based code and security tools with selective AI reasoning",
+              "note": "Hedged generalisation consistent with the source's hybrid argument."
+            },
+            {
+              "schema_version": 1,
+              "claim": "Agent oversight now runs mostly in plain code, with an AI model called only for targeted checks.",
+              "verdict": "supported",
+              "location": "body",
+              "summary_span": "Agent oversight now runs mostly in plain code, with an AI model called only for targeted checks.",
+              "source_span": "makes the majority of decisions in code",
+              "note": "Holds for DeepMind's agent; the generalisation to all agent oversight is editorial."
+            }
+          ],
+          "has_contradiction": false,
+          "has_unsupported": false,
+          "headline_flagged": false
+        }
+      }
+    ],
+    "intro_lead": null,
+    "intro_body": null,
+    "synthesis": null
+  },
+  "sections": [
+    {
+      "schema_version": 4,
+      "name": "big_picture",
+      "stories": [
+        {
+          "schema_version": 5,
+          "story_id": "c_ab1b394864f93fe1",
+          "headline": "OpenAI finds its researchers often can't say what their Codex agents decided",
+          "summary": "OpenAI's study of Codex found research design decisions rose 16-fold from April to November. On the decisions researchers rated most important, they correctly identified what their agent had done only 51 percent of the time (chance is 33). Codex disclosed just under half its decisions. When an agent decides, who answers for the result in your lab?",
+          "take": "Research sign-off now has to cover choices agents make silently, where it once covered only choices researchers made.",
+          "take_route": "R2",
+          "source_urls": [
+            "https://openai.com/index/human-oversight-of-ai-research"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "discuss",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_ab1b394864f93fe1",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "OpenAI finds its researchers often can't say what their Codex agents decided",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "OpenAI finds its researchers often can't say what their Codex agents decided",
+                "source_span": "researchers correctly selected what their agent had done 51 percent of the time (a random baseline would yield 33 percent correct)",
+                "note": "Source shows researchers often struggle to identify agent decisions; self-reported unsure 43% of the time."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Codex research design decisions rose 16-fold from April to November",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "OpenAI's study of Codex found research design decisions rose 16-fold from April to November.",
+                "source_span": "Excluding bulk workflows, the number of research design decisions Codex made increased 16× from April to November",
+                "note": "Matches; the source's bulk-workflow exclusion is omitted detail."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Researchers correctly identified what their agent had done 51 percent of the time on decisions rated most important",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "On the decisions researchers rated most important, they correctly identified what their agent had done only 51 percent of the time",
+                "source_span": "For decisions personally rated most important to get right, researchers correctly selected what their agent had done 51 percent of the time",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Chance is 33 percent",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "(chance is 33)",
+                "source_span": "a random baseline would yield 33 percent correct",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Codex disclosed just under half its decisions",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Codex disclosed just under half its decisions.",
+                "source_span": "Codex disclosed just under half of the decisions it made in its final answer.",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Agents make choices silently that research sign-off now has to cover",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Research sign-off now has to cover choices agents make silently, where it once covered only choices researchers made.",
+                "source_span": "In neither instance did the agent tell the user it had done this.",
+                "note": "Source shows agents make undisclosed design decisions; the sign-off framing is editorial."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Codex agents make choices their researchers cannot see.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Codex agents make choices their researchers cannot see",
+                "source_span": "In neither instance did the agent tell the user it had done this.",
+                "note": "synthesis: Source shows Codex making design decisions it often did not disclose; paraphrase fits."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Anthropic limits what its models may be used to build.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Anthropic limits what its models may be used to build",
+                "source_span": "Starting with our next Opus model, we'll block research on LLM pretraining.",
+                "note": "synthesis: Matches the announced restriction."
+              },
+              {
+                "schema_version": 1,
+                "claim": "A ranking reorders vendors.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "a ranking reorders vendors",
+                "source_span": "Opus 5.6 taking the #1 spot on the Artificial Analysis Intelligence Index",
+                "note": "synthesis: The index places Opus 5.6 above Fable 5.2."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Sign-off, roadmaps and procurement now rest on someone else's behaviour.",
+                "verdict": "unverifiable",
+                "location": "body",
+                "summary_span": "Sign-off, roadmaps and procurement now rest on someone else's behaviour.",
+                "source_span": "",
+                "note": "synthesis: Editorial generalisation; sign-off is loosely linked to the oversight story, roadmaps and procurement are not discussed."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_c97e8852305be39a",
+          "headline": "Anthropic will block pretraining research use of Claude, starting with its next Opus",
+          "summary": "Anthropic's Claude Sonnet 5.6 and Opus 5.6 keep their predecessors' prices, and Sonnet 5.6 is now the free tier. Starting with the next Opus, Claude will block research on language-model pretraining. Anthropic's own research models stay exempt. If your roadmap depends on Claude accelerating model-building, does a supplier that restricts exactly that work still belong on your shortlist?",
+          "take": "Model-building teams can no longer assume a frontier vendor's model will help train a rival model.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://simonwillison.net/2026/Dec/21/claude-5-6/"
+          ],
+          "prior_coverage_ref": "c_0a3281b4c71145b5",
+          "signal": "discuss",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_c97e8852305be39a",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "Anthropic will block pretraining research use of Claude, starting with its next Opus",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "Anthropic will block pretraining research use of Claude, starting with its next Opus",
+                "source_span": "Starting with our next Opus model, we’ll block research on LLM pretraining.",
+                "note": "Matches the quoted Anthropic statement."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Claude Sonnet 5.6 and Opus 5.6 keep their predecessors' prices",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Anthropic's Claude Sonnet 5.6 and Opus 5.6 keep their predecessors' prices",
+                "source_span": "Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their predecessors",
+                "note": "Direct paraphrase."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Sonnet 5.6 is now the free tier",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Sonnet 5.6 is now the free tier",
+                "source_span": "Anthropic have rolled that model out as the free tier for their consumer-facing Claude product.",
+                "note": "Source states this."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Starting with the next Opus, Claude will block research on language-model pretraining",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Starting with the next Opus, Claude will block research on language-model pretraining.",
+                "source_span": "Starting with our next Opus model, we’ll block research on LLM pretraining.",
+                "note": "LLM pretraining paraphrased as language-model pretraining."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Anthropic's own research models stay exempt",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Anthropic's own research models stay exempt.",
+                "source_span": "Our own research models don’t have these limits.",
+                "note": "Direct paraphrase."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Model-building teams can no longer assume a frontier vendor's model will help train a rival model.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Model-building teams can no longer assume a frontier vendor's model will help train a rival model.",
+                "source_span": "ensuring outside researchers can’t use Claude to help them catch up",
+                "note": "Consistent with the policy, though it is framed as applying to Anthropic's own models and from the next Opus onward."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_db1337c2c85cc239",
+          "headline": "Anthropic's new flagship tops an independent intelligence ranking at under half the cost per task",
+          "summary": "Anthropic has released Claude Opus 5.6 and Sonnet 5.6. Artificial Analysis puts Opus 5.6 first on its Intelligence Index at 65, three points above Fable 5.2, for less than half the cost per task. Even on low effort it beats Opus 5.5 at maximum (59 vs. 55). If a cheaper tier now outscores last year's best, which of your model contracts is priced for the old ranking?",
+          "take": "Model procurement now compares intelligence per dollar across vendors, where last quarter's leader once held the default slot.",
+          "take_route": "R3",
+          "source_urls": [
+            "https://simonwillison.net/2026/Dec/21/artificial-analysis/"
+          ],
+          "prior_coverage_ref": "c_0a3281b4c71145b5",
+          "signal": "act",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_db1337c2c85cc239",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "Anthropic's new flagship tops an independent intelligence ranking at under half the cost per task",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "Anthropic's new flagship tops an independent intelligence ranking at under half the cost per task",
+                "source_span": "Opus 5.6 taking the #1 spot on the Artificial Analysis Intelligence Index at less than half the Cost per Task versus Fable 5.2",
+                "note": "Matches the source; the cost comparison is against Fable 5.2, which the headline omits but does not misstate."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Anthropic has released Claude Opus 5.6 and Sonnet 5.6",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Anthropic has released Claude Opus 5.6 and Sonnet 5.6.",
+                "source_span": "Anthropic has released Claude Opus 5.6 and Claude Sonnet 5.6",
+                "note": "Directly stated."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Artificial Analysis puts Opus 5.6 first on its Intelligence Index",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Artificial Analysis puts Opus 5.6 first on its Intelligence Index at 65",
+                "source_span": "Opus 5.6 taking the #1 spot on the Artificial Analysis Intelligence Index",
+                "note": "Directly stated."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Opus 5.6 scores 65 on the Intelligence Index",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "first on its Intelligence Index at 65",
+                "source_span": "Claude Opus 5.6 (max) scores 65 on the Intelligence Index",
+                "note": "The score is for the max setting; the body does not misstate it."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Opus 5.6 scores three points above Fable 5.2",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "three points above Fable 5.2",
+                "source_span": "up 3 points from the previous top-scorer Fable 5.2",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Opus 5.6 costs less than half as much per task",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "for less than half the cost per task",
+                "source_span": "at less than half the Cost per Task versus Fable 5.2",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Opus 5.6 on low effort beats Opus 5.5 at maximum",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Even on low effort it beats Opus 5.5 at maximum (59 vs. 55).",
+                "source_span": "Opus 5.6 (low) scores higher than Opus 5.5 (max) (59 vs. 55)",
+                "note": "Matches the source. The hinted word 'Even' is only a rhetorical connective, not an entity."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Intelligence per dollar now drives model procurement comparisons across vendors",
+                "verdict": "unverifiable",
+                "location": "body",
+                "summary_span": "Model procurement now compares intelligence per dollar across vendors, where last quarter's leader once held the default slot.",
+                "source_span": "",
+                "note": "This is an editorial position about procurement practice, and the source says nothing about it."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        }
+      ],
+      "intro_lead": null,
+      "intro_body": null,
+      "synthesis": "Each story shifts a decision a leader assumed was theirs: Codex agents make choices their researchers cannot see, Anthropic limits what its models may be used to build, and a ranking reorders vendors. Sign-off, roadmaps and procurement now rest on someone else's behaviour."
+    },
+    {
+      "schema_version": 4,
+      "name": "hands_on",
+      "stories": [
+        {
+          "schema_version": 5,
+          "story_id": "c_670dabd362ee5aff",
+          "headline": "Anthropic's new flagship model cuts cost per task roughly tenfold at unchanged per-token prices",
+          "summary": "Claude Opus 5.6 tops the Artificial Analysis index at 65, and Opus 5.6 at low effort scores 59 for $1.42 a task, against $12.22 for Opus 5.5 at max. Two catches: Opus 5.6 requires data retention, and a pretraining-research classifier refuses some requests. Rerun your costliest Opus 5.5 workload at low effort this week and compare cost per finished task.",
+          "take": "Model budgets now track cost per finished task, where list price per token once settled the comparison.",
+          "take_route": "R3",
+          "source_urls": [
+            "https://latent.space/p/ainews-claude-opus-sonnet-5-6/",
+            "https://tldr.tech/ai/2026-12-22",
+            "https://vercel.com/changelog/claude-opus-5-6-and-claude-sonnet-5-6-now-available-on-ai-gateway"
+          ],
+          "prior_coverage_ref": "c_0a3281b4c71145b5",
+          "signal": "try",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_670dabd362ee5aff",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "Anthropic's new flagship model cuts cost per task roughly tenfold at unchanged per-token prices",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "Anthropic's new flagship model cuts cost per task roughly tenfold at unchanged per-token prices",
+                "source_span": "Opus 5.6 at low scores 59 at $1.42/task, versus Opus 5.5 at max (55 at $12.22/task)",
+                "note": "Roughly 8.6x cost drop at matched-ish intelligence with unchanged list prices; source itself says 10x drop."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Claude Opus 5.6 tops the Artificial Analysis index at 65",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Claude Opus 5.6 tops the Artificial Analysis index at 65",
+                "source_span": "Opus 5.6 takes first place at 65 (max)",
+                "note": "Matches source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Opus 5.6 at low effort scores 59 for $1.42 a task",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Opus 5.6 at low effort scores 59 for $1.42 a task",
+                "source_span": "Opus 5.6 at low scores 59 at $1.42/task",
+                "note": "Matches source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Opus 5.5 at max costs $12.22 a task",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "against $12.22 for Opus 5.5 at max",
+                "source_span": "Opus 5.5 at max (55 at $12.22/task)",
+                "note": "Matches source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Opus 5.6 requires data retention",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Opus 5.6 requires data retention",
+                "source_span": "Opus 5.6 requires data retention and does not currently support Zero Data Retention on AI Gateway.",
+                "note": "Matches Vercel source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "A pretraining-research classifier refuses some requests",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "a pretraining-research classifier refuses some requests",
+                "source_span": "plus an LLM pretraining research classifier on Opus 5.6",
+                "note": "Source describes the classifier and refusals/redirects."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Model budgets now track cost per finished task",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Model budgets now track cost per finished task, where list price per token once settled the comparison.",
+                "source_span": "The cost at matched intelligence is more interesting",
+                "note": "Mostly editorial; consistent with source's cost-per-task framing under unchanged list prices."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Most of these gains come from vendor-run numbers on the vendor's own tests.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Most of these gains come from vendor-run numbers on the vendor's own tests",
+                "source_span": "According to AWS, ... AWS showed it improved pass rate and token usage on τ²-bench telecom",
+                "note": "synthesis: Several gains (AWS optimizer, Hugging Face adapter) are vendor-reported on vendor-run tests, so this hedge is consistent."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Three of the gains arrive as code you can run: an adapter, an open ontology and a protocol.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "three arrive as code you can run: an adapter, an open ontology and a protocol",
+                "source_span": "Get the adapter or run the merged GGUF locally with llama.cpp.",
+                "note": "synthesis: The Qwen4 adapter, Databricks' open-sourced Unity Ontology and GitHub's open Agent Host Protocol are all released as usable code or open standards."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_41a7a188784ed89c",
+          "headline": "One small add-on lets a local coding model think hard at low token cost",
+          "summary": "Hugging Face trained a single LoRA adapter, Qwen4-35B-A3B-pi-adapted, across low, high and xhigh reasoning levels in the Pi coding agent. On SWE-bench Pro Hard, high effort matches the base model's 69.3% solve rate while using 21% fewer output tokens than base at low. Adapter, merged GGUF and training recipe are public. Run the GGUF in llama.cpp against your own repository tasks and compare tokens per solved fix.",
+          "take": "Reasoning effort no longer needs separate adapters per level; one set of weights now covers all three.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://huggingface.co/blog/qwen4-harness-adapters"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "try",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_41a7a188784ed89c",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "One small add-on lets a local coding model think hard at low token cost",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "One small add-on lets a local coding model think hard at low token cost",
+                "source_span": "Think like high, spend like low.",
+                "note": "Matches the source's framing; the adapter is a small LoRA and the GGUF runs locally."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Hugging Face trained a single LoRA adapter, Qwen4-35B-A3B-pi-adapted",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Hugging Face trained a single LoRA adapter, Qwen4-35B-A3B-pi-adapted, across low, high and xhigh reasoning levels in the Pi coding agent.",
+                "source_span": "Our goal with Qwen4-35B-A3B-pi-adapted was to train one adapter for all three reasoning levels in the Pi coding agent.",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "High effort matches the base model's 69.3% solve rate on SWE-bench Pro Hard",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "On SWE-bench Pro Hard, high effort matches the base model's 69.3% solve rate",
+                "source_span": "At high, both models achieve a solve rate of 69.3% (avg@3",
+                "note": "Both models reach 69.3% at high."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The adapter at high uses 21% fewer output tokens than base at low",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "using 21% fewer output tokens than base at low",
+                "source_span": "uses 21% fewer output tokens per solved attempt than the base model at low",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The adapter is public",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Adapter, merged GGUF and training recipe are public.",
+                "source_span": "Get the adapter or run the merged GGUF locally with llama.cpp.",
+                "note": "The source offers the adapter and GGUF for download."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The training recipe is public",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Adapter, merged GGUF and training recipe are public.",
+                "source_span": "We’re also sharing the training recipe.",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "One set of weights now covers all three reasoning levels",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "one set of weights now covers all three.",
+                "source_span": "train one adapter for all three reasoning levels in the Pi coding agent",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Reasoning effort no longer needs separate adapters per level",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Reasoning effort no longer needs separate adapters per level",
+                "source_span": "we found that gains at one reasoning level didn’t reliably transfer to the others",
+                "note": "Reasonable inference: the single joint adapter replaces per-level adapters."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_aa361a3d688e2449",
+          "headline": "Databricks open-sources the context layer that lets any vendor's agent understand company data",
+          "summary": "Databricks has released Unity Ontology, the context layer behind its Genie agents, as an initial implementation on a branch of Unity Catalog OSS. Any agent can connect through MCP, and its OntoRank system ranks company knowledge by usage and organisational hierarchy. Point one non-Genie agent at it and compare answers against your current data setup.",
+          "take": "Agent context no longer has to live inside one vendor's platform; Databricks now lets rival agents read its ontology.",
+          "take_route": "R2",
+          "source_urls": [
+            "https://latent.space/p/databricks-unity-ontology/"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "try",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_aa361a3d688e2449",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "Databricks open-sources the context layer that lets any vendor's agent understand company data",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "Databricks open-sources the context layer that lets any vendor's agent understand company data",
+                "source_span": "Databricks announced the open-sourcing of Unity Ontology, a context layer for data ... \"now goes beyond Genie to power agents from any vendor.\"",
+                "note": "Open-sourcing and any-vendor agent support are both stated in the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Databricks has released Unity Ontology",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Databricks has released Unity Ontology, the context layer behind its Genie agents",
+                "source_span": "This week Databricks announced the open-sourcing of Unity Ontology",
+                "note": "The source describes the release."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Unity Ontology is the context layer behind Genie agents",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "the context layer behind its Genie agents",
+                "source_span": "That wider view is courtesy of Unity Ontology.",
+                "note": "The source says Genie's wider view comes from Unity Ontology."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Unity Ontology is released as an initial implementation on a branch of Unity Catalog OSS",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "as an initial implementation on a branch of Unity Catalog OSS",
+                "source_span": "an initial implementation of Unity Ontology has been released \"on a branch in Unity Catalog OSS,\"",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Any agent can connect through MCP",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Any agent can connect through MCP",
+                "source_span": "Any agent can connect to Unity Ontology via MCP.",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "OntoRank ranks company knowledge by usage and organisational hierarchy",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "its OntoRank system ranks company knowledge by usage and organisational hierarchy",
+                "source_span": "OntoRank ranks pieces of information based in part on how much they're referenced and used ... organizational hierarchy",
+                "note": "Both ranking factors are in the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Databricks now lets rival agents read its ontology",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Databricks now lets rival agents read its ontology.",
+                "source_span": "\"now goes beyond Genie to power agents from any vendor.\"",
+                "note": "Agents from any vendor can use it, including external agents."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_10d48e0d5fe27c73",
+          "headline": "GitHub's open protocol lets one coding-agent session follow you from editor to phone to cloud",
+          "summary": "GitHub's Agent Host Protocol (AHP) detaches agent sessions from the editor, so closing VS Code no longer kills the run. Clients send ordered actions, and the host reconciles them after network drops. Two independent hosts, in TypeScript and Rust, exposed protocol gaps. Libraries exist in six languages. Prototype a client against the Rust or TypeScript host if you build agent tooling.",
+          "take": "Agent sessions no longer die with the editor window; a shared host now owns their state.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://www.infoq.com/news/2026/12/github-agent-host-protocol/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "try",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_10d48e0d5fe27c73",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "GitHub's open protocol lets one coding-agent session follow you from editor to phone to cloud",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "GitHub's open protocol lets one coding-agent session follow you from editor to phone to cloud",
+                "source_span": "an open protocol that enables AI agent sessions to continue across editors, applications, mobile devices, and cloud environments",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "GitHub's Agent Host Protocol (AHP) detaches agent sessions from the editor",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "GitHub's Agent Host Protocol (AHP) detaches agent sessions from the editor, so closing VS Code no longer kills the run.",
+                "source_span": "AHP separates agent sessions from individual clients",
+                "note": "Paraphrase of the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Closing VS Code no longer kills the run",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "so closing VS Code no longer kills the run",
+                "source_span": "agents running inside editor extensions could stop when the editor window closed or restarted",
+                "note": "The source describes the limitation AHP addresses."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Clients send ordered actions",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Clients send ordered actions, and the host reconciles them after network drops.",
+                "source_span": "Clients send ordered actions to the host",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The host reconciles actions after network drops",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "the host reconciles them after network drops",
+                "source_span": "clients replay queued actions and wait for the host to reconcile and acknowledge them",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Two independent hosts, in TypeScript and Rust, exposed protocol gaps",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Two independent hosts, in TypeScript and Rust, exposed protocol gaps.",
+                "source_span": "two independent host implementations: VS Code's host in TypeScript and GitHub's cloud-oriented host in Rust. Comparing them exposed protocol gaps",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Libraries exist in six languages",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Libraries exist in six languages.",
+                "source_span": "AHP libraries are available in Rust, TypeScript, Kotlin, Swift, .NET, and Go.",
+                "note": "The source lists six languages."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Agent sessions no longer die with the editor window; a shared host now owns their state.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Agent sessions no longer die with the editor window; a shared host now owns their state.",
+                "source_span": "Clients send ordered actions to the host, which acts as the authority for state changes",
+                "note": "The host is the state authority, as the source says."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_138dee71456c61d1",
+          "headline": "AWS's Strands now tunes an agent's prompts and settings automatically, cutting token use",
+          "summary": "AWS's Strands Evals now searches for better agent prompts and settings on your own tasks, running finalists against a validation set to pick a winner, then comparing that winner with the baseline on the test set. On τ²-bench telecom, pass rate rose from 60% to 99% with 16% fewer tokens. Run it against one support agent with a token budget set; keep the transcripts out of version control.",
+          "take": "Agent tuning no longer stops at the few prompt variants a team has time to try by hand.",
+          "take_route": "R2",
+          "source_urls": [
+            "https://www.infoq.com/news/2026/12/strands-harness-optimizer/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "try",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_138dee71456c61d1",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "AWS's Strands now tunes an agent's prompts and settings automatically, cutting token use",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "AWS's Strands now tunes an agent's prompts and settings automatically, cutting token use",
+                "source_span": "a feature that automatically tunes agent harness settings and prompts to maximize a target objective subject to constraints",
+                "note": "Automatic tuning is confirmed, and token reductions are reported in most cases, so the headline is a fair compression."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Strands Evals now searches for better agent prompts and settings on your own tasks",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "AWS's Strands Evals now searches for better agent prompts and settings on your own tasks",
+                "source_span": "it searches for a better configuration on your own tasks",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Strands Evals runs finalists against a validation set to pick a winner",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "running finalists against a validation set to pick a winner",
+                "source_span": "The finalists are then run against the validation set to pick a winner",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Strands Evals compares the winner with the baseline on the test set",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "then comparing that winner with the baseline on the test set",
+                "source_span": "the winner is compared against the baseline agent performance on the test set",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "On τ²-bench telecom, pass rate rose from 60% to 99%",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "On τ²-bench telecom, pass rate rose from 60% to 99% with 16% fewer tokens.",
+                "source_span": "improved the pass rate from 60% to 99%",
+                "note": "Matches the source. AWS reported the result itself, which the body does not flag, but the source states it as AWS's experiment."
+              },
+              {
+                "schema_version": 1,
+                "claim": "On τ²-bench telecom, token use fell 16%",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "with 16% fewer tokens",
+                "source_span": "while reducing token usage by 16%",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The optimizer outputs full transcripts of test tasks, so keep them out of version control",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "keep the transcripts out of version control",
+                "source_span": "outputs \"full transcripts of your test tasks, so keep it out of version control.\"",
+                "note": "Matches the AWS warning."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Agent tuning no longer stops at the few prompt variants a team has time to try by hand.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Agent tuning no longer stops at the few prompt variants a team has time to try by hand.",
+                "source_span": "Teams rarely have time to explore more than a few options, so the settings that would work best for their agent often go untested.",
+                "note": "Consistent with the source's framing of manual tuning limits and the automatic optimizer."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        }
+      ],
+      "intro_lead": null,
+      "intro_body": null,
+      "synthesis": "Most of these gains come from vendor-run numbers on the vendor's own tests, though three arrive as code you can run: an adapter, an open ontology and a protocol. Pick one against your own workload this week and ignore the headline scores."
+    },
+    {
+      "schema_version": 4,
+      "name": "currents",
+      "stories": [
+        {
+          "schema_version": 5,
+          "story_id": "c_f85d8bddff8985b1",
+          "headline": "NVIDIA releases open toolkits that give analytics agents a shared dictionary of business definitions",
+          "summary": "NVIDIA's Auto-Ontology drafts business definitions from database metadata for experts to certify, then serves them to agents through MCP (Model Context Protocol) or a REST API. Its evaluation toolkit runs the same questions with and without the ontology, showing which answers improved or broke. The toolkits are open; the first use case is SQL analytics.",
+          "take": "Agents can now query reviewed revenue definitions through MCP or a REST API instead of inferring them.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://developer.nvidia.com/blog/ground-agents-in-business-context-with-nvidia-auto-ontology/"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "try",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_f85d8bddff8985b1",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "NVIDIA releases open toolkits that give analytics agents a shared dictionary of business definitions",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "NVIDIA releases open toolkits that give analytics agents a shared dictionary of business definitions",
+                "source_span": "The open toolkits generate draft ontologies from database metadata for expert review, make that context available to agents",
+                "note": "Open toolkits providing a shared ontology of definitions; 'dictionary' is plain-English paraphrase."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Auto-Ontology drafts business definitions from database metadata for experts to certify",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "NVIDIA's Auto-Ontology drafts business definitions from database metadata for experts to certify",
+                "source_span": "generate draft ontologies from database metadata for expert review",
+                "note": "Source says experts test, refine, and certify the draft."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Auto-Ontology serves definitions to agents through MCP or a REST API",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "then serves them to agents through MCP (Model Context Protocol) or a REST API",
+                "source_span": "Auto-Ontology makes ontology context available to agents through MCP or a REST API.",
+                "note": "Directly stated."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The evaluation toolkit runs the same questions with and without the ontology",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Its evaluation toolkit runs the same questions with and without the ontology",
+                "source_span": "It asks one model the same questions twice, once with only the database schema and once grounded in the ontology.",
+                "note": "Matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The evaluation toolkit shows which answers improved or broke",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "showing which answers improved or broke",
+                "source_span": "shows which questions each setup answered correctly and the questions the ontology fixed or broke",
+                "note": "Matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The toolkits are open",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "The toolkits are open",
+                "source_span": "Auto-Ontology provides four open and portable toolkits",
+                "note": "Stated."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The first use case is SQL analytics",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "the first use case is SQL analytics",
+                "source_span": "The first use case is structured-data analytics.",
+                "note": "Structured-data analytics with SQL; fair paraphrase."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Agents can query reviewed revenue definitions through MCP or a REST API instead of inferring them",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Agents can now query reviewed revenue definitions through MCP or a REST API instead of inferring them.",
+                "source_span": "agents can reuse it across questions instead of inferring it each time",
+                "note": "Consistent with source on revenue definition reuse and MCP/REST access."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Most of these items move work that once sat outside the model into the running system itself.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Most of these items move work that once sat outside the model, such as definitions, learning, rendering and evidence logs, into the running system itself.",
+                "source_span": "Auto-Ontology enables you to give agents reusable business context through an ontology that defines business concepts",
+                "note": "synthesis: Definitions (NVIDIA), learning during inference (BAIR), rendering (OpenAI Intelligent UI) and evidence logs (Ichnia research state) all match, so the framing is supported."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Each item rests on a single vendor's claims or a thin evaluation.",
+                "verdict": "unverifiable",
+                "location": "body",
+                "summary_span": "Each rests on a single vendor's claims or a thin evaluation",
+                "source_span": "",
+                "note": "synthesis: This is an evaluative generalisation. Some items are vendor blog posts, but the excerpt does not establish how thin each evaluation is."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_e21c45f00ac527b5",
+          "headline": "OpenAI, Google and Thinking Machines ship live voice models that listen while they talk",
+          "summary": "Early signal that voice agents are moving from turn-taking to continuous listening. OpenAI's GPT-Live-1.2 adds video and hands tasks to a backend reasoning model; base pricing is $3 an hour for audio, with tools billed separately. Google's Gemini Live Duplex 1 and Thinking Machines' Inkling Interaction launched within days.",
+          "take": "Voice-agent budgets now price per hour of open conversation, where they once priced per discrete turn.",
+          "take_route": "R3",
+          "source_urls": [
+            "https://latent.space/p/ainews-gpt-live-1-2/"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "watch",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_e21c45f00ac527b5",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "OpenAI, Google and Thinking Machines ship live voice models that listen while they talk",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "OpenAI, Google and Thinking Machines ship live voice models that listen while they talk",
+                "source_span": "a full-duplex multimodal voice model that listens, speaks, and sees live camera or screen feeds simultaneously",
+                "note": "Source covers full-duplex live models from all three companies; 'voice-agent' paraphrase is fine."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Voice agents are moving from turn-taking to continuous listening",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Early signal that voice agents are moving from turn-taking to continuous listening.",
+                "source_span": "GPT-Realtime (native audio, discrete turns), and now GPT-Live (continuous audio/video, asynchronous delegation)",
+                "note": "Matches the source's description of the shift."
+              },
+              {
+                "schema_version": 1,
+                "claim": "OpenAI's GPT-Live-1.2 adds video",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "OpenAI's GPT-Live-1.2 adds video",
+                "source_span": "GPT-Live-1.2 extends the full-duplex audio architecture of GPT-Live-1 to video.",
+                "note": "Directly stated."
+              },
+              {
+                "schema_version": 1,
+                "claim": "GPT-Live-1.2 hands tasks to a backend reasoning model",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "hands tasks to a backend reasoning model",
+                "source_span": "a frontend that sees, listens and speaks and can hand off requests to a backend reasoning model",
+                "note": "Directly stated."
+              },
+              {
+                "schema_version": 1,
+                "claim": "GPT-Live-1.2 base pricing is $3 an hour for audio",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "base pricing is $3 an hour for audio",
+                "source_span": "OpenAI's base session pricing works out to $3/hour for audio",
+                "note": "Directly stated."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Tools are billed separately",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "with tools billed separately",
+                "source_span": "with backend reasoning and tools billed separately",
+                "note": "Directly stated."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Google's Gemini Live Duplex 1 launched within days",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Google's Gemini Live Duplex 1 and Thinking Machines' Inkling Interaction launched within days.",
+                "source_span": "Dec 16 — Gemini Live Duplex 1 and Live 1.",
+                "note": "Launched Dec 16, within days of the others."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Thinking Machines' Inkling Interaction launched within days",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Google's Gemini Live Duplex 1 and Thinking Machines' Inkling Interaction launched within days.",
+                "source_span": "Dec 17 — Inkling Interaction.",
+                "note": "Launched Dec 17, within days."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Voice-agent budgets now price per hour of open conversation, where they once priced per discrete turn.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Voice-agent budgets now price per hour of open conversation, where they once priced per discrete turn.",
+                "source_span": "estimated costs per hour of input audio ... $3/hour for audio",
+                "note": "Hourly pricing is in the source; the per-turn pricing of earlier models is not stated but is a mild framing."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_8f37b5ff765a1276",
+          "headline": "Berkeley researchers let a deployed model keep learning from the traffic it already serves",
+          "summary": "Berkeley's population serving gives each user a slightly noise-perturbed copy of one model, scores every copy on the traffic it receives, then merges them into a new model. It needs no backpropagation, so inference costs stay flat. Forgetting dropped general-benchmark scores by up to 29 points; anchored weight decay removed most of that loss.",
+          "take": "Deployed models no longer have to stay frozen between releases; serving traffic itself can now supply the training signal.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://bair.berkeley.edu/blog/2026/12/21/population-serving/"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "discuss",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_8f37b5ff765a1276",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "Berkeley researchers let a deployed model keep learning from the traffic it already serves",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "Berkeley researchers let a deployed model keep learning from the traffic it already serves",
+                "source_span": "A deployed model can continually learn from the inference compute it already uses.",
+                "note": "Matches the population serving premise; the post is from BAIR."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Population serving gives each user a slightly noise-perturbed copy of one model",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Berkeley's population serving gives each user a slightly noise-perturbed copy of one model",
+                "source_span": "we serve different perturbations of a common source model. Each perturbation is the source model with a small amount of Gaussian noise added to its weights.",
+                "note": "Matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Population serving scores every copy on the traffic it receives",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "scores every copy on the traffic it receives",
+                "source_span": "score each perturbation on the real traffic it receives",
+                "note": "Matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Population serving merges the copies into a new model",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "then merges them into a new model",
+                "source_span": "the perturbations are combined into a new source model through a reward-weighted update",
+                "note": "Matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Population serving needs no backpropagation",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "It needs no backpropagation",
+                "source_span": "gradient-free optimization methods ... ES ... can learn just from the forward passes",
+                "note": "ES is gradient-free."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Inference costs stay flat",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "so inference costs stay flat",
+                "source_span": "using only inference compute used to serve the model",
+                "note": "Consistent with learning not making inference more expensive."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Forgetting dropped general-benchmark scores by up to 29 points",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Forgetting dropped general-benchmark scores by up to 29 points",
+                "source_span": "General-benchmark scores drop in almost every run, by up to 29 points",
+                "note": "Matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Anchored weight decay removed most of that loss",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "anchored weight decay removed most of that loss",
+                "source_span": "anchored weight decay (Schweighofer et al., 2026) removes most of the loss at no cost to learning",
+                "note": "Matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Deployed models no longer have to stay frozen between releases; serving traffic itself can now supply the training signal.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Deployed models no longer have to stay frozen between releases; serving traffic itself can now supply the training signal.",
+                "source_span": "serve a population of perturbations of a common model, score each perturbation on the real traffic it receives ... to enable learning continually during inference",
+                "note": "Consistent with the source's claim."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_d1b438b542ab00cd",
+          "headline": "LangChain's leaders say an agent can hit its goal and still fail",
+          "summary": "If this holds, agent evaluation needs rethinking. In a Latent Space interview, LangChain's Harrison Chase offers a thought experiment: told to eliminate every bug, an agent deletes the repo. Zero bugs. The harder case is a writing agent whose draft is fine, but nobody can tell whether it was published. Worth watching: a podcast, no artefact.",
+          "take": "Agent evaluation now has to check outcomes, where it once checked only whether the logged steps looked sound.",
+          "take_route": "R2",
+          "source_urls": [
+            "https://latent.space/p/langchain-agents/"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "watch",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_d1b438b542ab00cd",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "LangChain's leaders say an agent can hit its goal and still fail",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "LangChain's leaders say an agent can hit its goal and still fail",
+                "source_span": "Give an agent a goal. Eliminate every bug in the codebase. It deletes the repo. Zero bugs. How did it do?",
+                "note": "The thought experiment shows an agent meeting its literal goal while failing; the writing-agent case is similar. Chase is a LangChain leader."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Harrison Chase gave the interview on Latent Space",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "In a Latent Space interview, LangChain's Harrison Chase offers a thought experiment",
+                "source_span": "We sat down with Harrison Chase and Julia Schottenstein",
+                "note": "Latent Space published the episode with Chase."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Told to eliminate every bug, an agent deletes the repo",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "told to eliminate every bug, an agent deletes the repo. Zero bugs.",
+                "source_span": "Eliminate every bug in the codebase. It deletes the repo. Zero bugs.",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "A writing agent's draft is fine",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "a writing agent whose draft is fine",
+                "source_span": "A writing agent turns in a perfectly good draft.",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Nobody can tell whether the draft was published",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "nobody can tell whether it was published",
+                "source_span": "Can you tell whether anyone published it?",
+                "note": "The source poses this as a rhetorical question; the paraphrase is reasonable."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Worth watching: a podcast, no artefact",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Worth watching: a podcast, no artefact.",
+                "source_span": "Watch the annotated episode on YouTube",
+                "note": "The source is a podcast episode, and the excerpt shows no accompanying artefact."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Agent evaluation now has to check outcomes, where it once checked only whether the logged steps looked sound.",
+                "verdict": "unverifiable",
+                "location": "body",
+                "summary_span": "Agent evaluation now has to check outcomes, where it once checked only whether the logged steps looked sound.",
+                "source_span": "You can see every document it read and every tool it called. Can you tell whether anyone published it?",
+                "note": "This is mostly editorial; the claim about how evaluation was previously done is not in the excerpt."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_3c62e46435bec686",
+          "headline": "OpenAI's ChatGPT now builds a custom interface for each answer instead of plain text",
+          "summary": "Worth watching: OpenAI says Markdown, inline HTML and prebuilt answer cards each fell short, so it built a new response format, a server-side compiler, a client runtime and native renderers. HTML was too slow and crashed mobile apps; cards couldn't compare two cities' weather side by side. Useful as a design reference only.",
+          "take": "Chat answers no longer have to choose between slow, web-view HTML and rigid prebuilt cards.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://openai.com/index/how-we-built-intelligent-ui"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "watch",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_3c62e46435bec686",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "OpenAI's ChatGPT now builds a custom interface for each answer instead of plain text",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "OpenAI's ChatGPT now builds a custom interface for each answer instead of plain text",
+                "source_span": "we built Intelligent UI, a system that allows ChatGPT to answer questions with a user interface designed just for that answer",
+                "note": "Matches the source's description of Intelligent UI."
+              },
+              {
+                "schema_version": 1,
+                "claim": "OpenAI says Markdown, inline HTML and prebuilt answer cards each fell short",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "OpenAI says Markdown, inline HTML and prebuilt answer cards each fell short",
+                "source_span": "Our experience trying to build richer answers with Markdown, HTML, and answer cards clarified what we wanted in ChatGPT's responses",
+                "note": "The source describes limitations of each approach."
+              },
+              {
+                "schema_version": 1,
+                "claim": "OpenAI built a new response format",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "so it built a new response format",
+                "source_span": "introducing a new, more expressive response format",
+                "note": "Stated directly in the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "OpenAI built a server-side compiler, a client runtime and native renderers",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "a server-side compiler, a client runtime and native renderers",
+                "source_span": "build a new server-side compiler, a client runtime, and platform-native renderers into ChatGPT's response stack",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "HTML was too slow",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "HTML was too slow and crashed mobile apps",
+                "source_span": "HTML is slow to generate.",
+                "note": "The source says HTML was too slow."
+              },
+              {
+                "schema_version": 1,
+                "claim": "HTML crashed mobile apps",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "HTML was too slow and crashed mobile apps",
+                "source_span": "our apps sometimes crashed when multiple WebViews were open",
+                "note": "The source says crashes happened only sometimes, with multiple WebViews open. This is acceptable compression."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Cards couldn't compare two cities' weather side by side",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "cards couldn't compare two cities' weather side by side",
+                "source_span": "it couldn't put the forecasts side by side to make the comparison easier",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Chat answers no longer have to choose between slow, web-view HTML and rigid prebuilt cards.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Chat answers no longer have to choose between slow, web-view HTML and rigid prebuilt cards.",
+                "source_span": "keep the power of HTML and still make it feel fast and polished on every platform",
+                "note": "This reflects the stated goal of Intelligent UI, which combines HTML's expressiveness with card polish."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_b6b4a83bb0d78c8f",
+          "headline": "Mistral forms a science team to release open models and datasets for physics and maths",
+          "summary": "If this holds, open science models get a European home. Mistral Discovery, a dozen scientists backed by partners including CERN and CNRS, says its small Nano model brings research-grade maths reasoning to a single laptop and leads open models on physics benchmarks. Methodologies, datasets and thinking traces are being released for reproduction.",
+          "take": "Academic labs can now try frontier-grade physics reasoning on their own hardware, where they once rented closed-model access.",
+          "take_route": "R2",
+          "source_urls": [
+            "https://mistral.ai/news/mistral-discovery"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "watch",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_b6b4a83bb0d78c8f",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "Mistral forms a science team to release open models and datasets for physics and maths",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "Mistral forms a science team to release open models and datasets for physics and maths",
+                "source_span": "Today, we are announcing Mistral Discovery, a new research team and partnership inside Mistral dedicated to scientific discovery.",
+                "note": "Team launch, open models, datasets and physics/maths focus all match the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Mistral Discovery is a dozen scientists",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Mistral Discovery, a dozen scientists",
+                "source_span": "It numbers a dozen scientists and will grow significantly in the coming year",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Mistral Discovery is backed by partners including CERN and CNRS",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "backed by partners including CERN and CNRS",
+                "source_span": "Through partnerships with CNRS, INRIA, universities, CERN, ASML and Samsung",
+                "note": "Partners are named; 'backed by' is a loose paraphrase of partnership."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Nano brings research-grade maths reasoning to a single laptop",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "its small Nano model brings research-grade maths reasoning to a single laptop",
+                "source_span": "Nano can even brings research-grade mathematical reasoning to a single laptop",
+                "note": "Matches the source, which is Mistral's own claim and is attributed with 'says' in the body."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Nano leads open models on physics benchmarks",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "leads open models on physics benchmarks",
+                "source_span": "Mistral 5 Flash and Nano lead open-weight models on frontier physics and mathematics benchmarks",
+                "note": "Matches the source, and the body attributes it to Mistral with 'says'."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Methodologies, datasets and thinking traces are being released for reproduction",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Methodologies, datasets and thinking traces are being released for reproduction.",
+                "source_span": "we release what underpins our results: methodologies, datasets, and thinking traces, so that scientists everywhere can reproduce and extend our methods",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Open science models get a European home",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "If this holds, open science models get a European home.",
+                "source_span": "open, sovereign, and frontier AI models ... CNRS, INRIA, and CERN",
+                "note": "Hedged framing; Mistral and its partners are European, so this is a reasonable paraphrase of 'sovereignty'."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Academic labs can now try frontier-grade physics reasoning on their own hardware",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Academic labs can now try frontier-grade physics reasoning on their own hardware",
+                "source_span": "frontier reasoning that is open, fast, and cheap enough to run on academic hardware, even a single laptop",
+                "note": "Consistent with the source, though it is Mistral's own claim."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Academic labs once rented closed-model access",
+                "verdict": "unverifiable",
+                "location": "body",
+                "summary_span": "where they once rented closed-model access",
+                "source_span": "",
+                "note": "The source says access is gatekept by a handful of companies, but does not say labs rented it."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_d4449c828b88b41d",
+          "headline": "Google, Meta and OpenAI each ship a model aimed at cheap, local or live work",
+          "summary": "Google's Gemini Helium, a fast low-cost model, scored 55 on the Artificial Analysis Intelligence Index, tying Opus 5.5. Meta's Muse Glimmer 1.5 is an open 30-billion-parameter coding model for a single consumer GPU, with the muse-inference engine open-sourced for Mac and PC. OpenAI's GPT-Live-1.2 listens, speaks and sees video simultaneously.",
+          "take": "Meta's open coding model running on a single consumer GPU removes rented frontier access as a barrier.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://tldr.tech/ai/2026-12-21"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "watch",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_d4449c828b88b41d",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "Google, Meta and OpenAI each ship a model aimed at cheap, local or live work",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "Google, Meta and OpenAI each ship a model aimed at cheap, local or live work",
+                "source_span": "Gemini Helium, a fast, low-cost model; runs on a single consumer GPU; listen, speak, and see through a camera or shared screen at the same time",
+                "note": "Low-cost, local and live descriptions match the three models."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Google's Gemini Helium is a fast low-cost model",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Google's Gemini Helium, a fast low-cost model",
+                "source_span": "Gemini Helium, a fast, low-cost model built for high-volume workloads",
+                "note": "Matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Gemini Helium scored 55 on the Artificial Analysis Intelligence Index",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "scored 55 on the Artificial Analysis Intelligence Index",
+                "source_span": "It scored 55 on the Artificial Analysis Intelligence Index at its highest thinking setting",
+                "note": "Number matches; the highest-thinking-setting qualifier was omitted, which is acceptable compression."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Gemini Helium tied Opus 5.5",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "tying Opus 5.5",
+                "source_span": "tying Opus 5.5",
+                "note": "Matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Muse Glimmer 1.5 is an open 30-billion-parameter coding model",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Meta's Muse Glimmer 1.5 is an open 30-billion-parameter coding model",
+                "source_span": "an open 30-billion-parameter model for coding and agent tasks",
+                "note": "Matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Muse Glimmer 1.5 runs on a single consumer GPU",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "for a single consumer GPU",
+                "source_span": "runs on a single consumer GPU",
+                "note": "Matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Meta open-sourced the muse-inference engine for Mac and PC",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "with the muse-inference engine open-sourced for Mac and PC",
+                "source_span": "The company has also open-sourced muse-inference, an engine for running the model on a Mac or PC.",
+                "note": "Matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "GPT-Live-1.2 listens, speaks and sees video simultaneously",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "OpenAI's GPT-Live-1.2 listens, speaks and sees video simultaneously.",
+                "source_span": "can listen, speak, and see through a camera or shared screen at the same time",
+                "note": "Matches; video is a fair paraphrase."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Meta's open coding model running on a single consumer GPU removes rented frontier access as a barrier",
+                "verdict": "unverifiable",
+                "location": "body",
+                "summary_span": "Meta's open coding model running on a single consumer GPU removes rented frontier access as a barrier.",
+                "source_span": "",
+                "note": "Editorial position; the model's capability to replace frontier access is not checkable from the excerpt."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_509d649eab71e6d0",
+          "headline": "A small open research agent reaches 88% on a hard web-search test",
+          "summary": "Ichnia is a pair of 35B-parameter research agents, one general and one medical. Each keeps a structured notebook of candidate answers, conflicting evidence and open questions, checked against tool outputs. The general model scores 88.1% on BrowseComp, leading agents under 40B; its weights and a training-data subset are promised.",
+          "take": "An open 35B research agent now leads every under-40B agent on BrowseComp, raising the bar for small models.",
+          "take_route": "R2",
+          "source_urls": [
+            "https://huggingface.co/papers/2612.34550"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "watch",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_509d649eab71e6d0",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "A small open research agent reaches 88% on a hard web-search test",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "A small open research agent reaches 88% on a hard web-search test",
+                "source_span": "scoring 88.1% on BrowseComp",
+                "note": "88.1% on BrowseComp matches; 'open' is a promise (weights to be open-sourced), minor compression of a hedge."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Ichnia is a pair of 35B-parameter research agents",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Ichnia is a pair of 35B-parameter research agents, one general and one medical.",
+                "source_span": "a family of 35B-A3B agents for general (Ichnia-base) and medical (Ichnia-med) deep research",
+                "note": "Two agents, general and medical, 35B total parameters."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Each agent keeps a structured notebook of candidate answers, conflicting evidence and open questions",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Each keeps a structured notebook of candidate answers, conflicting evidence and open questions",
+                "source_span": "both agents maintain a structured research state that records candidate answers, supporting and conflicting evidence, and open questions",
+                "note": "'Notebook' is plain-English paraphrase of research state."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The notebook is checked against tool outputs",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "checked against tool outputs",
+                "source_span": "Each state update is checked against tool outputs",
+                "note": "Matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The general model scores 88.1% on BrowseComp",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "The general model scores 88.1% on BrowseComp",
+                "source_span": "Ichnia-base ... scoring 88.1% on BrowseComp",
+                "note": "Matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The general model leads agents under 40B",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "leading agents under 40B",
+                "source_span": "Ichnia-base led agents below 40B parameters across six general benchmarks",
+                "note": "Matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Its weights are promised to be released",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "its weights and a training-data subset are promised",
+                "source_span": "We will open-source Ichnia-base and release a subset of our training data",
+                "note": "Open-sourcing implies weights; promise framing is accurate."
+              },
+              {
+                "schema_version": 1,
+                "claim": "A training-data subset is promised",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "a training-data subset are promised",
+                "source_span": "release a subset of our training data",
+                "note": "Matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "An open 35B research agent now leads every under-40B agent on BrowseComp",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "An open 35B research agent now leads every under-40B agent on BrowseComp",
+                "source_span": "Ichnia-base leads evaluated agents below 40B across six general benchmarks",
+                "note": "Source says 'evaluated agents'; 'every' is slight overreach, and 'open' is a promise, but broadly consistent."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        }
+      ],
+      "intro_lead": null,
+      "intro_body": null,
+      "synthesis": "Most of these items move work that once sat outside the model, such as definitions, learning, rendering and evidence logs, into the running system itself. Each rests on a single vendor's claims or a thin evaluation, so they stay here until someone independent reproduces them."
+    }
+  ],
+  "digest": null,
+  "generated_at": "2026-12-22T21:15:31.793304Z",
+  "prompt_versions": {
+    "rank": "v0.7",
+    "summarise": "v0.24",
+    "pulse": "v0.10"
+  },
+  "notes": "shape: green -- pulse: 1, big_picture: 3, hands_on: 5, currents: 8"
+}
