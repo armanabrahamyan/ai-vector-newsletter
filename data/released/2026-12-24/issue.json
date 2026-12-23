@@ -1,0 +1,543 @@
+{
+  "schema_version": 9,
+  "issue_number": 105,
+  "revision": 0,
+  "date": "2026-12-24",
+  "pulse": {
+    "schema_version": 4,
+    "name": "pulse",
+    "stories": [
+      {
+        "schema_version": 5,
+        "story_id": "c_07c4d2f8730b0518",
+        "headline": "Vercel lets teams run bulk AI jobs at discounted batch prices through one gateway",
+        "summary": "Vercel's AI Gateway now runs batch jobs in beta, passing each provider's discounted batch prices through at zero markup. Existing OpenAI Batch or Anthropic Message Batches code works by changing the baseURL, and jobs finish within 24 hours. Batches can't use Zero Data Retention, so check data rules before moving evaluations or bulk extraction.",
+        "take": "Evaluation and bulk-extraction runs can now go through one gateway at batch rates, not separate provider accounts.",
+        "take_route": "R1",
+        "source_urls": [
+          "https://vercel.com/changelog/batch-processing-now-available-on-ai-gateway"
+        ],
+        "prior_coverage_ref": null,
+        "signal": "try",
+        "verification": {
+          "schema_version": 1,
+          "story_id": "c_07c4d2f8730b0518",
+          "prompt_version": "v0.8",
+          "claims": [
+            {
+              "schema_version": 1,
+              "claim": "Vercel lets teams run bulk AI jobs at discounted batch prices through one gateway",
+              "verdict": "supported",
+              "location": "headline",
+              "summary_span": "Vercel lets teams run bulk AI jobs at discounted batch prices through one gateway",
+              "source_span": "Batch processing is now available in beta on AI Gateway for asynchronous text generation jobs like evaluations, classification, and bulk extraction. Batches are processed at each provider's discounted batch prices.",
+              "note": "Matches the source's description of batch processing on AI Gateway."
+            },
+            {
+              "schema_version": 1,
+              "claim": "Vercel's AI Gateway now runs batch jobs in beta",
+              "verdict": "supported",
+              "location": "body",
+              "summary_span": "Vercel's AI Gateway now runs batch jobs in beta",
+              "source_span": "Batch processing is now available in beta on AI Gateway",
+              "note": "Directly stated."
+            },
+            {
+              "schema_version": 1,
+              "claim": "AI Gateway passes each provider's discounted batch prices through at zero markup",
+              "verdict": "supported",
+              "location": "body",
+              "summary_span": "passing each provider's discounted batch prices through at zero markup",
+              "source_span": "Batches are processed at each provider's discounted batch prices. ... at zero markup",
+              "note": "Both the discounted prices and the zero markup are stated in the source."
+            },
+            {
+              "schema_version": 1,
+              "claim": "Existing OpenAI Batch or Anthropic Message Batches code works by changing the baseURL",
+              "verdict": "supported",
+              "location": "body",
+              "summary_span": "Existing OpenAI Batch or Anthropic Message Batches code works by changing the baseURL",
+              "source_span": "Point existing OpenAI Batch (for OpenAI models) or Anthropic Message Batches code at AI Gateway by changing baseURL",
+              "note": "Directly stated."
+            },
+            {
+              "schema_version": 1,
+              "claim": "Batch jobs finish within 24 hours",
+              "verdict": "supported",
+              "location": "body",
+              "summary_span": "jobs finish within 24 hours",
+              "source_span": "Batches finish within 24 hours",
+              "note": "Directly stated."
+            },
+            {
+              "schema_version": 1,
+              "claim": "Batches can't use Zero Data Retention",
+              "verdict": "supported",
+              "location": "body",
+              "summary_span": "Batches can't use Zero Data Retention",
+              "source_span": "batch processing does not qualify for Zero Data Retention or Audited ZDR, and requests fail at submission if either setting is active",
+              "note": "Directly stated."
+            },
+            {
+              "schema_version": 1,
+              "claim": "Evaluation and bulk-extraction runs can now go through one gateway at batch rates",
+              "verdict": "supported",
+              "location": "body",
+              "summary_span": "Evaluation and bulk-extraction runs can now go through one gateway at batch rates, not separate provider accounts.",
+              "source_span": "asynchronous text generation jobs like evaluations, classification, and bulk extraction. Batches are processed at each provider's discounted batch prices.",
+              "note": "Consistent with the source; BYOK and API key budgets support using the gateway rather than separate accounts."
+            },
+            {
+              "schema_version": 1,
+              "claim": "Vercel passes batch discounts straight through.",
+              "verdict": "supported",
+              "location": "body",
+              "summary_span": "Vercel passes batch discounts straight through.",
+              "source_span": "Batches are processed at each provider's discounted batch prices.",
+              "note": "digest: Provider discounted batch prices are used, and spend is at zero markup."
+            },
+            {
+              "schema_version": 1,
+              "claim": "Vercel's gateway runs OpenAI and Anthropic batch jobs at zero markup.",
+              "verdict": "supported",
+              "location": "body",
+              "summary_span": "Its gateway runs OpenAI and Anthropic batch jobs at zero markup",
+              "source_span": "Track batch usage alongside synchronous traffic at zero markup",
+              "note": "digest: Zero markup is stated, and OpenAI and Anthropic batch APIs are both supported."
+            },
+            {
+              "schema_version": 1,
+              "claim": "Batches cannot use Zero Data Retention.",
+              "verdict": "supported",
+              "location": "body",
+              "summary_span": "batches cannot use Zero Data Retention",
+              "source_span": "batch processing does not qualify for Zero Data Retention or Audited ZDR, and requests fail at submission if either setting is active.",
+              "note": "digest: The source states this directly."
+            }
+          ],
+          "has_contradiction": false,
+          "has_unsupported": false,
+          "headline_flagged": false
+        }
+      }
+    ],
+    "intro_lead": null,
+    "intro_body": null,
+    "synthesis": null
+  },
+  "sections": [
+    {
+      "schema_version": 4,
+      "name": "big_picture",
+      "stories": [
+        {
+          "schema_version": 5,
+          "story_id": "c_a0a9ab3554fd5826",
+          "headline": "Two independent METR assessments highlight gaps in Anthropic's agent oversight",
+          "summary": "METR's embedded researchers issued two reports: one on whether internal agents could evade oversight, and another on whether models would choose harmful actions. The first found serious monitoring weaknesses, although it did not establish malicious intent or demonstrate a complete sabotage chain. The second found concerning behavior but no clear evidence of much worse incidents than those already public; the researchers caution that observations may underestimate risk. Would your vendor-risk committee accept this evidence, including its limits?",
+          "take": "Ask vendors for external assessments of both agent behavior and their ability to enforce controls.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+            "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "discuss",
+          "verification": null
+        }
+      ],
+      "intro_lead": null,
+      "intro_body": null,
+      "synthesis": "Independent scrutiny matters most when it distinguishes observed failures from plausible risks. METR's two reports give vendor-risk teams a concrete example of why agent behavior and the controls around it need separate evidence."
+    },
+    {
+      "schema_version": 4,
+      "name": "hands_on",
+      "stories": [
+        {
+          "schema_version": 5,
+          "story_id": "c_9308fbdf7054fc43",
+          "headline": "Anthropic Fellows publish 12 evaluations of common model misbehavior",
+          "summary": "Researchers in the Anthropic Fellows Program published 12 tests, inspired by frontier-model system cards, for behaviors such as deceptive answers, fabricated evidence and excessive eagerness to please. Most use publicly licensed coding-agent sessions; code and data are available. Run selected tests against your own agents alongside your existing safety evaluations.",
+          "take": "Public replications give teams another way to test reliability beyond vendor-reported results.",
+          "take_route": "R2",
+          "source_urls": [
+            "https://www.alignmentforum.org/posts/rhvmBRHcZNvhxgSQh/open-sourcing-replications-of-12-system-card-alignment",
+            "https://github.com/safety-research/open_prosaic_evals"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "try",
+          "verification": null
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_84e38bf90fcf7b67",
+          "headline": "NVIDIA shows how to keep multi-day AI agents governed and traceable through crashes",
+          "summary": "NVIDIA's tutorial combines OpenShell sandboxes, Temporal workflows and NeMo Relay tracing so an agent survives crashes and day-long approval pauses. Approvals live in workflow history, not the sandbox; in the recorded run, a deleted sandbox was rebuilt in about 17 seconds. Replicate the pattern on one long-running agent that waits on human sign-off.",
+          "take": "Human approvals for long agent runs can now outlive the sandbox, instead of vanishing when it is destroyed.",
+          "take_route": "R2",
+          "source_urls": [
+            "https://developer.nvidia.com/blog/controlling-and-tracing-durable-simulation-agents-with-nvidia-openshell-and-nvidia-nemo-relay/"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "try",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_84e38bf90fcf7b67",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "NVIDIA shows how to keep multi-day AI agents governed and traceable through crashes",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "NVIDIA shows how to keep multi-day AI agents governed and traceable through crashes",
+                "source_span": "The reference architecture is designed to keep an agent running through the failures a long run can encounter ... without losing its observability or governance.",
+                "note": "Matches the tutorial's stated purpose."
+              },
+              {
+                "schema_version": 1,
+                "claim": "NVIDIA's tutorial combines OpenShell sandboxes, Temporal workflows and NeMo Relay tracing",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "NVIDIA's tutorial combines OpenShell sandboxes, Temporal workflows and NeMo Relay tracing so an agent survives crashes and day-long approval pauses.",
+                "source_span": "OpenShell contains. ... Temporal keeps the workflow durable. ... NeMo Relay observes.",
+                "note": "Components named in the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The tutorial lets an agent survive crashes and day-long approval pauses",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "so an agent survives crashes and day-long approval pauses",
+                "source_span": "The agent loop runs as a Temporal Workflow and resumes after failures and human-review pauses.",
+                "note": "Source states resumption after crashes and pauses."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Approvals live in workflow history, not the sandbox",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Approvals live in workflow history, not the sandbox",
+                "source_span": "from then on the decision belongs to the Workflow, not to any sandbox.",
+                "note": "Decisions are recorded in the Event History."
+              },
+              {
+                "schema_version": 1,
+                "claim": "In the recorded run, a deleted sandbox was rebuilt in about 17 seconds",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "in the recorded run, a deleted sandbox was rebuilt in about 17 seconds",
+                "source_span": "an operator deleted the exec sandbox partway through. The Workflow rebuilt it in about 17 seconds",
+                "note": "Directly stated."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Human approvals for long agent runs can now outlive the sandbox",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Human approvals for long agent runs can now outlive the sandbox, instead of vanishing when it is destroyed.",
+                "source_span": "Because grants live in the Event History, the sandbox is disposable. The Workflow can delete it ... then rebuild it with exactly the recorded grants.",
+                "note": "Approvals persist across sandbox deletion; 'now' is mild framing."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_56dceedae63ed7c1",
+          "headline": "Anthropic's SDK adds image blocks to MCP tool results",
+          "summary": "Anthropic's Python SDK v2.23.0 lets MCP (Model Context Protocol) tool results carry images, so each item in mcp_tool_result content is now a text or image block. It also adds a zero-data-retention storage option and organisation-level MCP disable errors. Loop over block types in your parser and swap in the mcp-client-2026-11-21 header.",
+          "take": "Update text-only tool-result parsers to handle typed image blocks when adopting the new MCP beta.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.23.0"
+          ],
+          "prior_coverage_ref": "c_e6eca2e1139974e2",
+          "signal": "try",
+          "verification": null
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_808f21eafe82e440",
+          "headline": "Nvidia lets teams run vLLM, SGLang or TensorRT-LLM unmodified in their own containers",
+          "summary": "Nvidia's Dynamo 1.8.0 adds a sidecar: the inference engine runs untouched in its own Kubernetes container, while a Rust process forwards requests over the engine's versioned gRPC interface. Nvidia's blog reports 20% more tokens than the in-process backend at high concurrency on GB200 NVL72. Already on Dynamo? Test your patched engine image in a sidecar pod this week.",
+          "take": "Engine upgrades no longer have to move in lockstep with the Dynamo worker; a versioned interface now separates them.",
+          "take_route": "R2",
+          "source_urls": [
+            "https://developer.nvidia.com/blog/run-any-inference-engine-in-its-own-container-with-a-more-modular-dynamo/"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "try",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_808f21eafe82e440",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "Nvidia lets teams run vLLM, SGLang or TensorRT-LLM unmodified in their own containers",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "Nvidia lets teams run vLLM, SGLang or TensorRT-LLM unmodified in their own containers",
+                "source_span": "the inference engine now runs unmodified in its own container",
+                "note": "Matches the source's sidecar description and the engines it names."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Nvidia's Dynamo 1.8.0 adds a sidecar",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Nvidia's Dynamo 1.8.0 adds a sidecar",
+                "source_span": "NVIDIA Dynamo 1.8.0, available now, introduces Dynamo as a sidecar.",
+                "note": "Directly stated."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The inference engine runs untouched in its own Kubernetes container",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "the inference engine runs untouched in its own Kubernetes container",
+                "source_span": "the inference engine runs unmodified in the main container",
+                "note": "Paraphrase of the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "A Rust process forwards requests over the engine's versioned gRPC interface",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "a Rust process forwards requests over the engine's versioned gRPC interface",
+                "source_span": "A Rust sidecar beside it registers the engine with Dynamo and forwards requests over the engine’s public, versioned gRPC API.",
+                "note": "Directly stated."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Nvidia's blog reports 20% more tokens than the in-process backend at high concurrency",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Nvidia's blog reports 20% more tokens than the in-process backend at high concurrency on GB200 NVL72",
+                "source_span": "In an AgentX benchmark, the sidecar helped deliver 20% more tokens than the in-process Dynamo at high concurrencies on NVIDIA GB200 NVL72.",
+                "note": "Attributed to Nvidia's blog, so the vendor-reported flag is kept."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The result was measured on GB200 NVL72",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "on GB200 NVL72",
+                "source_span": "at high concurrencies on NVIDIA GB200 NVL72",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Engine upgrades no longer have to move in lockstep with the Dynamo worker",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Engine upgrades no longer have to move in lockstep with the Dynamo worker",
+                "source_span": "Engine upgrades, custom images, and dependency changes all have to move in step with the worker. The sidecar replaces that coupling",
+                "note": "Matches the source's contrast between the old and new coupling."
+              },
+              {
+                "schema_version": 1,
+                "claim": "A versioned interface now separates the engine and the Dynamo worker",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "a versioned interface now separates them",
+                "source_span": "expose public, semantically versioned gRPC interfaces",
+                "note": "Directly stated."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        }
+      ],
+      "intro_lead": null,
+      "intro_body": null,
+      "synthesis": "The four items give teams practical ways to test honesty, preserve human approvals, update tool-result parsers and separate serving engines from their infrastructure. Reproduce vendor performance figures against your own workload."
+    },
+    {
+      "schema_version": 4,
+      "name": "currents",
+      "stories": [
+        {
+          "schema_version": 5,
+          "story_id": "c_05e9129aa593bacb",
+          "headline": "GitHub's in-house analytics agent now learns overnight from its own queries and session logs",
+          "summary": "GitHub's analytics agent Qubot runs two automated learning loops between requests. A nightly job turns deduplicated, human-written queries into a searchable library, lifting accuracy on hard questions by about 20 percentage points in offline tests. A weekly job mines session logs and opens pull requests with fixes.",
+          "take": "Agent improvement can now run as scheduled pull requests mined from session logs, instead of manual prompt tuning.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "watch",
+          "verification": null
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_098c1c9da1d4f70b",
+          "headline": "A desktop-assistant study trades lower estimated cloud costs for a lower task score",
+          "summary": "WorkX picks between a local and hosted model each turn. In nine simulated conversations, the authors estimate a 38.05% drop in API charges and 42.61% fewer cloud tokens, while their mean composite score fell from 95.53 to 86.44. This is a small preprint experiment, not a production cost estimate.",
+          "take": "Benchmark local-cloud routing against task success and total cost before relying on its savings.",
+          "take_route": "R3",
+          "source_urls": [
+            "https://arxiv.org/abs/2612.36899"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "watch",
+          "verification": null
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_af4c1748cd310bd9",
+          "headline": "One pretrained expert-routing model can be adapted to smaller memory budgets",
+          "summary": "Nested-MoE, an arXiv preprint, adapts a pretrained mixture-of-experts model into smaller nested variants by removing entire experts and jointly distilling the variants. In one experiment, Qwen3.5-35B-A3B at half capacity retained 97.1% of the teacher's accuracy with 45.9% less weight memory. Code and weights are public.",
+          "take": "Nested model variants could reduce the storage needed to support several memory budgets.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://arxiv.org/abs/2612.37744"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "watch",
+          "verification": null
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_8b6d07efa3d3b0d9",
+          "headline": "Google groups millions of shopper queries into topics using language models, with no vector maths",
+          "summary": "Google Research describes a topic-discovery system that skips embeddings. Language models build a topic tree directly from text, and differential privacy keeps only well-supported keywords. It powers the \"AI insights\" feature in Google Merchant Center, with lightweight distilled classifiers labelling the full query volume. Privacy-constrained analytics teams should note the pattern.",
+          "take": "Embedding-free topic trees are now a viable pattern for privacy-constrained analytics at Google's scale.",
+          "take_route": "R2",
+          "source_urls": [
+            "https://research.google/blog/embedding-free-topic-discovery-in-google-shopping/"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "watch",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_8b6d07efa3d3b0d9",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "Google groups millions of shopper queries into topics using language models, with no vector maths",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "Google groups millions of shopper queries into topics using language models, with no vector maths",
+                "source_span": "it operates entirely within the discrete text domain using large language models (LLMs)",
+                "note": "Source says embedding-free, no vector distances computed, across millions of queries."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Google Research describes a topic-discovery system that skips embeddings",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Google Research describes a topic-discovery system that skips embeddings.",
+                "source_span": "an embedding-free topic discovery framework",
+                "note": "Direct match."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Language models build a topic tree directly from text",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Language models build a topic tree directly from text",
+                "source_span": "builds an interpretable, top-down topic tree without ever computing a vector distance",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Differential privacy keeps only well-supported keywords",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "differential privacy keeps only well-supported keywords",
+                "source_span": "Rather than publishing all keywords, it applies private partition selection",
+                "note": "Thresholding yields a set of high-confidence, well-supported keywords."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The system powers the \"AI insights\" feature in Google Merchant Center",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "It powers the \"AI insights\" feature in Google Merchant Center",
+                "source_span": "power the \"AI insights\" feature in Google Merchant Center",
+                "note": "Direct match."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Lightweight distilled classifiers label the full query volume",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "lightweight distilled classifiers labelling the full query volume",
+                "source_span": "we train lightweight distilled classifiers to label the full query volume",
+                "note": "Direct match."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Embedding-free topic trees are now a viable pattern for privacy-constrained analytics at Google's scale",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Embedding-free topic trees are now a viable pattern for privacy-constrained analytics at Google's scale.",
+                "source_span": "deployed it to power the \"AI insights\" feature in Google Merchant Center across hundreds of retail categories and millions of commercial queries",
+                "note": "Deployment at scale with DP guarantees backs the viability claim."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        }
+      ],
+      "intro_lead": null,
+      "intro_body": null,
+      "synthesis": "Scheduled learning, local-or-cloud routing, smaller nested models and text-based topic trees offer ways to change how systems run without simply increasing model size. The measured gains still need testing in your environment."
+    }
+  ],
+  "digest": [
+    {
+      "schema_version": 1,
+      "lead": "Vercel passes batch discounts straight through.",
+      "sentence": "Its gateway runs OpenAI and Anthropic batch jobs at zero markup, but batches cannot use Zero Data Retention.",
+      "story_ids": [
+        "c_07c4d2f8730b0518"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "lead": "METR examined Anthropic's internal controls.",
+      "sentence": "Two reports distinguish monitoring weaknesses from uncertainty about models' harmful behavior.",
+      "story_ids": [
+        "c_a0a9ab3554fd5826"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "lead": "Anthropic's SDK adds MCP image results.",
+      "sentence": "With the new MCP beta, version 2.23.0 supports both text and image blocks.",
+      "story_ids": [
+        "c_56dceedae63ed7c1"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "lead": "WorkX trades task score for lower estimated API cost.",
+      "sentence": "In nine simulated conversations, estimated API charges fell 38.05%, while the mean composite score fell to 86.44.",
+      "story_ids": [
+        "c_098c1c9da1d4f70b"
+      ]
+    }
+  ],
+  "generated_at": "2026-12-23T21:16:01.943560Z",
+  "prompt_versions": {
+    "rank": "v0.7",
+    "summarise": "v0.24",
+    "pulse": "v0.10",
+    "digest": "v1.1"
+  },
+  "notes": "shape: green -- pulse: 1, big_picture: 4, hands_on: 5, currents: 5"
+}
