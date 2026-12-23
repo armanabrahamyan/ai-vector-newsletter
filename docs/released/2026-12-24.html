@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Vector &mdash; Issue No. 105 &middot; 24 December 2026</title>
+<meta name="description" content="Vercel lets teams run bulk AI jobs at discounted batch prices through one gateway. Issue No. 105 of AI Vector.">
+<meta name="theme-color" content="#faf9f5">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="mask-icon" href="../favicon.svg" color="#3b352d">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{
+  --paper:oklch(0.987 0.004 95);--paper-2:oklch(0.965 0.006 90);
+  /* --ink-3 is 0.55, NOT the palette's 0.56. Measured on --paper, 0.56 gives
+     4.49:1 -- a hundredth under the 4.5:1 AA floor for normal text, and the
+     dateline, caveats and footer are all normal text at 11px. 0.55 gives
+     4.68:1. Held deliberately; see the colour note in READING_EXPERIENCE.md. */
+  --ink:oklch(0.255 0.012 60);--ink-2:oklch(0.46 0.012 62);--ink-3:oklch(0.55 0.010 66);
+  --line:oklch(0.905 0.006 80);--line-2:oklch(0.845 0.008 78);
+  /* Accent: warm vermilion (~#9f3b2e), 6.45:1 on --paper. The palette rule is
+     never blue, navy or black as an accent -- every accent on this page runs
+     through this one token, so the swap is this line plus a:hover. */
+  --accent:oklch(0.49 0.135 30);
+  /* Sanctioned semantic triad, for badge surfaces we have not built yet:
+       rust  oklch(0.55 0.090 45)  -- 4.84:1 on --paper
+       amber oklch(0.54 0.085 72)  -- 4.95:1 on --paper
+       sage  oklch(0.52 0.075 156) -- 5.11:1 on --paper
+     Deliberately NOT declared as tokens: the evidence chip they were built
+     for is deleted, and dead tokens in a permanent artifact are what got us
+     here. The authoritative record lives in READING_EXPERIENCE.md. */
+  /* The text measure. One token, so the operator banner below can track the
+     column instead of restating its width. */
+  --measure:620px;
+  --serif:'Newsreader',Georgia,'Times New Roman',serif;
+  --mono:'IBM Plex Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--paper-2);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{font-family:var(--serif);color:var(--ink);font-size:18px;line-height:1.65}
+a{color:var(--accent)}a:hover{color:oklch(0.40 0.135 30)}
+.page{max-width:812px;margin:0 auto;background:var(--paper);box-shadow:0 1px 3px rgba(12,12,12,.04),0 12px 60px rgba(12,12,12,.06);padding:64px 96px 76px}
+.measure{max-width:var(--measure);margin:0 auto;width:100%}
+/* Inline code. Real summaries carry literal `backticks` (six occurrences in
+   the released archive); the `code_spans` filter turns them into this. */
+code{font-family:var(--mono);font-size:.85em;background:var(--paper-2);padding:.1em .3em;border-radius:2px}
+.kicker{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap}
+.kicker.accent{color:var(--accent)}
+.rule{height:2px;background:var(--ink);border:0;margin:0}
+.hr{height:1px;background:var(--line);border:0;margin:0}
+.tag{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.tag::before{content:'';width:14px;height:1.5px;background:var(--accent);display:inline-block}
+.src{position:relative;font-family:var(--mono);font-size:11px;color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line-2);padding-bottom:1px;white-space:nowrap}
+.src .arw{color:var(--accent)}
+/* Quiet navigation links. Same register as .src -- mono, ink-2, a hairline
+   underline from --line-2, accent on hover. Reusing that pattern rather than
+   inventing one keeps the page to a single "this is a link" signal. */
+.navlink{font-family:var(--mono);color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line-2);padding-bottom:1px;white-space:nowrap}
+.navlink:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.masthead{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+/* The lockup is the home link. No visual change: colour is inherited so the
+   wordmark stays ink and the slash keeps its accent, and there is no underline
+   and no hover shift -- a 32px masthead recolouring on hover would be loud. */
+.brand a,.brand a:hover{color:inherit;text-decoration:none}
+.brand{font-family:var(--serif);font-weight:500;font-size:32px;letter-spacing:-.02em;margin:0}
+/* The mark. Ink, never accent -- the accent is spent on the slash. An
+   inline-block on the text baseline leaves .masthead's baseline alignment
+   (and so the meta line on the right) exactly where it was. */
+.brand .mark{display:inline-block;width:22px;height:22px;margin-right:14px;vertical-align:baseline;color:var(--ink)}
+.brand .mark svg{display:block;width:100%;height:100%;fill:currentColor}
+.brand .slash{color:var(--accent)}
+.mast-meta{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);white-space:nowrap}
+.mast-meta .navlink{font-size:11.5px}
+.skim-head,.full-head{display:flex;align-items:baseline;gap:12px;margin-bottom:16px}
+.skim-head .hr,.full-head .hr{flex:1}
+.skim p{margin:0 0 13px;font-size:18px;line-height:1.55}
+.skim p:last-child{margin-bottom:0}
+.skim strong{font-weight:600}
+.skim span{color:var(--ink-2)}
+h1{margin:0;font-weight:500;font-size:35px;line-height:1.12;letter-spacing:-.015em}
+.takeaway{margin:0;font-size:18.5px;line-height:1.65;font-weight:600}
+.dek{margin:0;font-size:17.5px;line-height:1.65;color:var(--ink-2)}
+.dek em{color:var(--ink-3)}
+.story-meta{display:flex;align-items:center;gap:18px;margin-top:2px}
+.story-meta .src{margin-left:auto}
+.section-head{border-top:2px solid var(--ink);padding-top:20px}
+.section-head .row{display:flex;align-items:baseline;justify-content:space-between}
+.section-head h2{margin:0;font-weight:500;font-size:27.5px;letter-spacing:-.01em}
+.section-head .synthesis{margin:12px 0 0;font-style:italic;font-size:17px;line-height:1.55;color:var(--ink-2)}
+article h3{margin:0;font-weight:500;font-size:24px;line-height:1.2;letter-spacing:-.008em}
+article .takeaway{font-size:18px}
+article .dek{font-size:17.5px}
+.stack{display:flex;flex-direction:column;gap:12px}
+/* Stack rhythm: 12px holds headline+take together as one co-read unit; the
+   extra 6px opens the gap to 18px before the summary, so the eye sees a
+   group and then a body, not three evenly spaced paragraphs. */
+.stack>.takeaway{margin-bottom:6px}
+.gap14{display:flex;flex-direction:column;gap:14px}
+.issue{display:flex;flex-direction:column;gap:42px}
+.section{display:flex;flex-direction:column;gap:32px}
+/* Colophon: wordmark, by-line, ethos packed left on a 14px rhythm, with the
+   archive link pushed to the right edge by margin-left:auto -- the same trick
+   .story-meta .src already uses, so the page has one alignment idiom. Wraps
+   on narrow screens instead of overflowing. */
+footer.colophon{border-top:2px solid var(--ink);padding-top:16px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;row-gap:8px}
+footer.colophon .brand-sm{font-weight:500;font-size:19px}
+footer.colophon .by{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+footer.colophon .ethos{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+footer.colophon .navlink{font-size:11px}
+/* The two nav links travel as one unit so a narrow measure wraps them
+   together to the next line rather than splitting them across two. */
+footer.colophon .colo-nav{margin-left:auto;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+@media(max-width:720px){.page{padding:44px 24px 52px}h1{font-size:28.5px}article h3{font-size:21px}.story-meta{flex-wrap:wrap}.story-meta .src{margin-left:0}
+/* Tap target. The visible source link is ~13px tall, far under the 44px
+   minimum. This overlay grows the hit area without moving a pixel of the
+   meta row: vertical padding plus a negative margin would have dragged the
+   border-bottom underline ~16px away from the text it underlines. */
+.src::after{content:'';position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);height:44px}}
+/* Phone. Without this the measure fell to roughly 38 characters per line. */
+@media(max-width:480px){.page{padding:34px 16px 44px}body{font-size:17px}h1{font-size:29px}article h3{font-size:21px}
+/* The meta line gained "All issues" and can no longer be guaranteed to fit on
+   one line on a small phone. Let it wrap rather than overflow the page. */
+.mast-meta{white-space:normal}}
+</style>
+</head>
+<body>
+<main class="page">
+<div class="issue">
+
+<header class="measure">
+  <div class="masthead">
+    <div class="brand"><a href="../index.html"><span class="mark" aria-hidden="true"><svg viewBox="0 0 100 100" role="presentation"><path fill-rule="evenodd" fill="currentColor" d="M0 0L100 0L100 100L0 100ZM18.37 0L36.37 84.7L100 16.46L100 0L93.47 0L45.63 51.3L34.72 0Z"/></svg></span>AI<span class="slash">/</span>Vector</a></div>
+    <span class="mast-meta">No. 105 &middot; 24 Dec &middot; 4 min &middot; <a class="navlink" href="../index.html">All issues &rarr;</a></span>
+  </div>
+  <hr class="rule" style="margin-top:14px">
+</header>
+
+<section class="measure">
+  <div class="skim-head"><span class="kicker accent">The 30-second read</span><hr class="hr"></div>
+  <div class="skim">
+    <p><strong>Vercel passes batch discounts straight through.</strong> <span>Its gateway runs OpenAI and Anthropic batch jobs at zero markup, but batches cannot use Zero Data Retention.</span></p>
+    <p><strong>METR got inside Anthropic for months.</strong> <span>Two researchers sat in the lab for the review, and Anthropic redacted nothing material to their conclusions.</span></p>
+    <p><strong>Anthropic&#39;s SDK update breaks text-only parsers.</strong> <span>Version 2.23.0 lets MCP tool results carry image blocks, so parsers must handle both text and images.</span></p>
+    <p><strong>WorkX trades accuracy for cheaper turns.</strong> <span>Routing steps between local and cloud models cut API charges 38.05%, while the composite score fell to 86.44.</span></p>
+  </div>
+</section>
+
+<section class="measure gap14">
+  <div class="full-head"><span class="kicker">The full read</span><hr class="hr"></div>
+  <div class="kicker accent" style="margin-top:10px">The Pulse &middot; Story of the day</div>
+  <h1>Vercel lets teams run bulk AI jobs at discounted batch prices through one gateway</h1>
+  <p class="takeaway">Evaluation and bulk-extraction runs can now go through one gateway at batch rates, not separate provider accounts.</p>
+  <p class="dek">Vercel&#39;s AI Gateway now runs batch jobs in beta, passing each provider&#39;s discounted batch prices through at zero markup. Existing OpenAI Batch or Anthropic Message Batches code works by changing the baseURL, and jobs finish within 24 hours. Batches can&#39;t use Zero Data Retention, so check data rules before moving evaluations or bulk extraction.</p>
+  <div class="story-meta">
+    <a class="src" href="https://vercel.com/changelog/batch-processing-now-available-on-ai-gateway" target="_blank" rel="noreferrer">vercel.com <span class="arw">&rarr;</span></a>
+  </div>
+</section>
+<section class="section big_picture">
+  <div class="section-head measure">
+    <div class="row"><h2>The Big Picture</h2><span class="kicker">4 stories</span></div>
+    <p class="synthesis">Anthropic is writing the terms of scrutiny from both sides: it lets outside auditors inside its own walls, while narrowing what customers and rivals may do with its models. Leaders buying from a frontier vendor now negotiate access, audit rights and usage limits together.</p>
+  </div>
+  <article class="measure stack">
+    <h3>METR embedded two researchers at Anthropic to test how it polices its own agents</h3>
+    <p class="takeaway">Agent-control claims can now rest on outside researchers&#39; access, not a lab&#39;s own safety write-up.</p>
+    <p class="dek">Between 8 October and 11 December, two METR researchers sat inside Anthropic to assess whether its internal agents are properly monitored and controlled. Anthropic agreed to a scope broader than METR proposed, and redacted nothing material to the conclusions. Who in your organisation signs off on a vendor&#39;s agent-control evidence, and what would they need to see before they did?</p>
+    <div class="story-meta"><span class="tag">discuss</span>
+      <a class="src" href="https://www.alignmentforum.org/posts/N3LHaPaHHyny4oGNd/independent-assessment-of-anthropic-s-agent-control-and" target="_blank" rel="noreferrer">alignmentforum.org <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>Anthropic let outside METR researchers probe its frontier model for worst-case misalignment</h3>
+    <p class="takeaway">Model-risk sign-off on frontier vendors now has an outside-auditor precedent, not just the lab&#39;s own assurances.</p>
+    <p class="dek">METR researchers were embedded at Anthropic to probe a frontier model for plausible worst-case misalignment. Anthropic gave the access METR called necessary, plus broad access to staff and internal conversations, and redacted nothing material to the conclusions. If outsiders can audit a lab&#39;s model, will your vendor contracts demand the same?</p>
+    <div class="story-meta"><span class="tag">discuss</span>
+      <a class="src" href="https://www.alignmentforum.org/posts/FGdMJgonhrwewLJne/independent-assessment-of-plausible-worst-case-misalignment" target="_blank" rel="noreferrer">alignmentforum.org <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>Anthropic&#39;s next Opus model will be the first to block use for pretraining research</h3>
+    <p class="takeaway">Labs competing with Anthropic can no longer count on its flagship models to speed up their own research.</p>
+    <p class="dek">Anthropic&#39;s Claude Sonnet 5.6 and Opus 5.6 keep their predecessors&#39; prices, and Sonnet 5.6 is now the free tier. Starting with the next Opus model, Anthropic will block pretraining research, citing runaway compute multipliers. Critics call it pulling up the ladder; a &#34;MIT + NO CLAUDE&#34; licence already sits in 11,000 repositories. If your roadmap leans on one vendor, can its rules change underneath you?</p>
+    <div class="story-meta"><span class="tag">discuss</span>
+      <a class="src" href="https://simonwillison.net/2026/Dec/21/claude-5-6/" target="_blank" rel="noreferrer">simonwillison.net <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>Anthropic&#39;s new flagship model beats rivals at a fraction of the cost per task</h3>
+    <p class="takeaway">Vendor contracts now price frontier models per finished task, where per-token list prices once settled the comparison.</p>
+    <p class="dek">Anthropic&#39;s Opus 5.6 tops the Artificial Analysis Intelligence Index at 65, and at low effort scores 59 for $1.42 a task, against $12.22 for Opus 5.5 at max. List prices are unchanged. Structured outputs lose their schema guarantee and 30-day retention is mandatory. Which cost line does your procurement team trust?</p>
+    <div class="story-meta"><span class="tag">act</span>
+      <a class="src" href="https://latent.space/p/ainews-claude-opus-sonnet-5-6/" target="_blank" rel="noreferrer">latent.space <span class="arw">&rarr;</span></a>
+      <a class="src" href="https://tldr.tech/ai/2026-12-22" target="_blank" rel="noreferrer">tldr.tech <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+</section>
+
+<section class="section hands_on">
+  <div class="section-head measure">
+    <div class="row"><h2>Hands-On</h2><span class="kicker">5 stories</span></div>
+    <p class="synthesis">Each of these five items is a public artefact you can pull this week: an eval repo, an ontology branch, a tutorial, an SDK release and a container sidecar. Most performance figures come from the vendor&#39;s own run, so reproduce them yourself.</p>
+  </div>
+  <article class="measure stack">
+    <h3>Anthropic Fellows open-source 12 tests that catch AI models lying, fabricating and overreaching</h3>
+    <p class="takeaway">Teams can now test agent honesty with public replications of lab evaluations, instead of relying on system-card claims.</p>
+    <p class="dek">Researchers in the Anthropic Fellows Program have released replications of 12 evaluations inspired by frontier-model system cards, covering dishonesty, deception, fabrication and overeagerness. Data and code are public in the safety-research/open_prosaic_evals repo. Run them on the model behind your agent this week and compare failure rates with your current red-team suite.</p>
+    <div class="story-meta"><span class="tag">try</span>
+      <a class="src" href="https://www.alignmentforum.org/posts/rhvmBRHcZNvhxgSQh/open-sourcing-replications-of-12-system-card-alignment" target="_blank" rel="noreferrer">alignmentforum.org <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>Databricks open-sources the context layer that feeds its enterprise agents, and any vendor&#39;s agent can use it</h3>
+    <p class="takeaway">Business context can now live in an open layer your agents share, instead of inside each vendor&#39;s platform.</p>
+    <p class="dek">Databricks has released an initial Unity Ontology on a branch of Unity Catalog OSS, with a control plane, an MCP server and APIs. OntoRank scores knowledge by how often it&#39;s referenced and by organisational hierarchy. Any agent can connect via MCP. Already on Unity Catalog? Point one non-Genie agent at it and compare answers against your current retrieval setup.</p>
+    <div class="story-meta"><span class="tag">try</span>
+      <a class="src" href="https://latent.space/p/databricks-unity-ontology/" target="_blank" rel="noreferrer">latent.space <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>NVIDIA shows how to keep multi-day AI agents governed and traceable through crashes</h3>
+    <p class="takeaway">Human approvals for long agent runs can now outlive the sandbox, instead of vanishing when it is destroyed.</p>
+    <p class="dek">NVIDIA&#39;s tutorial combines OpenShell sandboxes, Temporal workflows and NeMo Relay tracing so an agent survives crashes and day-long approval pauses. Approvals live in workflow history, not the sandbox; in the recorded run, a deleted sandbox was rebuilt in about 17 seconds. Replicate the pattern on one long-running agent that waits on human sign-off.</p>
+    <div class="story-meta"><span class="tag">try</span>
+      <a class="src" href="https://developer.nvidia.com/blog/controlling-and-tracing-durable-simulation-agents-with-nvidia-openshell-and-nvidia-nemo-relay/" target="_blank" rel="noreferrer">developer.nvidia.com <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>Anthropic&#39;s Python SDK now returns images from tools, and breaks code that expects only text</h3>
+    <p class="takeaway">Tool-result parsers written for plain text now fail on image blocks that MCP servers can legitimately return.</p>
+    <p class="dek">Anthropic&#39;s Python SDK v2.23.0 lets MCP (Model Context Protocol) tool results carry images, so each item in mcp_tool_result content is now a text or image block. It also adds a zero-data-retention storage option and organisation-level MCP disable errors. Loop over block types in your parser and swap in the mcp-client-2026-11-21 header.</p>
+    <div class="story-meta"><span class="tag">try</span>
+      <a class="src" href="https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.23.0" target="_blank" rel="noreferrer">github.com <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>Nvidia lets teams run vLLM, SGLang or TensorRT-LLM unmodified in their own containers</h3>
+    <p class="takeaway">Engine upgrades no longer have to move in lockstep with the Dynamo worker; a versioned interface now separates them.</p>
+    <p class="dek">Nvidia&#39;s Dynamo 1.8.0 adds a sidecar: the inference engine runs untouched in its own Kubernetes container, while a Rust process forwards requests over the engine&#39;s versioned gRPC interface. Nvidia&#39;s blog reports 20% more tokens than the in-process backend at high concurrency on GB200 NVL72. Already on Dynamo? Test your patched engine image in a sidecar pod this week.</p>
+    <div class="story-meta"><span class="tag">try</span>
+      <a class="src" href="https://developer.nvidia.com/blog/run-any-inference-engine-in-its-own-container-with-a-more-modular-dynamo/" target="_blank" rel="noreferrer">developer.nvidia.com <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+</section>
+
+<section class="section currents">
+  <div class="section-head measure">
+    <div class="row"><h2>Currents</h2><span class="kicker">5 items</span></div>
+    <p class="synthesis">Each of these items cuts the running cost of an agent through a design choice rather than a bigger model: continuous listening, overnight self-improvement, local-or-cloud routing, smaller nested models and LLM-built topic trees. Most rest on vendor or preprint figures, which keeps them here.</p>
+  </div>
+  <article class="measure stack">
+    <h3>OpenAI, Google and Thinking Machines each ship voice models that listen while they talk</h3>
+    <p class="takeaway">Voice-agent budgets now price idle listening by the hour, where turn-based pipelines billed only per exchange.</p>
+    <p class="dek">If this holds, voice agents are moving from turn-taking to continuous listening. OpenAI&#39;s GPT-Live-1.2 adds video to full-duplex audio and hands tasks to a backend model. Artificial Analysis puts an hour of conversation at $1.41 to $8.12 across models. Standby pricing is the line to model.</p>
+    <div class="story-meta"><span class="tag">watch</span>
+      <a class="src" href="https://latent.space/p/ainews-gpt-live-1-2/" target="_blank" rel="noreferrer">latent.space <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>GitHub&#39;s in-house analytics agent now learns overnight from its own queries and session logs</h3>
+    <p class="takeaway">Agent improvement can now run as scheduled pull requests mined from session logs, instead of manual prompt tuning.</p>
+    <p class="dek">GitHub&#39;s analytics agent Qubot runs two automated learning loops between requests. A nightly job turns deduplicated, human-written queries into a searchable library, lifting accuracy on hard questions by about 20 percentage points in offline tests. A weekly job mines session logs and opens pull requests with fixes.</p>
+    <div class="story-meta"><span class="tag">watch</span>
+      <a class="src" href="https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/" target="_blank" rel="noreferrer">blog.github.com <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>A desktop assistant that mixes local and cloud models cuts cloud costs by 38%</h3>
+    <p class="takeaway">Per-step routing between laptop and cloud is now a real cost lever, and accuracy is what it costs.</p>
+    <p class="dek">If this holds, desktop agents may not need the cloud for every turn. WorkX picks a local or cloud model per step. Across nine simulated conversations, cloud tokens fell 42.61% and API charges 38.05%, while the composite score slipped from 95.53 to 86.44. Code is on GitHub.</p>
+    <div class="story-meta"><span class="tag">watch</span>
+      <a class="src" href="https://huggingface.co/papers/2612.36899" target="_blank" rel="noreferrer">huggingface.co <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>One pretrained expert-routing model can be cut into smaller versions that keep about 97% of accuracy</h3>
+    <p class="takeaway">Serving one model at several memory sizes no longer requires storing a separate checkpoint for each tier.</p>
+    <p class="dek">Nested-MoE, an arXiv preprint, turns one pretrained mixture-of-experts model into nested smaller versions by removing whole experts, then retraining them together. At half capacity, Qwen3.5-35B-A3B keeps 97.1% of teacher accuracy with 45.9% less weight memory. Code and models are public, and the 97.1% accuracy figure comes from one model, Qwen3.5-35B-A3B, at half capacity.</p>
+    <div class="story-meta"><span class="tag">watch</span>
+      <a class="src" href="https://huggingface.co/papers/2612.37744" target="_blank" rel="noreferrer">huggingface.co <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>Google groups millions of shopper queries into topics using language models, with no vector maths</h3>
+    <p class="takeaway">Embedding-free topic trees are now a viable pattern for privacy-constrained analytics at Google&#39;s scale.</p>
+    <p class="dek">Google Research describes a topic-discovery system that skips embeddings. Language models build a topic tree directly from text, and differential privacy keeps only well-supported keywords. It powers the &#34;AI insights&#34; feature in Google Merchant Center, with lightweight distilled classifiers labelling the full query volume. Privacy-constrained analytics teams should note the pattern.</p>
+    <div class="story-meta"><span class="tag">watch</span>
+      <a class="src" href="https://research.google/blog/embedding-free-topic-discovery-in-google-shopping/" target="_blank" rel="noreferrer">research.google <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+</section>
+
+<footer class="colophon measure">
+  <span class="brand-sm">AI<span class="slash" style="color:var(--accent)">/</span>Vector</span><span class="by"><a class="navlink" href="https://armanabrahamyan.com">Arman Abrahamyan</a></span>
+  <span class="ethos">Curated, not aggregated. AI-drafted, human-accountable.</span>
+  <span class="colo-nav"><a class="navlink" href="../how-its-made.html">how it's made &rarr;</a><a class="navlink" href="../index.html">all issues &rarr;</a></span>
+</footer>
+
+</div>
+</main>
+<script data-goatcounter="https://aivector.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

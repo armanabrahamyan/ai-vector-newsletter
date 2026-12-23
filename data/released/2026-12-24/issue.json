@@ -1,0 +1,1693 @@
+{
+  "schema_version": 9,
+  "issue_number": 105,
+  "revision": 0,
+  "date": "2026-12-24",
+  "pulse": {
+    "schema_version": 4,
+    "name": "pulse",
+    "stories": [
+      {
+        "schema_version": 5,
+        "story_id": "c_07c4d2f8730b0518",
+        "headline": "Vercel lets teams run bulk AI jobs at discounted batch prices through one gateway",
+        "summary": "Vercel's AI Gateway now runs batch jobs in beta, passing each provider's discounted batch prices through at zero markup. Existing OpenAI Batch or Anthropic Message Batches code works by changing the baseURL, and jobs finish within 24 hours. Batches can't use Zero Data Retention, so check data rules before moving evaluations or bulk extraction.",
+        "take": "Evaluation and bulk-extraction runs can now go through one gateway at batch rates, not separate provider accounts.",
+        "take_route": "R1",
+        "source_urls": [
+          "https://vercel.com/changelog/batch-processing-now-available-on-ai-gateway"
+        ],
+        "prior_coverage_ref": null,
+        "signal": "try",
+        "verification": {
+          "schema_version": 1,
+          "story_id": "c_07c4d2f8730b0518",
+          "prompt_version": "v0.8",
+          "claims": [
+            {
+              "schema_version": 1,
+              "claim": "Vercel lets teams run bulk AI jobs at discounted batch prices through one gateway",
+              "verdict": "supported",
+              "location": "headline",
+              "summary_span": "Vercel lets teams run bulk AI jobs at discounted batch prices through one gateway",
+              "source_span": "Batch processing is now available in beta on AI Gateway for asynchronous text generation jobs like evaluations, classification, and bulk extraction. Batches are processed at each provider's discounted batch prices.",
+              "note": "Matches the source's description of batch processing on AI Gateway."
+            },
+            {
+              "schema_version": 1,
+              "claim": "Vercel's AI Gateway now runs batch jobs in beta",
+              "verdict": "supported",
+              "location": "body",
+              "summary_span": "Vercel's AI Gateway now runs batch jobs in beta",
+              "source_span": "Batch processing is now available in beta on AI Gateway",
+              "note": "Directly stated."
+            },
+            {
+              "schema_version": 1,
+              "claim": "AI Gateway passes each provider's discounted batch prices through at zero markup",
+              "verdict": "supported",
+              "location": "body",
+              "summary_span": "passing each provider's discounted batch prices through at zero markup",
+              "source_span": "Batches are processed at each provider's discounted batch prices. ... at zero markup",
+              "note": "Both the discounted prices and the zero markup are stated in the source."
+            },
+            {
+              "schema_version": 1,
+              "claim": "Existing OpenAI Batch or Anthropic Message Batches code works by changing the baseURL",
+              "verdict": "supported",
+              "location": "body",
+              "summary_span": "Existing OpenAI Batch or Anthropic Message Batches code works by changing the baseURL",
+              "source_span": "Point existing OpenAI Batch (for OpenAI models) or Anthropic Message Batches code at AI Gateway by changing baseURL",
+              "note": "Directly stated."
+            },
+            {
+              "schema_version": 1,
+              "claim": "Batch jobs finish within 24 hours",
+              "verdict": "supported",
+              "location": "body",
+              "summary_span": "jobs finish within 24 hours",
+              "source_span": "Batches finish within 24 hours",
+              "note": "Directly stated."
+            },
+            {
+              "schema_version": 1,
+              "claim": "Batches can't use Zero Data Retention",
+              "verdict": "supported",
+              "location": "body",
+              "summary_span": "Batches can't use Zero Data Retention",
+              "source_span": "batch processing does not qualify for Zero Data Retention or Audited ZDR, and requests fail at submission if either setting is active",
+              "note": "Directly stated."
+            },
+            {
+              "schema_version": 1,
+              "claim": "Evaluation and bulk-extraction runs can now go through one gateway at batch rates",
+              "verdict": "supported",
+              "location": "body",
+              "summary_span": "Evaluation and bulk-extraction runs can now go through one gateway at batch rates, not separate provider accounts.",
+              "source_span": "asynchronous text generation jobs like evaluations, classification, and bulk extraction. Batches are processed at each provider's discounted batch prices.",
+              "note": "Consistent with the source; BYOK and API key budgets support using the gateway rather than separate accounts."
+            },
+            {
+              "schema_version": 1,
+              "claim": "Vercel passes batch discounts straight through.",
+              "verdict": "supported",
+              "location": "body",
+              "summary_span": "Vercel passes batch discounts straight through.",
+              "source_span": "Batches are processed at each provider's discounted batch prices.",
+              "note": "digest: Provider discounted batch prices are used, and spend is at zero markup."
+            },
+            {
+              "schema_version": 1,
+              "claim": "Vercel's gateway runs OpenAI and Anthropic batch jobs at zero markup.",
+              "verdict": "supported",
+              "location": "body",
+              "summary_span": "Its gateway runs OpenAI and Anthropic batch jobs at zero markup",
+              "source_span": "Track batch usage alongside synchronous traffic at zero markup",
+              "note": "digest: Zero markup is stated, and OpenAI and Anthropic batch APIs are both supported."
+            },
+            {
+              "schema_version": 1,
+              "claim": "Batches cannot use Zero Data Retention.",
+              "verdict": "supported",
+              "location": "body",
+              "summary_span": "batches cannot use Zero Data Retention",
+              "source_span": "batch processing does not qualify for Zero Data Retention or Audited ZDR, and requests fail at submission if either setting is active.",
+              "note": "digest: The source states this directly."
+            }
+          ],
+          "has_contradiction": false,
+          "has_unsupported": false,
+          "headline_flagged": false
+        }
+      }
+    ],
+    "intro_lead": null,
+    "intro_body": null,
+    "synthesis": null
+  },
+  "sections": [
+    {
+      "schema_version": 4,
+      "name": "big_picture",
+      "stories": [
+        {
+          "schema_version": 5,
+          "story_id": "c_a0a9ab3554fd5826",
+          "headline": "METR embedded two researchers at Anthropic to test how it polices its own agents",
+          "summary": "Between 8 October and 11 December, two METR researchers sat inside Anthropic to assess whether its internal agents are properly monitored and controlled. Anthropic agreed to a scope broader than METR proposed, and redacted nothing material to the conclusions. Who in your organisation signs off on a vendor's agent-control evidence, and what would they need to see before they did?",
+          "take": "Agent-control claims can now rest on outside researchers' access, not a lab's own safety write-up.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://www.alignmentforum.org/posts/N3LHaPaHHyny4oGNd/independent-assessment-of-anthropic-s-agent-control-and"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "discuss",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_a0a9ab3554fd5826",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "METR embedded two researchers at Anthropic to test how it polices its own agents",
+                "verdict": "unverifiable",
+                "location": "headline",
+                "summary_span": "METR embedded two researchers at Anthropic to test how it polices its own agents",
+                "source_span": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems [METR Mid-Oct to Early Dec]",
+                "note": "Title shows METR independently assessed Anthropic's agent control, but the excerpt says nothing about embedding or two researchers."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Between 8 October and 11 December, METR researchers sat inside Anthropic",
+                "verdict": "unverifiable",
+                "location": "body",
+                "summary_span": "Between 8 October and 11 December, two METR researchers sat inside Anthropic",
+                "source_span": "[METR Mid-Oct to Early Dec]",
+                "note": "Title gives only approximate mid-Oct to early Dec timing; exact dates and the embedding are not in the excerpt."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Two METR researchers sat inside Anthropic",
+                "verdict": "unverifiable",
+                "location": "body",
+                "summary_span": "two METR researchers sat inside Anthropic",
+                "source_span": "",
+                "note": "The excerpt does not give the number of researchers or their location."
+              },
+              {
+                "schema_version": 1,
+                "claim": "METR assessed whether Anthropic's internal agents are properly monitored and controlled",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "to assess whether its internal agents are properly monitored and controlled",
+                "source_span": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems",
+                "note": "Consistent with the title."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Anthropic agreed to a scope broader than METR proposed",
+                "verdict": "unverifiable",
+                "location": "body",
+                "summary_span": "Anthropic agreed to a scope broader than METR proposed",
+                "source_span": "",
+                "note": "Scope negotiation is not in the excerpt."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Anthropic redacted nothing material to the conclusions",
+                "verdict": "unverifiable",
+                "location": "body",
+                "summary_span": "redacted nothing material to the conclusions",
+                "source_span": "",
+                "note": "Redaction is not covered in the excerpt."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Agent-control claims can now rest on outside researchers' access, not a lab's own safety write-up.",
+                "verdict": "unverifiable",
+                "location": "body",
+                "summary_span": "Agent-control claims can now rest on outside researchers' access, not a lab's own safety write-up.",
+                "source_span": "",
+                "note": "Editorial position that depends on details of the assessment's access, which the excerpt lacks."
+              },
+              {
+                "schema_version": 1,
+                "claim": "METR got inside Anthropic for months.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "METR got inside Anthropic for months.",
+                "source_span": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems [METR Mid-Oct to Early Dec]",
+                "note": "digest: Titles show METR assessments running mid-Oct to early Dec, roughly two months, consistent with 'months'."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Two researchers sat in the lab for the review.",
+                "verdict": "unverifiable",
+                "location": "body",
+                "summary_span": "Two researchers sat in the lab for the review",
+                "source_span": "",
+                "note": "digest: The excerpt has only titles and bylines and says nothing about two researchers or an in-lab presence."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Anthropic redacted nothing material to METR's conclusions.",
+                "verdict": "unverifiable",
+                "location": "body",
+                "summary_span": "Anthropic redacted nothing material to their conclusions.",
+                "source_span": "",
+                "note": "digest: The excerpt has no content about redactions."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Anthropic lets outside auditors inside its own walls.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "it lets outside auditors inside its own walls",
+                "source_span": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems [METR Mid-Oct to Early Dec]",
+                "note": "synthesis: METR published independent assessments of Anthropic's systems and models."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Anthropic is narrowing what customers and rivals may do with its models.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "narrowing what customers and rivals may do with its models",
+                "source_span": "Starting with our next Opus model, we’ll block research on LLM pretraining.",
+                "note": "synthesis: The pretraining-research restrictions, along with the retention and structured-output changes, narrow permitted use."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Leaders buying from a frontier vendor now negotiate access, audit rights and usage limits together.",
+                "verdict": "unverifiable",
+                "location": "body",
+                "summary_span": "Leaders buying from a frontier vendor now negotiate access, audit rights and usage limits together.",
+                "source_span": "",
+                "note": "synthesis: This is an editorial claim about buyer negotiating practice and the source does not address it."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_5643a2d29970807f",
+          "headline": "Anthropic let outside METR researchers probe its frontier model for worst-case misalignment",
+          "summary": "METR researchers were embedded at Anthropic to probe a frontier model for plausible worst-case misalignment. Anthropic gave the access METR called necessary, plus broad access to staff and internal conversations, and redacted nothing material to the conclusions. If outsiders can audit a lab's model, will your vendor contracts demand the same?",
+          "take": "Model-risk sign-off on frontier vendors now has an outside-auditor precedent, not just the lab's own assurances.",
+          "take_route": "R2",
+          "source_urls": [
+            "https://www.alignmentforum.org/posts/FGdMJgonhrwewLJne/independent-assessment-of-plausible-worst-case-misalignment"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "read",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_5643a2d29970807f",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "Anthropic let outside METR researchers probe its frontier model for worst-case misalignment",
+                "verdict": "unverifiable",
+                "location": "headline",
+                "summary_span": "Anthropic let outside METR researchers probe its frontier model for worst-case misalignment",
+                "source_span": "Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models",
+                "note": "The title suggests a METR assessment of Anthropic models, but the excerpt has no body text on access or what was probed."
+              },
+              {
+                "schema_version": 1,
+                "claim": "METR researchers were embedded at Anthropic",
+                "verdict": "unverifiable",
+                "location": "body",
+                "summary_span": "METR researchers were embedded at Anthropic to probe a frontier model for plausible worst-case misalignment.",
+                "source_span": "",
+                "note": "The excerpt gives no detail on embedding."
+              },
+              {
+                "schema_version": 1,
+                "claim": "METR researchers probed a frontier model for plausible worst-case misalignment",
+                "verdict": "unverifiable",
+                "location": "body",
+                "summary_span": "METR researchers were embedded at Anthropic to probe a frontier model for plausible worst-case misalignment.",
+                "source_span": "Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models",
+                "note": "The title is consistent, but the excerpt does not say which model or how it was probed."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Anthropic gave the access METR called necessary",
+                "verdict": "unverifiable",
+                "location": "body",
+                "summary_span": "Anthropic gave the access METR called necessary",
+                "source_span": "",
+                "note": "The excerpt has no content on access."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Anthropic gave METR broad access to staff and internal conversations",
+                "verdict": "unverifiable",
+                "location": "body",
+                "summary_span": "plus broad access to staff and internal conversations",
+                "source_span": "",
+                "note": "The excerpt does not mention this."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Anthropic redacted nothing material to the conclusions",
+                "verdict": "unverifiable",
+                "location": "body",
+                "summary_span": "redacted nothing material to the conclusions",
+                "source_span": "",
+                "note": "The excerpt does not mention redactions."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Model-risk sign-off on frontier vendors now has an outside-auditor precedent, not just the lab's own assurances.",
+                "verdict": "unverifiable",
+                "location": "body",
+                "summary_span": "Model-risk sign-off on frontier vendors now has an outside-auditor precedent, not just the lab's own assurances.",
+                "source_span": "",
+                "note": "This is mostly editorial. Its factual core, that an outside audit occurred, cannot be confirmed from the excerpt."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_c97e8852305be39a",
+          "headline": "Anthropic's next Opus model will be the first to block use for pretraining research",
+          "summary": "Anthropic's Claude Sonnet 5.6 and Opus 5.6 keep their predecessors' prices, and Sonnet 5.6 is now the free tier. Starting with the next Opus model, Anthropic will block pretraining research, citing runaway compute multipliers. Critics call it pulling up the ladder; a \"MIT + NO CLAUDE\" licence already sits in 11,000 repositories. If your roadmap leans on one vendor, can its rules change underneath you?",
+          "take": "Labs competing with Anthropic can no longer count on its flagship models to speed up their own research.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://simonwillison.net/2026/Dec/21/claude-5-6/"
+          ],
+          "prior_coverage_ref": "c_0a3281b4c71145b5",
+          "signal": "discuss",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_c97e8852305be39a",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "Anthropic's next Opus model will be the first to block use for pretraining research",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "Anthropic's next Opus model will be the first to block use for pretraining research",
+                "source_span": "Starting with our next Opus model, we’ll block research on LLM pretraining.",
+                "note": "'Starting with' the next Opus model matches 'first to block'."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Claude Sonnet 5.6 and Opus 5.6 keep their predecessors' prices",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Anthropic's Claude Sonnet 5.6 and Opus 5.6 keep their predecessors' prices",
+                "source_span": "priced the same as their predecessors",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Sonnet 5.6 is now the free tier",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Sonnet 5.6 is now the free tier",
+                "source_span": "Anthropic have rolled that model out as the free tier for their consumer-facing Claude product",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Anthropic will block pretraining research starting with the next Opus model",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Starting with the next Opus model, Anthropic will block pretraining research",
+                "source_span": "Starting with our next Opus model, we’ll block research on LLM pretraining.",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Anthropic cites runaway compute multipliers",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "citing runaway compute multipliers",
+                "source_span": "If compute multipliers became trivial to discover, the risks of powerful AI would spread fast.",
+                "note": "Fair paraphrase of the stated rationale."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Critics call the block pulling up the ladder",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Critics call it pulling up the ladder",
+                "source_span": "it’s hard not to see this as them pulling up the ladder behind them",
+                "note": "The source author makes this charge, and says the policy was poorly received; 'critics' is a fair paraphrase."
+              },
+              {
+                "schema_version": 1,
+                "claim": "A \"MIT + NO CLAUDE\" licence already sits in 11,000 repositories",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "a \"MIT + NO CLAUDE\" licence already sits in 11,000 repositories",
+                "source_span": "has apparently shown up in 11,000 repos already",
+                "note": "The source hedges with 'apparently', but the claim is close enough."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Labs competing with Anthropic can no longer count on its flagship models to speed up their own research.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Labs competing with Anthropic can no longer count on its flagship models to speed up their own research.",
+                "source_span": "ensuring outside researchers can’t use Claude to help them catch up",
+                "note": "Consistent with the source's description of the policy, though the block applies from the next Opus model."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_d8e7db3516799c20",
+          "headline": "Anthropic's new flagship model beats rivals at a fraction of the cost per task",
+          "summary": "Anthropic's Opus 5.6 tops the Artificial Analysis Intelligence Index at 65, and at low effort scores 59 for $1.42 a task, against $12.22 for Opus 5.5 at max. List prices are unchanged. Structured outputs lose their schema guarantee and 30-day retention is mandatory. Which cost line does your procurement team trust?",
+          "take": "Vendor contracts now price frontier models per finished task, where per-token list prices once settled the comparison.",
+          "take_route": "R3",
+          "source_urls": [
+            "https://latent.space/p/ainews-claude-opus-sonnet-5-6/",
+            "https://tldr.tech/ai/2026-12-22"
+          ],
+          "prior_coverage_ref": "c_0a3281b4c71145b5",
+          "signal": "act",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_d8e7db3516799c20",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "Anthropic's new flagship model beats rivals at a fraction of the cost per task",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "Anthropic's new flagship model beats rivals at a fraction of the cost per task",
+                "source_span": "Opus 5.6 at high matches GPT-6.3 Astra at max (61) for $2.20 vs $8.06/task.",
+                "note": "Opus 5.6 is #1 on the index and cheaper per task at matched intelligence; 'fraction of cost' is fair compression."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Opus 5.6 tops the Artificial Analysis Intelligence Index at 65",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Anthropic's Opus 5.6 tops the Artificial Analysis Intelligence Index at 65",
+                "source_span": "On the Artificial Analysis Intelligence Index, Opus 5.6 takes first place at 65 (max).",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Opus 5.6 at low effort scores 59 for $1.42 a task",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "at low effort scores 59 for $1.42 a task",
+                "source_span": "Opus 5.6 at low scores 59 at $1.42/task",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Opus 5.5 at max costs $12.22 a task",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "against $12.22 for Opus 5.5 at max",
+                "source_span": "Opus 5.5 at max (55 at $12.22/task)",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "List prices are unchanged",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "List prices are unchanged.",
+                "source_span": "List pricing is unchanged from 5.5",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Structured outputs lose their schema guarantee",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Structured outputs lose their schema guarantee",
+                "source_span": "Anthropic no longer guarantees that structured outputs strictly match the requested JSON schema",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "30-day retention is mandatory",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "30-day retention is mandatory",
+                "source_span": "Anthropic enforces 30-day prompt and output retention unless an organization qualifies for an exception",
+                "note": "Matches the source; the exemption is omitted detail."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Vendor contracts now price frontier models per finished task",
+                "verdict": "unverifiable",
+                "location": "body",
+                "summary_span": "Vendor contracts now price frontier models per finished task, where per-token list prices once settled the comparison.",
+                "source_span": "List pricing is unchanged from 5.5, with task-level cost reductions driven by lower token consumption",
+                "note": "The source says list prices are per-token and says nothing about contracts pricing per task."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        }
+      ],
+      "intro_lead": null,
+      "intro_body": null,
+      "synthesis": "Anthropic is writing the terms of scrutiny from both sides: it lets outside auditors inside its own walls, while narrowing what customers and rivals may do with its models. Leaders buying from a frontier vendor now negotiate access, audit rights and usage limits together."
+    },
+    {
+      "schema_version": 4,
+      "name": "hands_on",
+      "stories": [
+        {
+          "schema_version": 5,
+          "story_id": "c_9308fbdf7054fc43",
+          "headline": "Anthropic Fellows open-source 12 tests that catch AI models lying, fabricating and overreaching",
+          "summary": "Researchers in the Anthropic Fellows Program have released replications of 12 evaluations inspired by frontier-model system cards, covering dishonesty, deception, fabrication and overeagerness. Data and code are public in the safety-research/open_prosaic_evals repo. Run them on the model behind your agent this week and compare failure rates with your current red-team suite.",
+          "take": "Teams can now test agent honesty with public replications of lab evaluations, instead of relying on system-card claims.",
+          "take_route": "R2",
+          "source_urls": [
+            "https://www.alignmentforum.org/posts/rhvmBRHcZNvhxgSQh/open-sourcing-replications-of-12-system-card-alignment"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "try",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_9308fbdf7054fc43",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "Anthropic Fellows open-source 12 tests that catch AI models lying, fabricating and overreaching",
+                "verdict": "unverifiable",
+                "location": "headline",
+                "summary_span": "Anthropic Fellows open-source 12 tests that catch AI models lying, fabricating and overreaching",
+                "source_span": "Open-sourcing replications of 12 system card alignment evaluations",
+                "note": "Source title confirms 12 open-sourced evaluations, but the excerpt does not mention Anthropic Fellows or the lying/fabricating/overreaching behaviours."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Researchers in the Anthropic Fellows Program have released replications of 12 evaluations",
+                "verdict": "unverifiable",
+                "location": "body",
+                "summary_span": "Researchers in the Anthropic Fellows Program have released replications of 12 evaluations inspired by frontier-model system cards",
+                "source_span": "Open-sourcing replications of 12 system card alignment evaluations",
+                "note": "The 12 replications are supported by the title, but the Fellows Program affiliation of the authors is not in the excerpt."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The evaluations are inspired by frontier-model system cards",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "12 evaluations inspired by frontier-model system cards",
+                "source_span": "replications of 12 system card alignment evaluations",
+                "note": "Consistent with the title."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The evaluations cover dishonesty, deception, fabrication and overeagerness",
+                "verdict": "unverifiable",
+                "location": "body",
+                "summary_span": "covering dishonesty, deception, fabrication and overeagerness",
+                "source_span": "",
+                "note": "The excerpt has no content describing the behaviours covered."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Data and code are public in the safety-research/open_prosaic_evals repo",
+                "verdict": "unverifiable",
+                "location": "body",
+                "summary_span": "Data and code are public in the safety-research/open_prosaic_evals repo.",
+                "source_span": "Linkpost for safety-research-public.github.io",
+                "note": "The repo name does not appear in the excerpt; the title says open-sourcing but the repo cannot be confirmed."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Teams can now test agent honesty with public replications of lab evaluations",
+                "verdict": "unverifiable",
+                "location": "body",
+                "summary_span": "Teams can now test agent honesty with public replications of lab evaluations, instead of relying on system-card claims.",
+                "source_span": "Open-sourcing replications of 12 system card alignment evaluations",
+                "note": "The title supports public replications, but the excerpt has no detail on honesty testing for agents."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The eval repo item is a public artefact available this week.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "an eval repo",
+                "source_span": "Open-sourcing replications of 12 system card alignment evaluations",
+                "note": "synthesis: Open-sourced eval replications match an eval repo."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Databricks released an ontology branch publicly.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "an ontology branch",
+                "source_span": "an initial implementation of Unity Ontology has been released “on a branch in Unity Catalog OSS,”",
+                "note": "synthesis: Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "One item is a tutorial.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "a tutorial",
+                "source_span": "This tutorial follows an NVIDIA Nemotron-powered agent that uses OpenShell",
+                "note": "synthesis: The NVIDIA blog is a tutorial."
+              },
+              {
+                "schema_version": 1,
+                "claim": "One item is an SDK release.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "an SDK release",
+                "source_span": "v2.23.0 Anthropic Python SDK releases",
+                "note": "synthesis: Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "One item is a container sidecar available now.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "a container sidecar",
+                "source_span": "NVIDIA Dynamo 1.8.0, available now, introduces Dynamo as a sidecar.",
+                "note": "synthesis: Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Most performance figures come from the vendor's own run.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Most performance figures come from the vendor's own run",
+                "source_span": "In an AgentX benchmark, the sidecar helped deliver 20% more tokens than the in-process Dynamo",
+                "note": "synthesis: The NVIDIA benchmark is vendor-run, and the Databricks figures are company-stated; the hedge is consistent."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_aa361a3d688e2449",
+          "headline": "Databricks open-sources the context layer that feeds its enterprise agents, and any vendor's agent can use it",
+          "summary": "Databricks has released an initial Unity Ontology on a branch of Unity Catalog OSS, with a control plane, an MCP server and APIs. OntoRank scores knowledge by how often it's referenced and by organisational hierarchy. Any agent can connect via MCP. Already on Unity Catalog? Point one non-Genie agent at it and compare answers against your current retrieval setup.",
+          "take": "Business context can now live in an open layer your agents share, instead of inside each vendor's platform.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://latent.space/p/databricks-unity-ontology/"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "try",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_aa361a3d688e2449",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "Databricks open-sources the context layer that feeds its enterprise agents, and any vendor's agent can use it",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "Databricks open-sources the context layer that feeds its enterprise agents, and any vendor's agent can use it",
+                "source_span": "Databricks announced the open-sourcing of Unity Ontology, a context layer for data... \"now goes beyond Genie to power agents from any vendor.\"",
+                "note": "Open-sourcing and any-vendor agent access are both stated in the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Databricks has released an initial Unity Ontology on a branch of Unity Catalog OSS",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Databricks has released an initial Unity Ontology on a branch of Unity Catalog OSS, with a control plane, an MCP server and APIs.",
+                "source_span": "an initial implementation of Unity Ontology has been released \"on a branch in Unity Catalog OSS,\"",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The release includes a control plane, an MCP server and APIs",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "with a control plane, an MCP server and APIs",
+                "source_span": "Ontology Manager (the control plane), the Unity Ontology MCP, and various APIs.",
+                "note": "Matches the source; 'MCP server' is a fair plain-language rendering of 'Unity Ontology MCP'."
+              },
+              {
+                "schema_version": 1,
+                "claim": "OntoRank scores knowledge by how often it's referenced",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "OntoRank scores knowledge by how often it's referenced and by organisational hierarchy.",
+                "source_span": "OntoRank ranks pieces of information based in part on how much they’re referenced and used.",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "OntoRank scores knowledge by organisational hierarchy",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "OntoRank scores knowledge by how often it's referenced and by organisational hierarchy.",
+                "source_span": "So we support, natively, concepts like an organizational hierarchy",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Any agent can connect via MCP",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Any agent can connect via MCP.",
+                "source_span": "Any agent can connect to Unity Ontology via MCP.",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Business context can now live in an open layer your agents share, instead of inside each vendor's platform.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Business context can now live in an open layer your agents share, instead of inside each vendor's platform.",
+                "source_span": "an open, governed context layer that every business can own.",
+                "note": "The open, shared context layer usable by agents from any vendor is stated in the source."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_84e38bf90fcf7b67",
+          "headline": "NVIDIA shows how to keep multi-day AI agents governed and traceable through crashes",
+          "summary": "NVIDIA's tutorial combines OpenShell sandboxes, Temporal workflows and NeMo Relay tracing so an agent survives crashes and day-long approval pauses. Approvals live in workflow history, not the sandbox; in the recorded run, a deleted sandbox was rebuilt in about 17 seconds. Replicate the pattern on one long-running agent that waits on human sign-off.",
+          "take": "Human approvals for long agent runs can now outlive the sandbox, instead of vanishing when it is destroyed.",
+          "take_route": "R2",
+          "source_urls": [
+            "https://developer.nvidia.com/blog/controlling-and-tracing-durable-simulation-agents-with-nvidia-openshell-and-nvidia-nemo-relay/"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "try",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_84e38bf90fcf7b67",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "NVIDIA shows how to keep multi-day AI agents governed and traceable through crashes",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "NVIDIA shows how to keep multi-day AI agents governed and traceable through crashes",
+                "source_span": "The reference architecture is designed to keep an agent running through the failures a long run can encounter ... without losing its observability or governance.",
+                "note": "Matches the tutorial's stated purpose."
+              },
+              {
+                "schema_version": 1,
+                "claim": "NVIDIA's tutorial combines OpenShell sandboxes, Temporal workflows and NeMo Relay tracing",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "NVIDIA's tutorial combines OpenShell sandboxes, Temporal workflows and NeMo Relay tracing so an agent survives crashes and day-long approval pauses.",
+                "source_span": "OpenShell contains. ... Temporal keeps the workflow durable. ... NeMo Relay observes.",
+                "note": "Components named in the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The tutorial lets an agent survive crashes and day-long approval pauses",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "so an agent survives crashes and day-long approval pauses",
+                "source_span": "The agent loop runs as a Temporal Workflow and resumes after failures and human-review pauses.",
+                "note": "Source states resumption after crashes and pauses."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Approvals live in workflow history, not the sandbox",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Approvals live in workflow history, not the sandbox",
+                "source_span": "from then on the decision belongs to the Workflow, not to any sandbox.",
+                "note": "Decisions are recorded in the Event History."
+              },
+              {
+                "schema_version": 1,
+                "claim": "In the recorded run, a deleted sandbox was rebuilt in about 17 seconds",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "in the recorded run, a deleted sandbox was rebuilt in about 17 seconds",
+                "source_span": "an operator deleted the exec sandbox partway through. The Workflow rebuilt it in about 17 seconds",
+                "note": "Directly stated."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Human approvals for long agent runs can now outlive the sandbox",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Human approvals for long agent runs can now outlive the sandbox, instead of vanishing when it is destroyed.",
+                "source_span": "Because grants live in the Event History, the sandbox is disposable. The Workflow can delete it ... then rebuild it with exactly the recorded grants.",
+                "note": "Approvals persist across sandbox deletion; 'now' is mild framing."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_56dceedae63ed7c1",
+          "headline": "Anthropic's Python SDK now returns images from tools, and breaks code that expects only text",
+          "summary": "Anthropic's Python SDK v2.23.0 lets MCP (Model Context Protocol) tool results carry images, so each item in mcp_tool_result content is now a text or image block. It also adds a zero-data-retention storage option and organisation-level MCP disable errors. Loop over block types in your parser and swap in the mcp-client-2026-11-21 header.",
+          "take": "Tool-result parsers written for plain text now fail on image blocks that MCP servers can legitimately return.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.23.0"
+          ],
+          "prior_coverage_ref": "c_e6eca2e1139974e2",
+          "signal": "try",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_56dceedae63ed7c1",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "Anthropic's Python SDK now returns images from tools, and breaks code that expects only text",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "Anthropic's Python SDK now returns images from tools, and breaks code that expects only text",
+                "source_span": "add images in MCP tool results ... the items of mcp_tool_result content are now text or image blocks, so code that assumes text needs to check each item's type.",
+                "note": "Images in MCP tool results; text-only code needs updating. 'Breaks' is a mild compression of 'needs to check'."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Anthropic's Python SDK v2.23.0 lets MCP tool results carry images",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Anthropic's Python SDK v2.23.0 lets MCP (Model Context Protocol) tool results carry images",
+                "source_span": "api: add images in MCP tool results",
+                "note": "Matches the release title and feature."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Each item in mcp_tool_result content is now a text or image block",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "each item in mcp_tool_result content is now a text or image block",
+                "source_span": "the items of mcp_tool_result content are now text or image blocks",
+                "note": "Direct match."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The release adds a zero-data-retention storage option",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "It also adds a zero-data-retention storage option",
+                "source_span": "api: add none to Workspace safeguards_storage for zero data retention",
+                "note": "Matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The release adds organisation-level MCP disable errors",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "organisation-level MCP disable errors",
+                "source_span": "api: add organization_mcp_servers_disabled and organization_media_urls_disabled error codes",
+                "note": "Matches the new error codes."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Swap in the mcp-client-2026-11-21 header",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "swap in the mcp-client-2026-11-21 header",
+                "source_span": "Send mcp-client-2026-11-21 in place of earlier MCP beta headers.",
+                "note": "Matches the source instruction."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Tool-result parsers written for plain text now fail on image blocks that MCP servers can legitimately return.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Tool-result parsers written for plain text now fail on image blocks that MCP servers can legitimately return.",
+                "source_span": "code that assumes text needs to check each item's type.",
+                "note": "Consistent with the source, which says text-assuming code needs to check types; 'fail' is a reasonable inference."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Anthropic's SDK version 2.23.0 lets MCP tool results carry image blocks.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Version 2.23.0 lets MCP tool results carry image blocks",
+                "source_span": "api: add images in MCP tool results ... the items of mcp_tool_result content are now text or image blocks",
+                "note": "digest: Release notes state MCP tool results can now contain image blocks."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Parsers must handle both text and images in MCP tool results.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "so parsers must handle both text and images",
+                "source_span": "code that assumes text needs to check each item's type",
+                "note": "digest: Matches the source's guidance that text-only code must check item type."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The SDK update breaks text-only parsers.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Anthropic's SDK update breaks text-only parsers.",
+                "source_span": "code that assumes text needs to check each item's type",
+                "note": "digest: Paraphrase of the compatibility implication; the change is in beta types, but this is a reasonable compression."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_808f21eafe82e440",
+          "headline": "Nvidia lets teams run vLLM, SGLang or TensorRT-LLM unmodified in their own containers",
+          "summary": "Nvidia's Dynamo 1.8.0 adds a sidecar: the inference engine runs untouched in its own Kubernetes container, while a Rust process forwards requests over the engine's versioned gRPC interface. Nvidia's blog reports 20% more tokens than the in-process backend at high concurrency on GB200 NVL72. Already on Dynamo? Test your patched engine image in a sidecar pod this week.",
+          "take": "Engine upgrades no longer have to move in lockstep with the Dynamo worker; a versioned interface now separates them.",
+          "take_route": "R2",
+          "source_urls": [
+            "https://developer.nvidia.com/blog/run-any-inference-engine-in-its-own-container-with-a-more-modular-dynamo/"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "try",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_808f21eafe82e440",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "Nvidia lets teams run vLLM, SGLang or TensorRT-LLM unmodified in their own containers",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "Nvidia lets teams run vLLM, SGLang or TensorRT-LLM unmodified in their own containers",
+                "source_span": "the inference engine now runs unmodified in its own container",
+                "note": "Matches the source's sidecar description and the engines it names."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Nvidia's Dynamo 1.8.0 adds a sidecar",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Nvidia's Dynamo 1.8.0 adds a sidecar",
+                "source_span": "NVIDIA Dynamo 1.8.0, available now, introduces Dynamo as a sidecar.",
+                "note": "Directly stated."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The inference engine runs untouched in its own Kubernetes container",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "the inference engine runs untouched in its own Kubernetes container",
+                "source_span": "the inference engine runs unmodified in the main container",
+                "note": "Paraphrase of the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "A Rust process forwards requests over the engine's versioned gRPC interface",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "a Rust process forwards requests over the engine's versioned gRPC interface",
+                "source_span": "A Rust sidecar beside it registers the engine with Dynamo and forwards requests over the engine’s public, versioned gRPC API.",
+                "note": "Directly stated."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Nvidia's blog reports 20% more tokens than the in-process backend at high concurrency",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Nvidia's blog reports 20% more tokens than the in-process backend at high concurrency on GB200 NVL72",
+                "source_span": "In an AgentX benchmark, the sidecar helped deliver 20% more tokens than the in-process Dynamo at high concurrencies on NVIDIA GB200 NVL72.",
+                "note": "Attributed to Nvidia's blog, so the vendor-reported flag is kept."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The result was measured on GB200 NVL72",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "on GB200 NVL72",
+                "source_span": "at high concurrencies on NVIDIA GB200 NVL72",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Engine upgrades no longer have to move in lockstep with the Dynamo worker",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Engine upgrades no longer have to move in lockstep with the Dynamo worker",
+                "source_span": "Engine upgrades, custom images, and dependency changes all have to move in step with the worker. The sidecar replaces that coupling",
+                "note": "Matches the source's contrast between the old and new coupling."
+              },
+              {
+                "schema_version": 1,
+                "claim": "A versioned interface now separates the engine and the Dynamo worker",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "a versioned interface now separates them",
+                "source_span": "expose public, semantically versioned gRPC interfaces",
+                "note": "Directly stated."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        }
+      ],
+      "intro_lead": null,
+      "intro_body": null,
+      "synthesis": "Each of these five items is a public artefact you can pull this week: an eval repo, an ontology branch, a tutorial, an SDK release and a container sidecar. Most performance figures come from the vendor's own run, so reproduce them yourself."
+    },
+    {
+      "schema_version": 4,
+      "name": "currents",
+      "stories": [
+        {
+          "schema_version": 5,
+          "story_id": "c_e21c45f00ac527b5",
+          "headline": "OpenAI, Google and Thinking Machines each ship voice models that listen while they talk",
+          "summary": "If this holds, voice agents are moving from turn-taking to continuous listening. OpenAI's GPT-Live-1.2 adds video to full-duplex audio and hands tasks to a backend model. Artificial Analysis puts an hour of conversation at $1.41 to $8.12 across models. Standby pricing is the line to model.",
+          "take": "Voice-agent budgets now price idle listening by the hour, where turn-based pipelines billed only per exchange.",
+          "take_route": "R3",
+          "source_urls": [
+            "https://latent.space/p/ainews-gpt-live-1-2/"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "watch",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_e21c45f00ac527b5",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "OpenAI, Google and Thinking Machines each ship voice models that listen while they talk",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "OpenAI, Google and Thinking Machines each ship voice models that listen while they talk",
+                "source_span": "Live Duplex AI from OpenAI, Google, and Thinking Machines",
+                "note": "Source covers full-duplex models from all three; Inkling holds conversation while coordinating tasks."
+              },
+              {
+                "schema_version": 1,
+                "claim": "OpenAI's GPT-Live-1.2 adds video to full-duplex audio",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "OpenAI's GPT-Live-1.2 adds video to full-duplex audio",
+                "source_span": "GPT-Live-1.2 extends the full-duplex audio architecture of GPT-Live-1 to video.",
+                "note": "Directly stated."
+              },
+              {
+                "schema_version": 1,
+                "claim": "GPT-Live-1.2 hands tasks to a backend model",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "hands tasks to a backend model",
+                "source_span": "can hand off requests to a backend reasoning model",
+                "note": "Matches the system card description."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Artificial Analysis puts an hour of conversation at $1.41 to $8.12 across models",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Artificial Analysis puts an hour of conversation at $1.41 to $8.12 across models.",
+                "source_span": "Gemini Live Duplex 1 (Medium): $8.12 ... Meta Muse Realtime Voice: $1.41",
+                "note": "Range matches the listed estimates per hour of input audio."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Voice-agent budgets now price idle listening by the hour",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Voice-agent budgets now price idle listening by the hour",
+                "source_span": "$1.20/hour on standby",
+                "note": "OpenAI bills standby hourly."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Turn-based pipelines billed only per exchange",
+                "verdict": "unverifiable",
+                "location": "body",
+                "summary_span": "where turn-based pipelines billed only per exchange",
+                "source_span": "",
+                "note": "Source does not describe billing of turn-based pipelines."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Each of these items cuts the running cost of an agent through a design choice rather than a bigger model.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Each of these items cuts the running cost of an agent through a design choice rather than a bigger model",
+                "source_span": "Hybrid inference reduces cloud token consumption by 42.61% and estimated API charges by 38.05%",
+                "note": "synthesis: Framing is consistent with the sources, which describe cost and efficiency gains from design choices."
+              },
+              {
+                "schema_version": 1,
+                "claim": "One item involves continuous listening.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "continuous listening",
+                "source_span": "The live model decides several times a second whether to speak, keep listening or pause.",
+                "note": "synthesis: The GPT-Live full-duplex model matches this."
+              },
+              {
+                "schema_version": 1,
+                "claim": "One item involves overnight self-improvement.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "overnight self-improvement",
+                "source_span": "A nightly automation builds a searchable library from queries that Hubbers already write.",
+                "note": "synthesis: The Qubot nightly learning loop matches this."
+              },
+              {
+                "schema_version": 1,
+                "claim": "One item involves local-or-cloud routing.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "local-or-cloud routing",
+                "source_span": "At each turn, WorkX selects a model based on reasoning complexity and anticipated tool use.",
+                "note": "synthesis: WorkX matches this."
+              },
+              {
+                "schema_version": 1,
+                "claim": "One item involves smaller nested models.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "smaller nested models",
+                "source_span": "adapts one pretrained MoE into a strictly nested family of intact-expert sub-models across memory budgets",
+                "note": "synthesis: Nested-MoE matches this."
+              },
+              {
+                "schema_version": 1,
+                "claim": "One item involves LLM-built topic trees.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "LLM-built topic trees",
+                "source_span": "our algorithm builds an interpretable, top-down topic tree without ever computing a vector distance",
+                "note": "synthesis: The Google Shopping topic discovery uses LLMs to build the tree."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Most of these items rest on vendor or preprint figures.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Most rest on vendor or preprint figures",
+                "source_span": "Google reported 0.39s time to first audio",
+                "note": "synthesis: The figures come from Google, GitHub and OpenAI (vendors) and from Hugging Face papers (preprints)."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_05e9129aa593bacb",
+          "headline": "GitHub's in-house analytics agent now learns overnight from its own queries and session logs",
+          "summary": "GitHub's analytics agent Qubot runs two automated learning loops between requests. A nightly job turns deduplicated, human-written queries into a searchable library, lifting accuracy on hard questions by about 20 percentage points in offline tests. A weekly job mines session logs and opens pull requests with fixes.",
+          "take": "Agent improvement can now run as scheduled pull requests mined from session logs, instead of manual prompt tuning.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "watch",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_05e9129aa593bacb",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "GitHub's in-house analytics agent now learns overnight from its own queries and session logs",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "GitHub's in-house analytics agent now learns overnight from its own queries and session logs",
+                "source_span": "A nightly automation builds a searchable library from queries that Hubbers already write. A weekly automation reviews Qubot's session logs",
+                "note": "Two loops learn from queries and session logs; 'overnight' loosely covers the nightly loop while the session-log loop is weekly, which is acceptable compression."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Qubot runs two automated learning loops between requests",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "GitHub's analytics agent Qubot runs two automated learning loops between requests.",
+                "source_span": "we built two automated learning loops that run between requests",
+                "note": "Directly stated."
+              },
+              {
+                "schema_version": 1,
+                "claim": "A nightly job turns human-written queries into a searchable library",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "A nightly job turns deduplicated, human-written queries into a searchable library",
+                "source_span": "A nightly automation builds a searchable library from queries that Hubbers already write.",
+                "note": "Fingerprinting dedupes queries; human-initiated filter."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The nightly job deduplicates queries",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "deduplicated, human-written queries",
+                "source_span": "then keep one representative for each fingerprint",
+                "note": "Fingerprinting keeps one representative per fingerprint."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The library lifts accuracy on hard questions by about 20 percentage points",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "lifting accuracy on hard questions by about 20 percentage points in offline tests",
+                "source_span": "accuracy on hard questions rose by about 20 percentage points",
+                "note": "Matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The accuracy gain was measured in offline tests",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "in offline tests",
+                "source_span": "We evaluated the query-history automation with our offline evaluation framework",
+                "note": "Matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "A weekly job mines session logs",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "A weekly job mines session logs and opens pull requests with fixes.",
+                "source_span": "A weekly automation reviews Qubot's session logs and proposes focused fixes through pull requests.",
+                "note": "Matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The weekly job opens pull requests with fixes",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "opens pull requests with fixes",
+                "source_span": "it checks the pattern against the current state of the repository and opens a single pull request",
+                "note": "Matches."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Agent improvement can now run as scheduled pull requests mined from session logs",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Agent improvement can now run as scheduled pull requests mined from session logs, instead of manual prompt tuning.",
+                "source_span": "scheduled repository-specific Copilot automation that analyzes Qubot's past agent sessions and identifies improvements",
+                "note": "Source describes this; 'instead of manual prompt tuning' is framing, and the source says manual log reading is infeasible."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_098c1c9da1d4f70b",
+          "headline": "A desktop assistant that mixes local and cloud models cuts cloud costs by 38%",
+          "summary": "If this holds, desktop agents may not need the cloud for every turn. WorkX picks a local or cloud model per step. Across nine simulated conversations, cloud tokens fell 42.61% and API charges 38.05%, while the composite score slipped from 95.53 to 86.44. Code is on GitHub.",
+          "take": "Per-step routing between laptop and cloud is now a real cost lever, and accuracy is what it costs.",
+          "take_route": "R3",
+          "source_urls": [
+            "https://huggingface.co/papers/2612.36899"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "watch",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_098c1c9da1d4f70b",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "A desktop assistant that mixes local and cloud models cuts cloud costs by 38%",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "A desktop assistant that mixes local and cloud models cuts cloud costs by 38%",
+                "source_span": "Hybrid inference reduces cloud token consumption by 42.61% and estimated API charges by 38.05%",
+                "note": "38% matches the API charge reduction; the source says 'estimated' charges and the test was simulated, a minor omission."
+              },
+              {
+                "schema_version": 1,
+                "claim": "WorkX picks a local or cloud model per step",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "WorkX picks a local or cloud model per step.",
+                "source_span": "At each turn, WorkX selects a model based on reasoning complexity and anticipated tool use.",
+                "note": "'Turn' paraphrased as 'step'."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The test used nine simulated conversations",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Across nine simulated conversations",
+                "source_span": "across nine simulated multi-turn conversations",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Cloud tokens fell 42.61%",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "cloud tokens fell 42.61%",
+                "source_span": "reduces cloud token consumption by 42.61%",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "API charges fell 38.05%",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "API charges 38.05%",
+                "source_span": "estimated API charges by 38.05%",
+                "note": "Matches the source; 'estimated' is dropped, which is minor."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The composite score slipped from 95.53 to 86.44",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "the composite score slipped from 95.53 to 86.44",
+                "source_span": "the mean composite score decreases from 95.53 to 86.44",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Code is on GitHub",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Code is on GitHub.",
+                "source_span": "Github: https://github.com/AMAP-ML/WorkX",
+                "note": "The excerpt links a GitHub repo, which is reasonably read as the code."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Per-step routing between laptop and cloud is now a real cost lever",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Per-step routing between laptop and cloud is now a real cost lever",
+                "source_span": "Hybrid inference reduces cloud token consumption by 42.61% and estimated API charges by 38.05%",
+                "note": "The cost reduction in simulated tests backs this."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Accuracy is what routing costs",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "accuracy is what it costs",
+                "source_span": "the mean composite score decreases from 95.53 to 86.44",
+                "note": "The score drop is consistent with an accuracy cost."
+              },
+              {
+                "schema_version": 1,
+                "claim": "WorkX routes steps between local and cloud models",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Routing steps between local and cloud models",
+                "source_span": "At each turn, WorkX selects a model based on reasoning complexity and anticipated tool use.",
+                "note": "digest: Per-turn model selection is paraphrased as routing."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Hybrid inference cut estimated API charges by 38.05%",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "cut API charges 38.05%",
+                "source_span": "reduces cloud token consumption by 42.61% and estimated API charges by 38.05%",
+                "note": "digest: The figure matches; 'estimated' is dropped, which is minor."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The mean composite score fell to 86.44",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "the composite score fell to 86.44",
+                "source_span": "the mean composite score decreases from 95.53 to 86.44",
+                "note": "digest: Matches the source."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_af4c1748cd310bd9",
+          "headline": "One pretrained expert-routing model can be cut into smaller versions that keep about 97% of accuracy",
+          "summary": "Nested-MoE, an arXiv preprint, turns one pretrained mixture-of-experts model into nested smaller versions by removing whole experts, then retraining them together. At half capacity, Qwen3.5-35B-A3B keeps 97.1% of teacher accuracy with 45.9% less weight memory. Code and models are public, and the 97.1% accuracy figure comes from one model, Qwen3.5-35B-A3B, at half capacity.",
+          "take": "Serving one model at several memory sizes no longer requires storing a separate checkpoint for each tier.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://huggingface.co/papers/2612.37744"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "watch",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_af4c1748cd310bd9",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "One pretrained expert-routing model can be cut into smaller versions that keep about 97% of accuracy",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "One pretrained expert-routing model can be cut into smaller versions that keep about 97% of accuracy",
+                "source_span": "at half capacity, Qwen3.5-35B-A3B retains 97.1% of teacher accuracy with 45.9% less BF16 weight memory",
+                "note": "The 97% figure is accurate for one model at half capacity. The body discloses this scope; DeepSeek retains 98.4%."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Nested-MoE is an arXiv preprint",
+                "verdict": "unverifiable",
+                "location": "body",
+                "summary_span": "Nested-MoE, an arXiv preprint",
+                "source_span": "",
+                "note": "The excerpt is from Hugging Face Daily Papers and does not state arXiv or preprint status."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Nested-MoE turns one pretrained mixture-of-experts model into nested smaller versions",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "turns one pretrained mixture-of-experts model into nested smaller versions",
+                "source_span": "adapts one pretrained MoE into a strictly nested family of intact-expert sub-models across memory budgets",
+                "note": "Matches the abstract."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Nested-MoE removes whole experts",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "by removing whole experts",
+                "source_span": "removes intact experts across memory boundaries",
+                "note": "Intact experts are removed."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Nested-MoE retrains the sub-models together",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "then retraining them together",
+                "source_span": "verifier-protected joint distillation trains pairs of sub-models on the same offline teacher responses",
+                "note": "Joint distillation is a fair paraphrase of retraining together."
+              },
+              {
+                "schema_version": 1,
+                "claim": "At half capacity, Qwen3.5-35B-A3B keeps 97.1% of teacher accuracy",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "At half capacity, Qwen3.5-35B-A3B keeps 97.1% of teacher accuracy",
+                "source_span": "at half capacity, Qwen3.5-35B-A3B retains 97.1% of teacher accuracy",
+                "note": "Direct match."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Qwen3.5-35B-A3B uses 45.9% less weight memory",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "with 45.9% less weight memory",
+                "source_span": "with 45.9% less BF16 weight memory",
+                "note": "Direct match."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Code and models are public",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Code and models are public",
+                "source_span": "Our code is publicly available at https://github.com/Transl9/Nested-MoE and our models at https://huggingface.co/collections/Transl/nested-moe.",
+                "note": "Direct match."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The 97.1% accuracy figure comes from one model, Qwen3.5-35B-A3B, at half capacity",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "the 97.1% accuracy figure comes from one model, Qwen3.5-35B-A3B, at half capacity",
+                "source_span": "at half capacity, Qwen3.5-35B-A3B retains 97.1% of teacher accuracy",
+                "note": "The scope is stated accurately."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Serving one model at several memory sizes no longer requires storing a separate checkpoint for each tier.",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Serving one model at several memory sizes no longer requires storing a separate checkpoint for each tier.",
+                "source_span": "Training separate checkpoints per tier multiplies storage... adapts one pretrained MoE into a strictly nested family of intact-expert sub-models",
+                "note": "The nested family avoids separate per-tier checkpoints."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_8b6d07efa3d3b0d9",
+          "headline": "Google groups millions of shopper queries into topics using language models, with no vector maths",
+          "summary": "Google Research describes a topic-discovery system that skips embeddings. Language models build a topic tree directly from text, and differential privacy keeps only well-supported keywords. It powers the \"AI insights\" feature in Google Merchant Center, with lightweight distilled classifiers labelling the full query volume. Privacy-constrained analytics teams should note the pattern.",
+          "take": "Embedding-free topic trees are now a viable pattern for privacy-constrained analytics at Google's scale.",
+          "take_route": "R2",
+          "source_urls": [
+            "https://research.google/blog/embedding-free-topic-discovery-in-google-shopping/"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "watch",
+          "verification": {
+            "schema_version": 1,
+            "story_id": "c_8b6d07efa3d3b0d9",
+            "prompt_version": "v0.8",
+            "claims": [
+              {
+                "schema_version": 1,
+                "claim": "Google groups millions of shopper queries into topics using language models, with no vector maths",
+                "verdict": "supported",
+                "location": "headline",
+                "summary_span": "Google groups millions of shopper queries into topics using language models, with no vector maths",
+                "source_span": "it operates entirely within the discrete text domain using large language models (LLMs)",
+                "note": "Source says embedding-free, no vector distances computed, across millions of queries."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Google Research describes a topic-discovery system that skips embeddings",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Google Research describes a topic-discovery system that skips embeddings.",
+                "source_span": "an embedding-free topic discovery framework",
+                "note": "Direct match."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Language models build a topic tree directly from text",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Language models build a topic tree directly from text",
+                "source_span": "builds an interpretable, top-down topic tree without ever computing a vector distance",
+                "note": "Matches the source."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Differential privacy keeps only well-supported keywords",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "differential privacy keeps only well-supported keywords",
+                "source_span": "Rather than publishing all keywords, it applies private partition selection",
+                "note": "Thresholding yields a set of high-confidence, well-supported keywords."
+              },
+              {
+                "schema_version": 1,
+                "claim": "The system powers the \"AI insights\" feature in Google Merchant Center",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "It powers the \"AI insights\" feature in Google Merchant Center",
+                "source_span": "power the \"AI insights\" feature in Google Merchant Center",
+                "note": "Direct match."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Lightweight distilled classifiers label the full query volume",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "lightweight distilled classifiers labelling the full query volume",
+                "source_span": "we train lightweight distilled classifiers to label the full query volume",
+                "note": "Direct match."
+              },
+              {
+                "schema_version": 1,
+                "claim": "Embedding-free topic trees are now a viable pattern for privacy-constrained analytics at Google's scale",
+                "verdict": "supported",
+                "location": "body",
+                "summary_span": "Embedding-free topic trees are now a viable pattern for privacy-constrained analytics at Google's scale.",
+                "source_span": "deployed it to power the \"AI insights\" feature in Google Merchant Center across hundreds of retail categories and millions of commercial queries",
+                "note": "Deployment at scale with DP guarantees backs the viability claim."
+              }
+            ],
+            "has_contradiction": false,
+            "has_unsupported": false,
+            "headline_flagged": false
+          }
+        }
+      ],
+      "intro_lead": null,
+      "intro_body": null,
+      "synthesis": "Each of these items cuts the running cost of an agent through a design choice rather than a bigger model: continuous listening, overnight self-improvement, local-or-cloud routing, smaller nested models and LLM-built topic trees. Most rest on vendor or preprint figures, which keeps them here."
+    }
+  ],
+  "digest": [
+    {
+      "schema_version": 1,
+      "lead": "Vercel passes batch discounts straight through.",
+      "sentence": "Its gateway runs OpenAI and Anthropic batch jobs at zero markup, but batches cannot use Zero Data Retention.",
+      "story_ids": [
+        "c_07c4d2f8730b0518"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "lead": "METR got inside Anthropic for months.",
+      "sentence": "Two researchers sat in the lab for the review, and Anthropic redacted nothing material to their conclusions.",
+      "story_ids": [
+        "c_a0a9ab3554fd5826",
+        "c_5643a2d29970807f"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "lead": "Anthropic's SDK update breaks text-only parsers.",
+      "sentence": "Version 2.23.0 lets MCP tool results carry image blocks, so parsers must handle both text and images.",
+      "story_ids": [
+        "c_56dceedae63ed7c1"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "lead": "WorkX trades accuracy for cheaper turns.",
+      "sentence": "Routing steps between local and cloud models cut API charges 38.05%, while the composite score fell to 86.44.",
+      "story_ids": [
+        "c_098c1c9da1d4f70b"
+      ]
+    }
+  ],
+  "generated_at": "2026-12-23T21:16:01.943560Z",
+  "prompt_versions": {
+    "rank": "v0.7",
+    "summarise": "v0.24",
+    "pulse": "v0.10",
+    "digest": "v1.1"
+  },
+  "notes": "shape: green -- pulse: 1, big_picture: 4, hands_on: 5, currents: 5"
+}
