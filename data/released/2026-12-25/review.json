@@ -1,0 +1,122 @@
+{
+  "schema_version": 4,
+  "generated_at": "2026-12-24T21:20:22.190560Z",
+  "computed_verdict": "red",
+  "one_line": "One contradicted METR headline is blocking; duplicate METR stories and an unattributed benchmark figure also need fixes.",
+  "findings": [
+    {
+      "schema_version": 2,
+      "finding_id": "f001",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_5643a2d29970807f",
+        "section": "big_picture",
+        "digest_index": null,
+        "field": "headline"
+      },
+      "criterion": "factual_grounding",
+      "severity": "blocking",
+      "quote": "METR spent 10 weeks inside Anthropic probing its newest model for worst-case misalignment",
+      "fix_kind": "text_edit",
+      "instruction": "The fact-check contradicts the 10-week claim: the source dates the work to Oct to early Nov. Rewrite the headline to drop the duration, or use only the dates the source supports. Name Anthropic only as the source states.",
+      "echo_of": null
+    },
+    {
+      "schema_version": 2,
+      "finding_id": "f002",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_5643a2d29970807f",
+        "section": "big_picture",
+        "digest_index": null,
+        "field": "summary"
+      },
+      "criterion": "factual_grounding",
+      "severity": "major",
+      "quote": "METR researchers were embedded at Anthropic from 28 September to 11 December 2026",
+      "fix_kind": "text_edit",
+      "instruction": "The fact-check contradicts these dates. Replace them with the dates the source gives, or remove the date range.",
+      "echo_of": "f001"
+    },
+    {
+      "schema_version": 2,
+      "finding_id": "f003",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_5643a2d29970807f",
+        "section": "big_picture",
+        "digest_index": null,
+        "field": "summary"
+      },
+      "criterion": "drift",
+      "severity": "minor",
+      "quote": "Anthropic says it redacted nothing material to their conclusions.",
+      "fix_kind": "text_edit",
+      "instruction": "This story and c_a0a9ab3554fd5826 cover the same METR/Anthropic embed, and the prior issue already covered it. Merge them or differentiate the two, and reference the earlier coverage.",
+      "echo_of": null
+    },
+    {
+      "schema_version": 2,
+      "finding_id": "f004",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_eba2e8256c41e706",
+        "section": "big_picture",
+        "digest_index": null,
+        "field": "summary"
+      },
+      "criterion": "factual_grounding",
+      "severity": "major",
+      "quote": "its $1 Base review caught 69.8% of severe and critical bugs",
+      "fix_kind": "text_edit",
+      "instruction": "Attribute the figure to Greptile's own report. Do the same in the digest bullet, which states it as bare fact.",
+      "echo_of": null
+    },
+    {
+      "schema_version": 2,
+      "finding_id": "f005",
+      "target": {
+        "schema_version": 3,
+        "kind": "digest",
+        "story_id": null,
+        "section": null,
+        "digest_index": 1,
+        "field": "digest_sentence"
+      },
+      "criterion": "factual_grounding",
+      "severity": "major",
+      "quote": "its $1 review catches 69.8% of severe bugs",
+      "fix_kind": "text_edit",
+      "instruction": "Flagged as unsupported when stated as bare fact. Rewrite as 'Greptile reports its $1 review caught 69.8% of severe bugs on its own benchmark'.",
+      "echo_of": "f004"
+    },
+    {
+      "schema_version": 2,
+      "finding_id": "f006",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_dc544e44404f5d82",
+        "section": "hands_on",
+        "digest_index": null,
+        "field": "headline"
+      },
+      "criterion": "section_routing",
+      "severity": "minor",
+      "quote": "A 4-billion-parameter coding agent nearly matches Microsoft's, with the full training recipe public",
+      "fix_kind": "structural",
+      "instruction": "This is a research recipe, not a tool change, and the headline lacks a tool or version noun. Consider moving it to Currents or naming OpenFrogNano-4B in the headline.",
+      "echo_of": null
+    }
+  ],
+  "dropped_findings": [],
+  "prompt_version": "v1.3.0",
+  "thresholds_version": "v1.0-2026-08-02",
+  "llm_model": "claude-sonnet-5-5",
+  "issue_sha256": "bbefd062ad91bd089214272a32c96d571359fc3084d01c39f966f3de3efdbbfe",
+  "note": "verdict rule: blocking >= 1 (A blocking finding is reputational or liability exposure, or a factual claim the issue cannot stand behind. One is enough; there is no volume at which it becomes acceptable.) | 2 echo(es) not counted: the same defect filed again in another field or under another criterion"
+}
