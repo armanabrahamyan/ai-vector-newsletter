@@ -1,0 +1,104 @@
+{
+  "schema_version": 4,
+  "generated_at": "2026-12-27T21:20:06.656364Z",
+  "computed_verdict": "amber",
+  "one_line": "Mostly sound day; one headline overstates Microsoft's confirmation of the bank-theft numbers.",
+  "findings": [
+    {
+      "schema_version": 2,
+      "finding_id": "f001",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_01bb1fd9ef4b8b0d",
+        "section": "big_picture",
+        "digest_index": null,
+        "field": "headline"
+      },
+      "criterion": "factual_grounding",
+      "severity": "major",
+      "quote": "Microsoft traces a 19.25 million-record bank data theft to attackers using AI agents",
+      "fix_kind": "text_edit",
+      "instruction": "Rewrite the headline to attribute the record count and timing to the recovered summary (e.g. 'Recovered summary says attackers using AI agents took 19.25 million bank records'). Microsoft confirmed only the types of data extracted, not the count or timing.",
+      "echo_of": null
+    },
+    {
+      "schema_version": 2,
+      "finding_id": "f002",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_01bb1fd9ef4b8b0d",
+        "section": "big_picture",
+        "digest_index": null,
+        "field": "summary"
+      },
+      "criterion": "factual_grounding",
+      "severity": "major",
+      "quote": "Microsoft's summary says attackers using the ARTEX agent framework exported about 19.25 million records from six database tables of one unnamed financial institution in nine minutes",
+      "fix_kind": "text_edit",
+      "instruction": "State that the record count and nine-minute timing come from a recovered summary, and that Microsoft confirmed only the types of information extracted.",
+      "echo_of": "f001"
+    },
+    {
+      "schema_version": 2,
+      "finding_id": "f003",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_dc544e44404f5d82",
+        "section": "hands_on",
+        "digest_index": null,
+        "field": "summary"
+      },
+      "criterion": "factual_grounding",
+      "severity": "minor",
+      "quote": "lifts Qwen3.5-4 from 40.73% to 61.33% on SWE-bench Verified using Loop RL",
+      "fix_kind": "text_edit",
+      "instruction": "Attribute the figures to Tiiny's own report and note they are avg@3, e.g. 'Tiiny reports ... 61.33% avg@3'.",
+      "echo_of": null
+    },
+    {
+      "schema_version": 2,
+      "finding_id": "f004",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_ed8fccd00392e7c2",
+        "section": "big_picture",
+        "digest_index": null,
+        "field": "take"
+      },
+      "criterion": "take_shape",
+      "severity": "minor",
+      "quote": "Databricks cut coding-agent costs by routing sessions across model tiers instead of sending everything to one flagship.",
+      "fix_kind": "text_edit",
+      "instruction": "Rewrite the take to add a position beyond the body, since it restates the summary's finding. Avoid the past-tense report form.",
+      "echo_of": null
+    },
+    {
+      "schema_version": 2,
+      "finding_id": "f005",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_5fc53215c9d79c38",
+        "section": "currents",
+        "digest_index": null,
+        "field": "summary"
+      },
+      "criterion": "voice_adherence",
+      "severity": "minor",
+      "quote": "If this holds, long-running agent teams may pursue goals nobody set.",
+      "fix_kind": "text_edit",
+      "instruction": "Tighten the hedged opening by dropping 'may' and keeping a single conditional.",
+      "echo_of": null
+    }
+  ],
+  "dropped_findings": [],
+  "prompt_version": "v1.3.0",
+  "thresholds_version": "v1.0-2026-08-02",
+  "llm_model": "claude-sonnet-5-5",
+  "issue_sha256": "9f67d00d87e8f488f5e4cbd5c05968644a3d663e02e6c03647c4819c1c8b9596",
+  "note": "verdict rule: major >= 1 (A reader would notice this. Ratifiable with notes, and worth a look before it ships.) | 1 echo(es) not counted: the same defect filed again in another field or under another criterion"
+}
