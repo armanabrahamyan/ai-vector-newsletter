@@ -1,0 +1,122 @@
+{
+  "schema_version": 9,
+  "issue_number": 108,
+  "revision": 0,
+  "date": "2026-12-29",
+  "pulse": {
+    "schema_version": 4,
+    "name": "pulse",
+    "stories": [
+      {
+        "schema_version": 5,
+        "story_id": "c_5aada38f3e5a0517",
+        "headline": "Capital One engineer proposes independent review for agent-drafted technical decisions",
+        "summary": "A December 15 Capital One Tech article describes an approach its author uses: clarify the decision, check important claims against sources, prototype the pivotal assumption and have a critic assess the work in a separate context. The author recommends that humans write and own the final decision. This is a practical method, not evidence of a bank-wide deployment.",
+        "take": "Independent review makes technical recommendations easier to defend than a single agent grading itself.",
+        "take_route": "R2",
+        "source_urls": [
+          "https://medium.com/capital-one-tech/multicontext-verification-for-agentic-ai-workflows-7a3b76deef72"
+        ],
+        "prior_coverage_ref": null,
+        "signal": "try",
+        "verification": null
+      }
+    ],
+    "intro_lead": null,
+    "intro_body": null,
+    "synthesis": null
+  },
+  "sections": [
+    {
+      "schema_version": 4,
+      "name": "big_picture",
+      "stories": [
+        {
+          "schema_version": 5,
+          "story_id": "c_2a76704338ec328e",
+          "headline": "BIS researchers find AI debt risk is dispersed beyond banks",
+          "summary": "A December 16 BIS bulletin estimates that banks and private credit funds together hold 30% of AI debt, insurers 18% and investment funds 16%. The authors could not identify the holders of more than one-sixth. US life insurers are important buyers of data centre securitisations. The estimates are an exposure map, not a forecast of losses.",
+          "take": "Credit risk teams need to identify indirect AI exposures as well as direct lending.",
+          "take_route": "R2",
+          "source_urls": [
+            "https://www.bis.org/publications/bulletin-143-who-funding-ai-build-out-and-who-bears-risk"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "discuss",
+          "verification": null
+        }
+      ],
+      "intro_lead": null,
+      "intro_body": null,
+      "synthesis": "AI investment risk extends beyond direct bank lending. Identifying indirect exposure is a prerequisite for stress testing."
+    },
+    {
+      "schema_version": 4,
+      "name": "hands_on",
+      "stories": [
+        {
+          "schema_version": 5,
+          "story_id": "c_d22b7977519b3684",
+          "headline": "llama.cpp pre-release adds a disk-backed cache for mixture-of-experts models",
+          "summary": "Build b13758 introduces a host-memory cache for expert weights. When neither the device nor host cache contains the requested expert, it can be loaded from the mapped model file. Automatic cache sizing accounts for available memory; the release notes describe platform-specific limits. Test memory usage and throughput against your current configuration before relying on it.",
+          "take": "Local inference teams can evaluate larger models against their latency and memory budgets.",
+          "take_route": "R2",
+          "source_urls": [
+            "https://github.com/ggml-org/llama.cpp/releases/tag/b13758"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "try",
+          "verification": null
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_9f8fe735961ae6af",
+          "headline": "Vercel adds cache-aware model routing to AI Gateway in public beta",
+          "summary": "Vercel announced automatic routing on December 26. Its decision model classifies request difficulty, filters eligible models under team controls, and considers model capability and cache-adjusted cost. Responses include routing metadata. Bring-your-own-key is not supported at launch; target calls follow configured retention and training restrictions, which are not required by default.",
+          "take": "For regulated workloads, routing policy and audit logs matter as much as token price.",
+          "take_route": "R2",
+          "source_urls": [
+            "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "try",
+          "verification": null
+        }
+      ],
+      "intro_lead": null,
+      "intro_body": null,
+      "synthesis": "Both changes are testable: measure the memory and latency trade-off locally, and validate model-routing decisions on representative tasks."
+    },
+    {
+      "schema_version": 4,
+      "name": "currents",
+      "stories": [
+        {
+          "schema_version": 5,
+          "story_id": "c_8273992558133dd9",
+          "headline": "Cohere completes Aleph Alpha combination, targeting sovereign AI",
+          "summary": "Cohere said on December 23 that the transaction had closed after regulatory approvals. The combined company operates under the Cohere brand and plans to expand deployment options across cloud and private infrastructure, including isolated environments. That is a stated roadmap, not a promise that every product is already available in each deployment mode.",
+          "take": "Bank procurement teams should evaluate actual hosting and governance options rather than merger announcements.",
+          "take_route": "R2",
+          "source_urls": [
+            "https://cohere.com/blog/cohere-and-aleph-alpha-complete-business-combination"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "read",
+          "verification": null
+        }
+      ],
+      "intro_lead": null,
+      "intro_body": null,
+      "synthesis": "Sovereign deployment options are worth watching as the combined company makes its roadmap concrete."
+    }
+  ],
+  "digest": null,
+  "generated_at": "2026-12-28T21:14:42.472759Z",
+  "prompt_versions": {
+    "rank": "v0.7",
+    "summarise": "v0.24",
+    "pulse": "v0.10"
+  },
+  "notes": "shape: green -- pulse: 1, big_picture: 1, hands_on: 2, currents: 1"
+}
