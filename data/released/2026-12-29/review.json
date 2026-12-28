@@ -1,0 +1,87 @@
+{
+  "schema_version": 4,
+  "generated_at": "2026-12-28T21:16:43.475701Z",
+  "computed_verdict": "amber",
+  "one_line": "Solid issue, but the two METR stories duplicate each other and prior coverage.",
+  "findings": [
+    {
+      "schema_version": 2,
+      "finding_id": "f002",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_5643a2d29970807f",
+        "section": "big_picture",
+        "digest_index": null,
+        "field": "headline"
+      },
+      "criterion": "factual_grounding",
+      "severity": "minor",
+      "quote": "METR spent months inside Anthropic hunting for worst-case misalignment in its newest frontier model",
+      "fix_kind": "text_edit",
+      "instruction": "The summary says METR was embedded for several weeks, and the sibling story gives 8 October to 11 December. Align the headline wording on duration with the summary.",
+      "echo_of": null
+    },
+    {
+      "schema_version": 2,
+      "finding_id": "f003",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_a0a9ab3554fd5826",
+        "section": "big_picture",
+        "digest_index": null,
+        "field": "summary"
+      },
+      "criterion": "drift",
+      "severity": "major",
+      "quote": "Between 8 October and 11 December, two METR researchers worked inside Anthropic to assess whether its internal agent monitoring and control systems hold up.",
+      "fix_kind": "structural",
+      "instruction": "This story and c_5643a2d29970807f cover the same METR/Anthropic engagement, and the prior issue already covered it. Merge the two stories into one and reference the earlier coverage.",
+      "echo_of": null
+    },
+    {
+      "schema_version": 2,
+      "finding_id": "f004",
+      "target": {
+        "schema_version": 3,
+        "kind": "section",
+        "story_id": null,
+        "section": "currents",
+        "digest_index": null,
+        "field": "synthesis"
+      },
+      "criterion": "shape_integrity",
+      "severity": "note",
+      "quote": "Nothing surfaced for Currents today.",
+      "fix_kind": "carry_forward",
+      "instruction": "Zero Currents stories after four were run yesterday. Check upstream routing for missed items; otherwise leave as is.",
+      "echo_of": null
+    }
+  ],
+  "dropped_findings": [
+    {
+      "schema_version": 2,
+      "finding_id": "f001",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_c663e26e1b90be100",
+        "section": "pulse",
+        "digest_index": null,
+        "field": "summary"
+      },
+      "criterion": "pulse_pick",
+      "severity": "minor",
+      "quote": "Oversight of lab agents is heading toward external regulatory requirements rather than internal discretion.",
+      "fix_kind": "text_edit",
+      "instruction": "Remove or rewrite the closing sentence: it asserts a regulatory direction the cited facts do not support. End on the day's observed direction, e.g. that monitors are failing inside labs.",
+      "echo_of": null
+    }
+  ],
+  "prompt_version": "v1.3.0",
+  "thresholds_version": "v1.0-2026-08-02",
+  "llm_model": "claude-sonnet-5-5",
+  "issue_sha256": "f44d16f42cf57a5044d3701d07cafcbd81645582c3083ea2ee1a173910367eef",
+  "note": "verdict rule: major >= 1 (A reader would notice this. Ratifiable with notes, and worth a look before it ships.) | 1 finding(s) dropped: quote not found verbatim in the target text, or criterion inapplicable to this issue"
+}
