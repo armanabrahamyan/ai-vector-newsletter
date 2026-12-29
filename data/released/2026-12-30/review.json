@@ -1,0 +1,86 @@
+{
+  "schema_version": 4,
+  "generated_at": "2026-12-29T21:20:18.824758Z",
+  "computed_verdict": "amber",
+  "one_line": "Pulse take and body overreach the source; otherwise a clean, well-sourced issue.",
+  "findings": [
+    {
+      "schema_version": 2,
+      "finding_id": "f001",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_663e26e1b90be100",
+        "section": "pulse",
+        "digest_index": null,
+        "field": "summary"
+      },
+      "criterion": "factual_grounding",
+      "severity": "major",
+      "quote": "Oversight is shifting from automated monitors to human review.",
+      "fix_kind": "text_edit",
+      "instruction": "Delete this sentence or replace it with a claim the source supports, such as the audit's own findings on the monitors and the reviewers. The source does not say oversight is shifting to human review.",
+      "echo_of": null
+    },
+    {
+      "schema_version": 2,
+      "finding_id": "f002",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_663e26e1b90be100",
+        "section": "pulse",
+        "digest_index": null,
+        "field": "take"
+      },
+      "criterion": "factual_grounding",
+      "severity": "major",
+      "quote": "Lab safety cases now depend on human reviewers who flagged none of seventeen staged attacks reaching them.",
+      "fix_kind": "text_edit",
+      "instruction": "Rewrite the take to state only what the source supports: automated checks blocked 15% of staged deployments and reviewers flagged none of the 17 that reached them. Remove the claim that safety cases now depend on human reviewers.",
+      "echo_of": "f001"
+    },
+    {
+      "schema_version": 2,
+      "finding_id": "f003",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_ed8fccd00392e7c2",
+        "section": "big_picture",
+        "digest_index": null,
+        "field": "take"
+      },
+      "criterion": "take_shape",
+      "severity": "minor",
+      "quote": "Databricks' A/B test reported sub-agent routing cut coding-agent budgets 30% on average, and under 2% opt out.",
+      "fix_kind": "text_edit",
+      "instruction": "The take restates body figures and runs past the length cap. Replace it with a position the body does not state, in 8-16 words. Also attribute the 30% average to Databricks' own report, since the source supports it only as stated by Qiu.",
+      "echo_of": null
+    },
+    {
+      "schema_version": 2,
+      "finding_id": "f005",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_dc544e44404f5d82",
+        "section": "hands_on",
+        "digest_index": null,
+        "field": "summary"
+      },
+      "criterion": "drift",
+      "severity": "minor",
+      "quote": "Tiiny reports that its OpenFrogNano-4B lifts a small Qwen3.5-4 model",
+      "fix_kind": "carry_forward",
+      "instruction": "OpenFrogNano-4B was covered on 12-25. Add an explicit reference to that earlier coverage, or state what is new today.",
+      "echo_of": null
+    }
+  ],
+  "dropped_findings": [],
+  "prompt_version": "v1.3.0",
+  "thresholds_version": "v1.0-2026-08-02",
+  "llm_model": "claude-sonnet-5-5",
+  "issue_sha256": "c7fa67fcb20928ea1b3d0d759ec937d56ef1734df18a42a2c10842c40dbc9091",
+  "note": "verdict rule: major >= 1 (A reader would notice this. Ratifiable with notes, and worth a look before it ships.) | 1 echo(es) not counted: the same defect filed again in another field or under another criterion | 1 finding(s) dropped: malformed shape"
+}
