@@ -1,0 +1,217 @@
+{
+  "schema_version": 9,
+  "issue_number": 109,
+  "revision": 0,
+  "date": "2026-12-30",
+  "pulse": {
+    "schema_version": 4,
+    "name": "pulse",
+    "stories": [
+      {
+        "schema_version": 5,
+        "story_id": "c_9219f6ef8e0de479",
+        "headline": "FCA survey finds only 12% comfortable with AI investing without approval for every trade",
+        "summary": "The FCA surveyed 667 UK adults: in a hypothetical £100 investment, 12% were comfortable letting an AI agent trade without individual approvals, including 8% within preset limits and 4% without them. Half were uncomfortable with agents transferring money between accounts. The regulator urges consumers to set limits, check permissions and understand what protections apply.",
+        "take": "Financial firms should make consent, limits and revocation clear before agents transact.",
+        "take_route": "R2",
+        "source_urls": [
+          "https://www.fca.org.uk/news/press-releases/fca-urges-consumers-stay-control-ai-agents-invest-their-behalf"
+        ],
+        "prior_coverage_ref": null,
+        "signal": "discuss",
+        "verification": null
+      }
+    ],
+    "intro_lead": null,
+    "intro_body": null,
+    "synthesis": null
+  },
+  "sections": [
+    {
+      "schema_version": 4,
+      "name": "big_picture",
+      "stories": [
+        {
+          "schema_version": 5,
+          "story_id": "c_36abe4c5041757e3",
+          "headline": "An open voice model listens, speaks and hands tasks to agents mid-conversation",
+          "summary": "LLaDA3.0-Live is an open speech-to-speech model that listens and speaks simultaneously while delegating tasks such as search to background agents. Its 7.9B mixture-of-experts backbone activates 1.3B parameters; the authors report 990 ms average resumption latency after interruption. Can a self-hosted prototype meet your contact centre's latency and reliability requirements?",
+          "take": "Test open voice models on real interruption and delegation workloads before choosing vendors.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://huggingface.co/papers/2612.44721",
+            "https://arxiv.org/abs/2612.44721"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "watch",
+          "verification": null
+        }
+      ],
+      "intro_lead": null,
+      "intro_body": null,
+      "synthesis": "Open speech models give teams another architectural option for voice agents, but benchmark behaviour is not evidence of production contact-centre reliability."
+    },
+    {
+      "schema_version": 4,
+      "name": "hands_on",
+      "stories": [
+        {
+          "schema_version": 5,
+          "story_id": "c_3657ee9451caa01e",
+          "headline": "An AI judge grading chatbot answers can pass replies that break your own policy",
+          "summary": "Tejas Kumar's InfoQ guide demonstrates how an LLM judge can favour a longer, friendlier answer that violates policy. His basically-agent-evals repository shows how to supply authoritative policy and evaluate retrieval and generation separately. Start by calibrating against 20 to 50 human-labelled examples, then validate on held-out cases before using the judge to gate releases.",
+          "take": "Policy-grounded evaluation should measure false passes separately, not rely on a single score.",
+          "take_route": "R2",
+          "source_urls": [
+            "https://www.infoq.com/articles/your-evals-are-lying-to-you-debugging-llm-as-judge-and-rag/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "try",
+          "verification": null
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_7430b919710c7894",
+          "headline": "llama.cpp pre-release adds support for Microsoft's 1.58-bit BitNet model",
+          "summary": "Build b13795 adds support for Microsoft's BitNet b1.58 2B4T, a two-billion-parameter model with ternary weights. The pre-release includes CPU-only binaries for supported platforms. Test a compatible model on your own hardware and compare latency, memory and output quality with your existing small-model baseline.",
+          "take": "Treat the new support as a benchmark opportunity, not a production performance guarantee.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://github.com/ggml-org/llama.cpp/releases/tag/b13795",
+            "https://huggingface.co/microsoft/bitnet-b1.58-2B-4T"
+          ],
+          "prior_coverage_ref": "c_909c7eed724d93a6",
+          "signal": "try",
+          "verification": null
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_14e16c57e8891cb6",
+          "headline": "llama.cpp pre-release adds multi-token prediction support for K-EXAONE",
+          "summary": "Build b13799 adds multi-token prediction (MTP) support for K-EXAONE. The tagged pre-release includes binaries for several hardware backends. If you serve K-EXAONE locally, test the supported configuration on representative prompts and compare tokens per second with your current baseline.",
+          "take": "Measure local throughput and quality before adopting a pre-release inference feature.",
+          "take_route": "R3",
+          "source_urls": [
+            "https://github.com/ggml-org/llama.cpp/releases/tag/b13799"
+          ],
+          "prior_coverage_ref": "c_909c7eed724d93a6",
+          "signal": "try",
+          "verification": null
+        }
+      ],
+      "intro_lead": null,
+      "intro_body": null,
+      "synthesis": "One practical evaluation method and two inference pre-releases offer experiments, not guaranteed production gains. Measure policy failures, throughput and quality against existing baselines."
+    },
+    {
+      "schema_version": 4,
+      "name": "currents",
+      "stories": [
+        {
+          "schema_version": 5,
+          "story_id": "c_8258e350d7f6e933",
+          "headline": "Redwood Research finds safety tests of AI reasoning control badly understate what models can do",
+          "summary": "Redwood Research reports optimized prompting raised Kimi K3 chain-of-thought controllability from 5% to 46% on familiar constraint types and 4% to 30% on held-out types. Training 1,000 LoRA parameters raised held-out gpt-oss-20b controllability from 1% to 39%. In a hint-hiding test, trained gpt-oss-20b checkpoints were detected 32% of the time versus 87% for the base model.",
+          "take": "Safety evaluations should test elicited capabilities, including transfer to held-out constraints.",
+          "take_route": "R2",
+          "source_urls": [
+            "https://blog.redwoodresearch.org/p/paper-chain-of-thought-controllability"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "watch",
+          "verification": null
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_ad77ea160c2e3455",
+          "headline": "Token-level training data filtering reduces emergent misalignment in a research experiment",
+          "summary": "EleutherAI researchers use influence functions to score reply tokens in bad-advice fine-tuning data. Masking the highest-scoring fifth from the loss reduced broad misalignment in OLMo 3 7B experiments more than filtering documents. Scores partly transfer across models, but some masks have opposite effects between models. The researchers caution that these toy settings may not generalise to production risks.",
+          "take": "Token-level data audits merit controlled experiments, particularly when changing model families.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://blog.eleuther.ai/em-tokens/",
+            "https://www.lesswrong.com/posts/nNRjym2oPqq26hQdR/which-tokens-lead-to-emergent-misalignment"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "watch",
+          "verification": null
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_86d18eedbf56814b",
+          "headline": "Goodfire revisits activation probes for detecting reward hacking in coding agents",
+          "summary": "In a December Latent Space interview, Goodfire CTO Daniel Balsam revisits the company's September reward-hacking research. The interview describes Kimi K3 replays in which attempted exploits occurred in 28.6% of continuations from flagged activations versus 1.1% of matched controls. The study uses internal activation signals; these are probabilistic indicators, not proof of a model's intent.",
+          "take": "Internal activation probes could complement behavioural monitoring where model internals are available.",
+          "take_route": "R2",
+          "source_urls": [
+            "https://latent.space/p/goodfire-2/",
+            "https://www.goodfire.com/research/reward-hacking-activation-monitors"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "watch",
+          "verification": null
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_80aef3fc9c270e9b",
+          "headline": "A speed-up trick lets small drafting models handle million-token inputs after training on 4,000",
+          "summary": "LEND lets a small speculative drafter borrow distant context from the target model's attention heads. The authors report that drafters trained on up to 4K tokens handle inputs up to 1M tokens. On their Qwen3.5-4B LendSpark experiments in SGLang, decoding was 3.1–3.4 times as fast as the target alone across 32K–1M inputs. Code is public.",
+          "take": "Benchmark this research technique on representative long inputs before forecasting serving savings.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://huggingface.co/papers/2612.45079",
+            "https://arxiv.org/abs/2612.45079"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "watch",
+          "verification": null
+        }
+      ],
+      "intro_lead": null,
+      "intro_body": null,
+      "synthesis": "Three studies examine controllability, training-data influence and model activations; a fourth explores long-context speculative decoding. The reported results require further validation in other settings."
+    }
+  ],
+  "digest": [
+    {
+      "schema_version": 1,
+      "lead": "Consumers want control over AI trades.",
+      "sentence": "In the FCA survey, only 12% were comfortable with AI investing without approving every trade.",
+      "story_ids": [
+        "c_9219f6ef8e0de479"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "lead": "An open voice model supports interruptions.",
+      "sentence": "LLaDA3.0-Live authors report an average 990 ms resumption latency after interruption.",
+      "story_ids": [
+        "c_36abe4c5041757e3"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "lead": "Policy grounding matters for AI judges.",
+      "sentence": "An InfoQ guide recommends separate retrieval and generation checks and human-labelled calibration.",
+      "story_ids": [
+        "c_3657ee9451caa01e"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "lead": "Low control scores can be misleading.",
+      "sentence": "Redwood Research raised Kimi K3 controllability from 4% to 30% on held-out constraints through prompting.",
+      "story_ids": [
+        "c_8258e350d7f6e933"
+      ]
+    }
+  ],
+  "generated_at": "2026-12-29T21:14:59.198950Z",
+  "prompt_versions": {
+    "rank": "v0.7",
+    "summarise": "v0.24",
+    "pulse": "v0.10",
+    "digest": "v1.1"
+  },
+  "notes": "Manual release review: four repeated stories removed; FCA moved to Pulse; source claims, section synthesis and digest corrected. Pulse: 1, big_picture: 1, hands_on: 3, currents: 4."
+}
