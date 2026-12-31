@@ -1,0 +1,206 @@
+{
+  "schema_version": 9,
+  "issue_number": 111,
+  "revision": 0,
+  "date": "2027-01-01",
+  "pulse": {
+    "schema_version": 4,
+    "name": "pulse",
+    "stories": [
+      {
+        "schema_version": 5,
+        "story_id": "c_3d4780ef71bbc339",
+        "headline": "Swiss insurer Vaudoise says criminals used AI agents to steal personal data",
+        "summary": "Vaudoise disclosed on 22 December that criminals had extracted personal data from a connected application using AI agents; the incident was detected on 10 December. The insurer says customers and third-party claimants are affected, with contact and policy details among the stolen records. Le Matin reports that some banking details were also exposed, citing the insurer’s FAQ. The extent of the breach was still being investigated.",
+        "take": "Connected applications deserve the same access scrutiny as core insurance systems.",
+        "take_route": "R1",
+        "source_urls": [
+          "https://www.eqs-news.com/news/corporate/vaudoise-versicherungen-von-datendiebstahl-betroffen/d0236286-2de2-4258-a425-1cb411b5a6b7_de",
+          "https://www.eqs-news.com/news/category/la-vaudoise-assurances-confrontee-a-un-vol-de-donnees/d0236286-2de2-4258-a425-1cb411b5a6b7_fr",
+          "https://www.swissinfo.ch/ita/anche-vaudoise-vittima-degli-hacker%2c-rubati-dati-personali/92585255",
+          "https://www.lematin.ch/story/cyberattaque-la-vaudoise-assurances-victime-d-un-vol-de-donnees-par-ia-103690233"
+        ],
+        "prior_coverage_ref": null,
+        "signal": "watch",
+        "verification": null
+      }
+    ],
+    "intro_lead": null,
+    "intro_body": null,
+    "synthesis": null
+  },
+  "sections": [
+    {
+      "schema_version": 4,
+      "name": "big_picture",
+      "stories": [
+        {
+          "schema_version": 5,
+          "story_id": "c_280f797fa2b14120",
+          "headline": "Commure says its AI agents write and send 70% of insurance appeals",
+          "summary": "In a Latent Space interview, Commure’s cofounder and CTO describes its agents handling 70% of appeals and sometimes encountering another AI agent at an insurer. He describes initial claim denials of 15–20% even at well-run practices and notes that some payer contracts prohibit bots. He argues that getting the claim right initially is more valuable than automating the follow-up.",
+          "take": "Claims automation should respect payer contracts and prioritize accurate initial submissions.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://latent.space/p/how-ai-agents-are-transforming-healthcare-dhruv-parthasarathy-commure/"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "discuss",
+          "verification": null
+        }
+      ],
+      "intro_lead": null,
+      "intro_body": null,
+      "synthesis": "Commure describes automation on both sides of healthcare billing; the operational value depends on clean submissions, contractual permission and accountable review."
+    },
+    {
+      "schema_version": 4,
+      "name": "hands_on",
+      "stories": [
+        {
+          "schema_version": 5,
+          "story_id": "c_f4055ba93d741b8b",
+          "headline": "llama.cpp v1.3.0 introduces persistent server prompt caching",
+          "summary": "The 31 December tagged release includes a disk-backed prompt cache with size and minimum-token controls and owner-only file permissions, along with shared-prefix scheduling and GLM-5.4 support. It consolidates earlier pre-release work on expert caching and BitNet. Test performance and review retention of cached customer prompts before enabling it in a sensitive workload.",
+          "take": "Persistent local caches need retention controls as well as performance testing.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://github.com/ggml-org/llama.cpp/releases/tag/v1.3.0"
+          ],
+          "prior_coverage_ref": "c_2bfc1cc1a231aed7",
+          "signal": "try",
+          "verification": null
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_f7463a25be190c19",
+          "headline": "SkyCUA reports faster GUI actions and higher completion on WebArena",
+          "summary": "SkyCUA’s preprint combines a quick action predictor with explicit reasoning for harder steps on a shared frozen vision-language backbone. On WebArena-282, the 27B system raised completion from 54.26% to 62.77% and cut model time per task from 134.0 to 32.8 seconds compared with native reasoning. Code and models are linked by the authors; results are benchmark-specific.",
+          "take": "Reserve slower reasoning for difficult interactions, and measure both latency and completion.",
+          "take_route": "R3",
+          "source_urls": [
+            "https://arxiv.org/abs/2612.48821",
+            "https://huggingface.co/papers/2612.48821"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "try",
+          "verification": null
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_508f09fb764ed6c1",
+          "headline": "Top-tested configuration scores 62 out of 100 on professional audio-visual tasks",
+          "summary": "OmniALE is a preprint benchmark of 88 multi-step media tasks across eight domains. The best of 17 tested model-harness configurations, Claude Opus 5.6, averaged 62.34/100. Missing output files or failed verification gates accounted for 70.5% of zero scores. The benchmark uses professional software and grades actual deliverables; the authors link code and project materials.",
+          "take": "Test media agents against working deliverables, not just their answers to questions.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://arxiv.org/abs/2612.48994",
+            "https://huggingface.co/papers/2612.48994"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "try",
+          "verification": null
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_3961c21f59473622",
+          "headline": "Google and Harbor publish ATIF v2 for recording agent trajectories",
+          "summary": "ATIF v2.0, released 18 December, introduces append-only event logging, a common representation for tool actions and explicit links between branching trajectories. Harbor currently writes v2 directly from Claude Code, Codex CLI and Antigravity CLI logs; other agents need a matching adapter. The transition supports both v1 and v2, with a v1-only viewer limitation until updated.",
+          "take": "A shared trajectory schema reduces the need for harness-specific evaluation parsers.",
+          "take_route": "R2",
+          "source_urls": [
+            "https://docs.harborframework.com/agents/atif",
+            "https://opensource.googleblog.com/2026/12/one-open-format-for-ai-agent-trajectories-why-were-building-atif-v2-0-with-harbor.html",
+            "https://www.infoq.com/news/2026/12/google-harbor-atif-v20/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "try",
+          "verification": null
+        }
+      ],
+      "intro_lead": null,
+      "intro_body": null,
+      "synthesis": "The tagged llama.cpp release and ATIF specification offer implementation changes; SkyCUA is a research method and OmniALE a benchmark. Test each against the actual workload rather than treating benchmark performance as a production guarantee."
+    },
+    {
+      "schema_version": 4,
+      "name": "currents",
+      "stories": [
+        {
+          "schema_version": 5,
+          "story_id": "c_e750ca2371d5b4bd",
+          "headline": "Alibaba adds new image and speech models to its hosted catalogue",
+          "summary": "Early signal: Alibaba Cloud lists Qwen-Image-3.5 for image generation and editing and Qwen-Audio-4-TTS for speech synthesis, both released 30 December. The image model has international and global deployment scopes. Artificial Analysis lists the speech model first on its English controlled-voice ranking at the time of writing. Latent Space reports these releases do not include downloadable model weights.",
+          "take": "Check licensing and self-hosting options for each Qwen release individually.",
+          "take_route": "R1",
+          "source_urls": [
+            "https://www.alibabacloud.com/help/en/model-studio/newly-released-models",
+            "https://artificialanalysis.ai/embed/text-to-speech-leaderboard/leaderboard/controlled-voice",
+            "https://latent.space/p/ainews-alibaba-ships-the-3-image-model-and-the-1-tts-model-qwen-image-3-5-and-qwen-audio-4-but-no-lo/"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "watch",
+          "verification": null
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_72aa0f0c341a29d2",
+          "headline": "DeepMind rolls out safeguards against cryptographic misuse of Gemini",
+          "summary": "Early signal: Google DeepMind says safeguards are rolling out for Gemini Carbon and Neon to prevent misuse against commonly deployed cryptography. Defensive work, including migration to post-quantum protocols and software security reviews, is intended to remain supported. Google acknowledges that legitimate requests may occasionally be refused.",
+          "take": "Security teams should test legitimate defensive workflows against updated safeguards.",
+          "take_route": "R2",
+          "source_urls": [
+            "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "watch",
+          "verification": null
+        }
+      ],
+      "intro_lead": null,
+      "intro_body": null,
+      "synthesis": "Two developments to watch: hosted model access and narrower supported uses. Neither establishes a general industry-wide shift."
+    }
+  ],
+  "digest": [
+    {
+      "schema_version": 1,
+      "lead": "A Swiss insurer reports agent-assisted theft.",
+      "sentence": "Vaudoise says criminals extracted personal data from an application connected to its systems.",
+      "story_ids": [
+        "c_3d4780ef71bbc339"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "lead": "AI agents are entering claims appeals.",
+      "sentence": "Commure says its agents write and send 70% of appeals, with some payers prohibiting bots.",
+      "story_ids": [
+        "c_280f797fa2b14120"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "lead": "Faster GUI agents remain a research target.",
+      "sentence": "SkyCUA reports higher WebArena-282 completion and shorter model time when fast actions alternate with slower reasoning.",
+      "story_ids": [
+        "c_f7463a25be190c19"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "lead": "Agent logs gain a common format.",
+      "sentence": "ATIF v2 supports streaming event capture and a shared representation of tool actions.",
+      "story_ids": [
+        "c_3961c21f59473622"
+      ]
+    }
+  ],
+  "generated_at": "2026-12-31T21:13:51.459588Z",
+  "prompt_versions": {
+    "rank": "v0.7",
+    "summarise": "v0.24",
+    "pulse": "v0.10"
+  },
+  "notes": "Manual editorial correction: removed three duplicate/repeated stories; scoped claims to source evidence, distinguished stable llama.cpp release from previously covered builds, and rebuilt synthesis and digest. Original automated review and verification describe the pre-correction draft."
+}
