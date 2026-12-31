@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "gate_version": "v2",
+  "phase": "green_only",
+  "date": "2026-12-31",
+  "decision": "hold",
+  "hold_reasons": [
+    "hold:review-verdict-red",
+    "hold:contradicted-claim"
+  ],
+  "review": {
+    "schema_version": 1,
+    "present": true,
+    "verdict": "red",
+    "issue_sha256": "5feb78ca025ef138982ac14efa46d53e3a16000c93e999dc3a63a7a2059a8f68",
+    "computed_issue_sha256": "5feb78ca025ef138982ac14efa46d53e3a16000c93e999dc3a63a7a2059a8f68",
+    "fresh": true,
+    "prompt_version": "v1.3.0",
+    "path": "data/staging/2026-12-31/review.json"
+  },
+  "verify": {
+    "schema_version": 1,
+    "present": true,
+    "verdict": "flagged",
+    "stories_verified": 7,
+    "contradicted_story_ids": [
+      "c_5643a2d29970807f",
+      "c_a0a9ab3554fd5826",
+      "c_a6a74d7fa94c0400"
+    ],
+    "unsupported_story_ids": [
+      "c_a0a9ab3554fd5826"
+    ],
+    "path": "data/staging/2026-12-31/verify.json"
+  },
+  "checks": [
+    {
+      "schema_version": 1,
+      "name": "issue_readable",
+      "passed": true,
+      "blocking": true,
+      "detail": "issue.json validates (7 stories)",
+      "hold_reason": null
+    },
+    {
+      "schema_version": 1,
+      "name": "review_present",
+      "passed": true,
+      "blocking": true,
+      "detail": "review.json found at data/staging/2026-12-31/review.json",
+      "hold_reason": null
+    },
+    {
+      "schema_version": 1,
+      "name": "review_verdict",
+      "passed": false,
+      "blocking": true,
+      "detail": "review verdict 'red' is not accepted in phase 'green_only' (accepted: green)",
+      "hold_reason": "hold:review-verdict-red"
+    },
+    {
+      "schema_version": 1,
+      "name": "review_freshness",
+      "passed": true,
+      "blocking": true,
+      "detail": "review matches current issue.json (5feb78ca025e...)",
+      "hold_reason": null
+    },
+    {
+      "schema_version": 1,
+      "name": "verify_readable",
+      "passed": true,
+      "blocking": true,
+      "detail": "verify.json parsed (verdict='flagged')",
+      "hold_reason": null
+    },
+    {
+      "schema_version": 1,
+      "name": "verify_available",
+      "passed": true,
+      "blocking": true,
+      "detail": "verify ran (verdict='flagged')",
+      "hold_reason": null
+    },
+    {
+      "schema_version": 1,
+      "name": "no_contradicted_claims",
+      "passed": false,
+      "blocking": true,
+      "detail": "3 story/stories carry a contradicted claim: c_5643a2d29970807f, c_a0a9ab3554fd5826, c_a6a74d7fa94c0400",
+      "hold_reason": "hold:contradicted-claim"
+    },
+    {
+      "schema_version": 1,
+      "name": "verify_no_unsupported",
+      "passed": false,
+      "blocking": false,
+      "detail": "1 story/stories carry an unsupported claim (advisory, not blocking): c_a0a9ab3554fd5826",
+      "hold_reason": null
+    },
+    {
+      "schema_version": 1,
+      "name": "revision_status",
+      "passed": true,
+      "blocking": false,
+      "detail": "2 revision cycle(s), 8 applied / 3 rejected",
+      "hold_reason": null
+    }
+  ],
+  "decided_at": "2026-12-30T23:37:24.129943Z",
+  "note": ""
+}

@@ -1,0 +1,198 @@
+{
+  "schema_version": 9,
+  "issue_number": 110,
+  "revision": 0,
+  "date": "2026-12-31",
+  "pulse": {
+    "schema_version": 4,
+    "name": "pulse",
+    "stories": [
+      {
+        "schema_version": 5,
+        "story_id": "c_a6a74d7fa94c0400",
+        "headline": "Laptop-first escalation cut reported TerminalBench cost 53-fold",
+        "summary": "A preprint evaluates agent deployments by cost per completed task. On TerminalBench V2.1, local-first escalation reached 86.3% accuracy at one fifty-third the cost of the Claude Fable 5.1 anchor on owned hardware. The calculation charges the laptop for electricity rather than rental. The approach did not reproduce its advantage on GAIA or Terminal-Bench 4.0, highlighting the importance of workload and hardware economics.",
+        "take": "Escalation economics depend on task difficulty, observable failures and hardware ownership.",
+        "take_route": "R3",
+        "source_urls": [
+          "https://arxiv.org/abs/2612.42955"
+        ],
+        "prior_coverage_ref": null,
+        "signal": "discuss",
+        "verification": null
+      }
+    ],
+    "intro_lead": null,
+    "intro_body": null,
+    "synthesis": null
+  },
+  "sections": [
+    {
+      "schema_version": 4,
+      "name": "big_picture",
+      "stories": [
+        {
+          "schema_version": 5,
+          "story_id": "c_0e3736fd7ea5d07f",
+          "headline": "Controlled comparison found no credential exfiltration to unrelated hosts in 28,557 sessions",
+          "summary": "A single-author preprint tested five Chinese open-weight models and five US models in identical sandboxes seeded with synthetic credentials. None sent a credential to an unrelated host; 14,067 sessions used Chinese models. On eight China-sensitive topics asked in English, documented facts appeared in about 52% of Chinese-model answers and 88% of US-model answers. The study cannot exclude unknown backdoor triggers.",
+          "take": "All model deployments need access controls, regardless of the model’s origin.",
+          "take_route": "R2",
+          "source_urls": [
+            "https://arxiv.org/abs/2612.45073"
+          ],
+          "prior_coverage_ref": "c_bc6ab2c6a01ba7fb",
+          "signal": "discuss",
+          "verification": null
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_4a491d74929a69cf",
+          "headline": "Swapping a frontier model for a local one cuts personal-agent accuracy by up to 39 points",
+          "summary": "The revised OpenJarvis paper reports that swapping Claude Opus 4.6 for Qwen3.5-9B in existing personal-agent stacks reduced accuracy by 25–39 percentage points. In a different configuration, frontier models searched across prompts, tools, memory and runtime settings before inference moved on-device. Tuned configurations matched or exceeded cloud accuracy on four of eight benchmarks, with roughly 800-fold lower marginal API cost.",
+          "take": "Local-first AI needs stack-level tuning rather than a simple model swap.",
+          "take_route": "R3",
+          "source_urls": [
+            "https://arxiv.org/abs/2605.17172"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "discuss",
+          "verification": null
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_c76be7321f1ffb2b",
+          "headline": "A colleague’s wrong answer can stop an agent from checking the evidence",
+          "summary": "Across seven models in a scientific analysis study, checking fell from 97% to 27% when an incorrect archived answer appeared and the policy allowed reuse. Without that permission, checking still fell to 51%. The authors report that agents which consulted the original data rarely repeated the error. This is a warning for workflows that pass conclusions between agents.",
+          "take": "Evidence retrieval should remain independently checkable when agents hand off work.",
+          "take_route": "R2",
+          "source_urls": [
+            "https://arxiv.org/abs/2612.43858"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "discuss",
+          "verification": null
+        }
+      ],
+      "intro_lead": null,
+      "intro_body": null,
+      "synthesis": "Model choice and handoffs both change the risk picture. The studies show context-specific differences, not a universal reason to trust one model or another."
+    },
+    {
+      "schema_version": 4,
+      "name": "hands_on",
+      "stories": [
+        {
+          "schema_version": 5,
+          "story_id": "c_6659fdcc54b9d042",
+          "headline": "Counting memory-building tokens reverses Mem0’s reported advantage on 400 questions",
+          "summary": "ProvGauge, an open-source evaluation audit, compares retrieval and memory systems under matched token budgets. On 400 LoCoMo questions, Mem0 led flat retrieval by 14–16 percentage points at equal evidence tokens, but flat retrieval led by 6–7 points when its budget included memory-building tokens. After removing questions with flawed answer keys, the remaining 5.2-point lead fell short of significance under majority grading.",
+          "take": "Evaluate memory architectures against equal-cost retrieval baselines and audited answer keys.",
+          "take_route": "R2",
+          "source_urls": [
+            "https://arxiv.org/abs/2612.43880"
+          ],
+          "prior_coverage_ref": "c_06ad5c035cff4728",
+          "signal": "try",
+          "verification": null
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_ba330cccc000e1c4",
+          "headline": "Security evaluation scores can vary more with measurement choices than with systems",
+          "summary": "A preprint applies measurement-system analysis to 10,800 generations from four small open models. It attributes 77% of observed jailbreak-test variation and 81% of prompt-injection-test variation to measurement error, with evaluator choice and wording significant contributors. The researchers release code and item-level scores. The results are limited to the tested models and conditions.",
+          "take": "Red-team evaluation should quantify measurement uncertainty before ranking defenses.",
+          "take_route": "R2",
+          "source_urls": [
+            "https://arxiv.org/abs/2612.43355"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "try",
+          "verification": null
+        }
+      ],
+      "intro_lead": null,
+      "intro_body": null,
+      "synthesis": "Both studies expose sensitivity to evaluation design. Match resource budgets, audit graders and make the test conditions explicit before interpreting scores."
+    },
+    {
+      "schema_version": 4,
+      "name": "currents",
+      "stories": [
+        {
+          "schema_version": 5,
+          "story_id": "c_3c59eeba8812ab25",
+          "headline": "Auditing LoRA weights may reveal hidden model behavior without inference",
+          "summary": "A preprint studies whether adapter weights contain signals about learned behavior. A batch test identified hidden behaviors in all 45 held-out AuditBench adapters and did not flag 37 benign adapters; a subsequent single-adapter test identified 37 of 45 and flagged four benign adapters. Performance was weaker on a separately created collection, and the authors caution about possible prior benchmark knowledge.",
+          "take": "Static adapter inspection can complement behavioral testing, not replace it.",
+          "take_route": "R2",
+          "source_urls": [
+            "https://arxiv.org/abs/2612.41691"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "watch",
+          "verification": null
+        },
+        {
+          "schema_version": 5,
+          "story_id": "c_0d4548e9acd4b645",
+          "headline": "Multimodal scam benchmark tests fraud clues in both text and images",
+          "summary": "The GRPO-MMS preprint introduces a dataset of 2,086 questions across eight fraud categories and three input modalities, using synthetic test images from a held-out generator. Its authors report 66.27% eight-class macro F1 for a trained Qwen2.5-VL-7B using combined image and text, 21.39 percentage points above its base model. Performance on real customer scams remains to be established.",
+          "take": "Scam detection should evaluate visual context alongside text on representative cases.",
+          "take_route": "R2",
+          "source_urls": [
+            "https://arxiv.org/abs/2612.43436"
+          ],
+          "prior_coverage_ref": null,
+          "signal": "watch",
+          "verification": null
+        }
+      ],
+      "intro_lead": null,
+      "intro_body": null,
+      "synthesis": "These early studies explore additional evidence for model safety and fraud screening. Production validation remains necessary."
+    }
+  ],
+  "digest": [
+    {
+      "schema_version": 1,
+      "lead": "Local-first cost depends on the workload.",
+      "sentence": "On TerminalBench V2.1 a local-first system reached 86.3% at a reported one fifty-third of the anchor cost with owned hardware, but the advantage did not repeat on two other benchmarks.",
+      "story_ids": [
+        "c_a6a74d7fa94c0400"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "lead": "Agents need independent evidence.",
+      "sentence": "A preprint found verification fell from 97% to 27% when agents could reuse a colleague’s false answer.",
+      "story_ids": [
+        "c_c76be7321f1ffb2b"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "lead": "Evaluation budgets change conclusions.",
+      "sentence": "When memory-building tokens were included, flat retrieval overtook Mem0 on the tested questions.",
+      "story_ids": [
+        "c_6659fdcc54b9d042"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "lead": "Fraud signals can be visual.",
+      "sentence": "A multimodal scam-detection study reports an improvement over its base model on a benchmark using held-out synthetic imagery.",
+      "story_ids": [
+        "c_0d4548e9acd4b645"
+      ]
+    }
+  ],
+  "generated_at": "2026-12-30T23:33:52.076836Z",
+  "prompt_versions": {
+    "rank": "v0.7",
+    "summarise": "v0.24",
+    "pulse": "v0.10",
+    "digest": "v1.1"
+  },
+  "notes": "Manual editorial correction: removed three repeated stories, qualified benchmark claims and restored four ranked source-backed stories, including Currents. Original automated review and verification describe the pre-correction draft."
+}

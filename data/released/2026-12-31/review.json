@@ -1,0 +1,122 @@
+{
+  "schema_version": 4,
+  "generated_at": "2026-12-30T23:37:22.731290Z",
+  "computed_verdict": "red",
+  "one_line": "Pulse headline overclaims and a synthesis misstates the local-swap result; fix both.",
+  "findings": [
+    {
+      "schema_version": 2,
+      "finding_id": "f001",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_a6a74d7fa94c0400",
+        "section": "pulse",
+        "digest_index": null,
+        "field": "headline"
+      },
+      "criterion": "factual_grounding",
+      "severity": "blocking",
+      "quote": "a laptop-first setup beat every single model tested",
+      "fix_kind": "text_edit",
+      "instruction": "Remove the claim that the setup beat every model tested. The source says the result does not repeat on GAIA or Terminal-Bench 4.0. Scope the headline to the TerminalBench V2.1 cost result.",
+      "echo_of": null
+    },
+    {
+      "schema_version": 2,
+      "finding_id": "f002",
+      "target": {
+        "schema_version": 3,
+        "kind": "section",
+        "story_id": null,
+        "section": "big_picture",
+        "digest_index": null,
+        "field": "synthesis"
+      },
+      "criterion": "factual_grounding",
+      "severity": "major",
+      "quote": "a local-model swap cost less than feared",
+      "fix_kind": "text_edit",
+      "instruction": "Rewrite this clause. The local-swap story reports accuracy drops of 25-39 points, so it did not cost less than feared. Also drop or qualify 'Most evidence here is single-source preprints', because the verifier marked it unsupported (two of the four stories are Alignment Forum posts).",
+      "echo_of": null
+    },
+    {
+      "schema_version": 2,
+      "finding_id": "f003",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_5643a2d29970807f",
+        "section": "big_picture",
+        "digest_index": null,
+        "field": "summary"
+      },
+      "criterion": "factual_grounding",
+      "severity": "major",
+      "quote": "Anthropic's researchers are more sceptical. When your vendor's own evaluators disagree on whether its model would undermine human control",
+      "fix_kind": "text_edit",
+      "instruction": "The source says Anthropic researchers are more skeptical than METR, and METR is an outside party. Rewrite the closing question so it does not call METR the vendor's own evaluators. Describe it as a disagreement between the vendor and its outside auditor.",
+      "echo_of": null
+    },
+    {
+      "schema_version": 2,
+      "finding_id": "f004",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_5643a2d29970807f",
+        "section": "big_picture",
+        "digest_index": null,
+        "field": "headline"
+      },
+      "criterion": "factual_grounding",
+      "severity": "minor",
+      "quote": "METR spent $100M of tokens probing Anthropic's models",
+      "fix_kind": "text_edit",
+      "instruction": "The summary cites 100 million transcripts, not a dollar spend. Confirm the $100M figure against the source or replace it with the transcript count.",
+      "echo_of": "f003"
+    },
+    {
+      "schema_version": 2,
+      "finding_id": "f005",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_a6a74d7fa94c0400",
+        "section": "pulse",
+        "digest_index": null,
+        "field": "take"
+      },
+      "criterion": "take_shape",
+      "severity": "minor",
+      "quote": "Per-task agent pricing works only where local models suffice, and GAIA and Terminal-Bench 4.0 show it fails.",
+      "fix_kind": "text_edit",
+      "instruction": "Rewrite the take as a single declarative position of 8-16 words. Avoid the 'works only where... and ... show it fails' clause construction.",
+      "echo_of": null
+    },
+    {
+      "schema_version": 2,
+      "finding_id": "f006",
+      "target": {
+        "schema_version": 3,
+        "kind": "story",
+        "story_id": "c_a6a74d7fa94c0400",
+        "section": "pulse",
+        "digest_index": null,
+        "field": "summary"
+      },
+      "criterion": "closing_shape",
+      "severity": "minor",
+      "quote": "with each one tested against the benchmark it will actually face.",
+      "fix_kind": "text_edit",
+      "instruction": "End the body on the day's direction in plain editorial prose, not a prescription.",
+      "echo_of": null
+    }
+  ],
+  "dropped_findings": [],
+  "prompt_version": "v1.3.0",
+  "thresholds_version": "v1.0-2026-08-02",
+  "llm_model": "claude-sonnet-5-5",
+  "issue_sha256": "5feb78ca025ef138982ac14efa46d53e3a16000c93e999dc3a63a7a2059a8f68",
+  "note": "verdict rule: blocking >= 1 (A blocking finding is reputational or liability exposure, or a factual claim the issue cannot stand behind. One is enough; there is no volume at which it becomes acceptable.) | 1 echo(es) not counted: the same defect filed again in another field or under another criterion"
+}

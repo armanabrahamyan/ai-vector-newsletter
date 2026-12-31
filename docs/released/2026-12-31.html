@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Vector &mdash; Issue No. 110 &middot; 31 December 2026</title>
+<meta name="description" content="Laptop-first escalation cut reported TerminalBench cost 53-fold. Issue No. 110 of AI Vector.">
+<meta name="theme-color" content="#faf9f5">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="mask-icon" href="../favicon.svg" color="#3b352d">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{
+  --paper:oklch(0.987 0.004 95);--paper-2:oklch(0.965 0.006 90);
+  /* --ink-3 is 0.55, NOT the palette's 0.56. Measured on --paper, 0.56 gives
+     4.49:1 -- a hundredth under the 4.5:1 AA floor for normal text, and the
+     dateline, caveats and footer are all normal text at 11px. 0.55 gives
+     4.68:1. Held deliberately; see the colour note in READING_EXPERIENCE.md. */
+  --ink:oklch(0.255 0.012 60);--ink-2:oklch(0.46 0.012 62);--ink-3:oklch(0.55 0.010 66);
+  --line:oklch(0.905 0.006 80);--line-2:oklch(0.845 0.008 78);
+  /* Accent: warm vermilion (~#9f3b2e), 6.45:1 on --paper. The palette rule is
+     never blue, navy or black as an accent -- every accent on this page runs
+     through this one token, so the swap is this line plus a:hover. */
+  --accent:oklch(0.49 0.135 30);
+  /* Sanctioned semantic triad, for badge surfaces we have not built yet:
+       rust  oklch(0.55 0.090 45)  -- 4.84:1 on --paper
+       amber oklch(0.54 0.085 72)  -- 4.95:1 on --paper
+       sage  oklch(0.52 0.075 156) -- 5.11:1 on --paper
+     Deliberately NOT declared as tokens: the evidence chip they were built
+     for is deleted, and dead tokens in a permanent artifact are what got us
+     here. The authoritative record lives in READING_EXPERIENCE.md. */
+  /* The text measure. One token, so the operator banner below can track the
+     column instead of restating its width. */
+  --measure:620px;
+  --serif:'Newsreader',Georgia,'Times New Roman',serif;
+  --mono:'IBM Plex Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--paper-2);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{font-family:var(--serif);color:var(--ink);font-size:18px;line-height:1.65}
+a{color:var(--accent)}a:hover{color:oklch(0.40 0.135 30)}
+.page{max-width:812px;margin:0 auto;background:var(--paper);box-shadow:0 1px 3px rgba(12,12,12,.04),0 12px 60px rgba(12,12,12,.06);padding:64px 96px 76px}
+.measure{max-width:var(--measure);margin:0 auto;width:100%}
+/* Inline code. Real summaries carry literal `backticks` (six occurrences in
+   the released archive); the `code_spans` filter turns them into this. */
+code{font-family:var(--mono);font-size:.85em;background:var(--paper-2);padding:.1em .3em;border-radius:2px}
+.kicker{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap}
+.kicker.accent{color:var(--accent)}
+.rule{height:2px;background:var(--ink);border:0;margin:0}
+.hr{height:1px;background:var(--line);border:0;margin:0}
+.tag{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.tag::before{content:'';width:14px;height:1.5px;background:var(--accent);display:inline-block}
+.src{position:relative;font-family:var(--mono);font-size:11px;color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line-2);padding-bottom:1px;white-space:nowrap}
+.src .arw{color:var(--accent)}
+/* Quiet navigation links. Same register as .src -- mono, ink-2, a hairline
+   underline from --line-2, accent on hover. Reusing that pattern rather than
+   inventing one keeps the page to a single "this is a link" signal. */
+.navlink{font-family:var(--mono);color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line-2);padding-bottom:1px;white-space:nowrap}
+.navlink:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.masthead{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+/* The lockup is the home link. No visual change: colour is inherited so the
+   wordmark stays ink and the slash keeps its accent, and there is no underline
+   and no hover shift -- a 32px masthead recolouring on hover would be loud. */
+.brand a,.brand a:hover{color:inherit;text-decoration:none}
+.brand{font-family:var(--serif);font-weight:500;font-size:32px;letter-spacing:-.02em;margin:0}
+/* The mark. Ink, never accent -- the accent is spent on the slash. An
+   inline-block on the text baseline leaves .masthead's baseline alignment
+   (and so the meta line on the right) exactly where it was. */
+.brand .mark{display:inline-block;width:22px;height:22px;margin-right:14px;vertical-align:baseline;color:var(--ink)}
+.brand .mark svg{display:block;width:100%;height:100%;fill:currentColor}
+.brand .slash{color:var(--accent)}
+.mast-meta{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);white-space:nowrap}
+.mast-meta .navlink{font-size:11.5px}
+.skim-head,.full-head{display:flex;align-items:baseline;gap:12px;margin-bottom:16px}
+.skim-head .hr,.full-head .hr{flex:1}
+.skim p{margin:0 0 13px;font-size:18px;line-height:1.55}
+.skim p:last-child{margin-bottom:0}
+.skim strong{font-weight:600}
+.skim span{color:var(--ink-2)}
+h1{margin:0;font-weight:500;font-size:35px;line-height:1.12;letter-spacing:-.015em}
+.takeaway{margin:0;font-size:18.5px;line-height:1.65;font-weight:600}
+.dek{margin:0;font-size:17.5px;line-height:1.65;color:var(--ink-2)}
+.dek em{color:var(--ink-3)}
+.story-meta{display:flex;align-items:center;gap:18px;margin-top:2px}
+.story-meta .src{margin-left:auto}
+.section-head{border-top:2px solid var(--ink);padding-top:20px}
+.section-head .row{display:flex;align-items:baseline;justify-content:space-between}
+.section-head h2{margin:0;font-weight:500;font-size:27.5px;letter-spacing:-.01em}
+.section-head .synthesis{margin:12px 0 0;font-style:italic;font-size:17px;line-height:1.55;color:var(--ink-2)}
+article h3{margin:0;font-weight:500;font-size:24px;line-height:1.2;letter-spacing:-.008em}
+article .takeaway{font-size:18px}
+article .dek{font-size:17.5px}
+.stack{display:flex;flex-direction:column;gap:12px}
+/* Stack rhythm: 12px holds headline+take together as one co-read unit; the
+   extra 6px opens the gap to 18px before the summary, so the eye sees a
+   group and then a body, not three evenly spaced paragraphs. */
+.stack>.takeaway{margin-bottom:6px}
+.gap14{display:flex;flex-direction:column;gap:14px}
+.issue{display:flex;flex-direction:column;gap:42px}
+.section{display:flex;flex-direction:column;gap:32px}
+/* Colophon: wordmark, by-line, ethos packed left on a 14px rhythm, with the
+   archive link pushed to the right edge by margin-left:auto -- the same trick
+   .story-meta .src already uses, so the page has one alignment idiom. Wraps
+   on narrow screens instead of overflowing. */
+footer.colophon{border-top:2px solid var(--ink);padding-top:16px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;row-gap:8px}
+footer.colophon .brand-sm{font-weight:500;font-size:19px}
+footer.colophon .by{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+footer.colophon .ethos{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+footer.colophon .navlink{font-size:11px}
+/* The two nav links travel as one unit so a narrow measure wraps them
+   together to the next line rather than splitting them across two. */
+footer.colophon .colo-nav{margin-left:auto;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+@media(max-width:720px){.page{padding:44px 24px 52px}h1{font-size:28.5px}article h3{font-size:21px}.story-meta{flex-wrap:wrap}.story-meta .src{margin-left:0}
+/* Tap target. The visible source link is ~13px tall, far under the 44px
+   minimum. This overlay grows the hit area without moving a pixel of the
+   meta row: vertical padding plus a negative margin would have dragged the
+   border-bottom underline ~16px away from the text it underlines. */
+.src::after{content:'';position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);height:44px}}
+/* Phone. Without this the measure fell to roughly 38 characters per line. */
+@media(max-width:480px){.page{padding:34px 16px 44px}body{font-size:17px}h1{font-size:29px}article h3{font-size:21px}
+/* The meta line gained "All issues" and can no longer be guaranteed to fit on
+   one line on a small phone. Let it wrap rather than overflow the page. */
+.mast-meta{white-space:normal}}
+</style>
+</head>
+<body>
+<main class="page">
+<div class="issue">
+
+<header class="measure">
+  <div class="masthead">
+    <div class="brand"><a href="../index.html"><span class="mark" aria-hidden="true"><svg viewBox="0 0 100 100" role="presentation"><path fill-rule="evenodd" fill="currentColor" d="M0 0L100 0L100 100L0 100ZM18.37 0L36.37 84.7L100 16.46L100 0L93.47 0L45.63 51.3L34.72 0Z"/></svg></span>AI<span class="slash">/</span>Vector</a></div>
+    <span class="mast-meta">No. 110 &middot; 31 Dec &middot; 3 min &middot; <a class="navlink" href="../index.html">All issues &rarr;</a></span>
+  </div>
+  <hr class="rule" style="margin-top:14px">
+</header>
+
+<section class="measure">
+  <div class="skim-head"><span class="kicker accent">The 30-second read</span><hr class="hr"></div>
+  <div class="skim">
+    <p><strong>Local-first cost depends on the workload.</strong> <span>On TerminalBench V2.1 a local-first system reached 86.3% at a reported one fifty-third of the anchor cost with owned hardware, but the advantage did not repeat on two other benchmarks.</span></p>
+    <p><strong>Agents need independent evidence.</strong> <span>A preprint found verification fell from 97% to 27% when agents could reuse a colleague’s false answer.</span></p>
+    <p><strong>Evaluation budgets change conclusions.</strong> <span>When memory-building tokens were included, flat retrieval overtook Mem0 on the tested questions.</span></p>
+    <p><strong>Fraud signals can be visual.</strong> <span>A multimodal scam-detection study reports an improvement over its base model on a benchmark using held-out synthetic imagery.</span></p>
+  </div>
+</section>
+
+<section class="measure gap14">
+  <div class="full-head"><span class="kicker">The full read</span><hr class="hr"></div>
+  <div class="kicker accent" style="margin-top:10px">The Pulse &middot; Story of the day</div>
+  <h1>Laptop-first escalation cut reported TerminalBench cost 53-fold</h1>
+  <p class="takeaway">Escalation economics depend on task difficulty, observable failures and hardware ownership.</p>
+  <p class="dek">A preprint evaluates agent deployments by cost per completed task. On TerminalBench V2.1, local-first escalation reached 86.3% accuracy at one fifty-third the cost of the Claude Fable 5.1 anchor on owned hardware. The calculation charges the laptop for electricity rather than rental. The approach did not reproduce its advantage on GAIA or Terminal-Bench 4.0, highlighting the importance of workload and hardware economics.</p>
+  <div class="story-meta">
+    <a class="src" href="https://arxiv.org/abs/2612.42955" target="_blank" rel="noreferrer">arxiv.org <span class="arw">&rarr;</span></a>
+  </div>
+</section>
+<section class="section big_picture">
+  <div class="section-head measure">
+    <div class="row"><h2>The Big Picture</h2><span class="kicker">3 stories</span></div>
+    <p class="synthesis">Model choice and handoffs both change the risk picture. The studies show context-specific differences, not a universal reason to trust one model or another.</p>
+  </div>
+  <article class="measure stack">
+    <h3>Controlled comparison found no credential exfiltration to unrelated hosts in 28,557 sessions</h3>
+    <p class="takeaway">All model deployments need access controls, regardless of the model’s origin.</p>
+    <p class="dek">A single-author preprint tested five Chinese open-weight models and five US models in identical sandboxes seeded with synthetic credentials. None sent a credential to an unrelated host; 14,067 sessions used Chinese models. On eight China-sensitive topics asked in English, documented facts appeared in about 52% of Chinese-model answers and 88% of US-model answers. The study cannot exclude unknown backdoor triggers.</p>
+    <div class="story-meta"><span class="tag">discuss</span>
+      <a class="src" href="https://arxiv.org/abs/2612.45073" target="_blank" rel="noreferrer">arxiv.org <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>Swapping a frontier model for a local one cuts personal-agent accuracy by up to 39 points</h3>
+    <p class="takeaway">Local-first AI needs stack-level tuning rather than a simple model swap.</p>
+    <p class="dek">The revised OpenJarvis paper reports that swapping Claude Opus 4.6 for Qwen3.5-9B in existing personal-agent stacks reduced accuracy by 25–39 percentage points. In a different configuration, frontier models searched across prompts, tools, memory and runtime settings before inference moved on-device. Tuned configurations matched or exceeded cloud accuracy on four of eight benchmarks, with roughly 800-fold lower marginal API cost.</p>
+    <div class="story-meta"><span class="tag">discuss</span>
+      <a class="src" href="https://arxiv.org/abs/2605.17172" target="_blank" rel="noreferrer">arxiv.org <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>A colleague’s wrong answer can stop an agent from checking the evidence</h3>
+    <p class="takeaway">Evidence retrieval should remain independently checkable when agents hand off work.</p>
+    <p class="dek">Across seven models in a scientific analysis study, checking fell from 97% to 27% when an incorrect archived answer appeared and the policy allowed reuse. Without that permission, checking still fell to 51%. The authors report that agents which consulted the original data rarely repeated the error. This is a warning for workflows that pass conclusions between agents.</p>
+    <div class="story-meta"><span class="tag">discuss</span>
+      <a class="src" href="https://arxiv.org/abs/2612.43858" target="_blank" rel="noreferrer">arxiv.org <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+</section>
+
+<section class="section hands_on">
+  <div class="section-head measure">
+    <div class="row"><h2>Hands-On</h2><span class="kicker">2 stories</span></div>
+    <p class="synthesis">Both studies expose sensitivity to evaluation design. Match resource budgets, audit graders and make the test conditions explicit before interpreting scores.</p>
+  </div>
+  <article class="measure stack">
+    <h3>Counting memory-building tokens reverses Mem0’s reported advantage on 400 questions</h3>
+    <p class="takeaway">Evaluate memory architectures against equal-cost retrieval baselines and audited answer keys.</p>
+    <p class="dek">ProvGauge, an open-source evaluation audit, compares retrieval and memory systems under matched token budgets. On 400 LoCoMo questions, Mem0 led flat retrieval by 14–16 percentage points at equal evidence tokens, but flat retrieval led by 6–7 points when its budget included memory-building tokens. After removing questions with flawed answer keys, the remaining 5.2-point lead fell short of significance under majority grading.</p>
+    <div class="story-meta"><span class="tag">try</span>
+      <a class="src" href="https://arxiv.org/abs/2612.43880" target="_blank" rel="noreferrer">arxiv.org <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>Security evaluation scores can vary more with measurement choices than with systems</h3>
+    <p class="takeaway">Red-team evaluation should quantify measurement uncertainty before ranking defenses.</p>
+    <p class="dek">A preprint applies measurement-system analysis to 10,800 generations from four small open models. It attributes 77% of observed jailbreak-test variation and 81% of prompt-injection-test variation to measurement error, with evaluator choice and wording significant contributors. The researchers release code and item-level scores. The results are limited to the tested models and conditions.</p>
+    <div class="story-meta"><span class="tag">try</span>
+      <a class="src" href="https://arxiv.org/abs/2612.43355" target="_blank" rel="noreferrer">arxiv.org <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+</section>
+
+<section class="section currents">
+  <div class="section-head measure">
+    <div class="row"><h2>Currents</h2><span class="kicker">2 items</span></div>
+    <p class="synthesis">These early studies explore additional evidence for model safety and fraud screening. Production validation remains necessary.</p>
+  </div>
+  <article class="measure stack">
+    <h3>Auditing LoRA weights may reveal hidden model behavior without inference</h3>
+    <p class="takeaway">Static adapter inspection can complement behavioral testing, not replace it.</p>
+    <p class="dek">A preprint studies whether adapter weights contain signals about learned behavior. A batch test identified hidden behaviors in all 45 held-out AuditBench adapters and did not flag 37 benign adapters; a subsequent single-adapter test identified 37 of 45 and flagged four benign adapters. Performance was weaker on a separately created collection, and the authors caution about possible prior benchmark knowledge.</p>
+    <div class="story-meta"><span class="tag">watch</span>
+      <a class="src" href="https://arxiv.org/abs/2612.41691" target="_blank" rel="noreferrer">arxiv.org <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+  <article class="measure stack">
+    <h3>Multimodal scam benchmark tests fraud clues in both text and images</h3>
+    <p class="takeaway">Scam detection should evaluate visual context alongside text on representative cases.</p>
+    <p class="dek">The GRPO-MMS preprint introduces a dataset of 2,086 questions across eight fraud categories and three input modalities, using synthetic test images from a held-out generator. Its authors report 66.27% eight-class macro F1 for a trained Qwen2.5-VL-7B using combined image and text, 21.39 percentage points above its base model. Performance on real customer scams remains to be established.</p>
+    <div class="story-meta"><span class="tag">watch</span>
+      <a class="src" href="https://arxiv.org/abs/2612.43436" target="_blank" rel="noreferrer">arxiv.org <span class="arw">&rarr;</span></a>
+    </div>
+  </article>
+</section>
+
+<footer class="colophon measure">
+  <span class="brand-sm">AI<span class="slash" style="color:var(--accent)">/</span>Vector</span><span class="by"><a class="navlink" href="https://armanabrahamyan.com">Arman Abrahamyan</a></span>
+  <span class="ethos">Curated, not aggregated. AI-drafted, human-accountable.</span>
+  <span class="colo-nav"><a class="navlink" href="../how-its-made.html">how it's made &rarr;</a><a class="navlink" href="../index.html">all issues &rarr;</a></span>
+</footer>
+
+</div>
+</main>
+<script data-goatcounter="https://aivector.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
